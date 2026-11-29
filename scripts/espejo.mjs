@@ -8,7 +8,7 @@ import { execFileSync } from "node:child_process";
 import { ruta, escribirJSON, leerJSON } from "./lib/comun.mjs";
 
 const ARCHIVOS = [
-  "registro/ejecuciones.jsonl", "registro/videos.json", "registro/recursos.jsonl",
+  "registro/ejecuciones.jsonl", "registro/experimento-modelos.jsonl", "registro/videos.json", "registro/recursos.jsonl",
   "marketing/cola.json", "marketing/temas-usados.json", "marketing/series.json",
   "marketing/experimentos.md", "marketing/ganchos.md", "marketing/no-funciono.md",
   "paquetes/aprobados.json", "paquetes/incidencias.md", "estado/estado.json",

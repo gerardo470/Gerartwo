@@ -24,7 +24,7 @@ max_reintentos_por_paso: 1
 # Opus solo con permiso de Gerardo y una razón medida.
 # (scripts/aplicar-config.mjs copia estos valores a .claude/agents/*.md)
 modelos:
-  director-crecimiento: sonnet
+  director-crecimiento: opus    # solo el domingo: estrategia, tendencias, ideas (ver docs/MODELOS.md)
   guionista: sonnet
   guionista-historias: sonnet
   director-video: sonnet
@@ -32,6 +32,16 @@ modelos:
   publicista: sonnet
   publicador: sonnet          # arranca con Sonnet; Haiku cuando la receta funcione
   analista-metricas: haiku
+
+# Prueba en sombra (Anexo G): Opus revisa en paralelo al revisor Sonnet, sin cambiar el flujo.
+# Se apaga sola después de la fecha "hasta". Detalle y regla de decisión: docs/MODELOS.md
+experimento_modelos:
+  revisor_opus_sombra: true
+  hasta: "2026-12-05"
+
+# Capacidad de una ventana de 5 h en USD equivalentes. Medido el 29-nov-2026: el límite saltó
+# tras ≈ 37 USD eq. consumidos. Es una medida aproximada; se ajusta cuando haya más datos.
+capacidad_ventana_5h_usd_eq: 37
 
 # Esfuerzo de razonamiento: el más bajo que funcione.
 esfuerzo:
