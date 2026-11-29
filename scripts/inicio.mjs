@@ -8,7 +8,8 @@ import { ruta, leerJSON, escribirJSON, config, fechaSV, diaSemanaSV, isoDesdeSV,
 const { sistema, presupuesto } = config();
 const ahora = new Date();
 const hoy = fechaSV(ahora);
-const plan = { ok: true, fecha: hoy, tipo: diaSemanaSV(ahora) === 0 ? "semanal" : "diaria", pausa: false, avisos: [] };
+const forzar = process.argv.includes("--forzar") ? process.argv[process.argv.indexOf("--forzar") + 1] : null;
+const plan = { ok: true, fecha: hoy, tipo: forzar || (diaSemanaSV(ahora) === 0 ? "semanal" : "diaria"), pausa: false, avisos: [] };
 
 // ---------- Pausa (archivo de config o botón de la página) ----------
 // Cada documento queda en trabajo/db/<colección>/<doc_id>.json (solo los datos)
@@ -79,7 +80,10 @@ const ejecuciones = leerLineas(ruta("registro/ejecuciones.jsonl"));
 const deHoy = ejecuciones.filter((e) => e.fecha === hoy);
 const yaHechos = deHoy.reduce((a, e) => a + (e.videos || 0), 0);
 let cupo = Math.max(0, (presupuesto.videos_por_dia || 1) - yaHechos);
-if (plan.tipo === "semanal") cupo = 0; // el domingo se dedica a la estrategia semanal
+if (plan.tipo === "semanal") {
+  cupo = 0; // el domingo se dedica a la estrategia semanal
+  if (deHoy.some((e) => e.tipo === "semanal" && e.estado === "ok")) { plan.tipo = "nada"; plan.motivo = "la estrategia semanal ya se hizo hoy"; }
+}
 plan.cambios = plan.cambios.slice(0, cupo); // un cambio pedido usa el cupo del día (máx. 1 reintento)
 plan.producir_nuevos = Math.max(0, cupo - plan.cambios.length);
 // Modelo y esfuerzo de cada agente (el jefe los pasa al lanzar cada subagente)

@@ -76,7 +76,8 @@ try {
   git("add", "-A", "registro", "marketing", "estado", "paquetes", "config", ".claude");
   const cambios = git("status", "--porcelain").trim();
   if (cambios) {
-    git("-c", "user.name=GERARTWO", "-c", "user.email=gerartwo@users.noreply.github.com", "commit", "-q", "-m", `Ejecución ${tipo} ${hoy}: ${videos.length} vídeo(s) ${entrada.estado}`);
+    // Autor que exige el entorno de Claude Code; nunca se reescribe la historia
+    git("-c", "user.name=Claude", "-c", "user.email=noreply@anthropic.com", "commit", "-q", "-m", `Ejecución ${tipo} ${hoy}: ${videos.length} vídeo(s) ${entrada.estado}`);
   }
   for (let i = 0; i < 4 && !empujado; i++) {
     try { git("push", "-q", "origin", "HEAD"); empujado = true; } catch {
@@ -85,4 +86,5 @@ try {
     }
   }
 } catch (e) { console.error(String(e.message).slice(0, 300)); }
+if (!empujado) console.error("AVISO: no se pudo subir a GitHub. No reescribas commits: repórtalo en el mensaje final (falta acceso de escritura al repositorio).");
 console.log(JSON.stringify({ ok: true, registrado: true, empujado, sobre_presupuesto: entrada.sobre_presupuesto, costo_equivalente_usd: entrada.consumo.costo_equivalente_usd }));

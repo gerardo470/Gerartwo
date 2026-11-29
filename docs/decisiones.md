@@ -16,6 +16,10 @@
 | **Música** desde la biblioteca de cada app al subir | Licencia de la plataforma, $0 y sin reclamos de copyright. El vídeo sale solo con voz. |
 | Domingo = estrategia (sin vídeo) | Investigar tendencias una vez por semana y usarlas toda la semana. |
 
+| La tarea llama **directo** a `add_repo` antes de clonar | La sesión programada no trae el repositorio autorizado; sin `add_repo` no puede guardar el registro (push 403). Probado: llamado directo funciona. |
+| Commits con autor `noreply@anthropic.com` y nunca reescribir historia | Lo exige el entorno de Claude Code; reescribir commits gastaba tokens. |
+| Fondo ambiental (la misma foto desenfocada con FFmpeg) | Llena la pantalla completa sin filtros CSS sobre fotos; lo pidió el revisor en la prueba. |
+
 ## Riesgos conocidos
 - edge-tts puede dejar de funcionar sin aviso: el respaldo Kokoro entra solo.
 - La página de aprobación guarda los vídeos como archivos de la propia página. Con el tiempo conviene borrar los ya publicados (fase 2, con tu permiso).

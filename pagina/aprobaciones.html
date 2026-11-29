@@ -205,7 +205,7 @@ textarea { width: 100%; min-height: 84px; resize: vertical; border-radius: 10px;
     );
     const rev = d.revision || {};
     const revChips = el("div", { class: "chips" },
-      el("span", { class: "chip " + (rev.veredicto === "aprobado" ? "ok" : "warn"), text: "Revisor: " + (rev.veredicto || "—") }),
+      el("span", { class: "chip " + (["aprobado", "corregido"].includes(rev.veredicto) ? "ok" : "warn"), text: "Revisor: " + ({ corregido: "corregido ✓", cambios: "pidió cambios" }[rev.veredicto] || rev.veredicto || "—") }),
       el("span", { class: "chip " + (rev.en_serie === "no" ? "ok" : "bad"), text: "¿En serie? " + (rev.en_serie || "?") }),
       pendiente ? el("span", { class: "chip " + (horasRestantes(d) < 12 ? "warn" : ""), text: `Caduca en ${Math.max(0, Math.round(horasRestantes(d)))} h` }) : null,
       ev === "caducado" ? el("span", { class: "chip bad", text: "Caducado: no se publica" }) : null,

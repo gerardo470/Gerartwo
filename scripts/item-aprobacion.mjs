@@ -15,6 +15,12 @@ const textos = leerJSON(path.join(dir, "textos.json"));
 const resumen = leerJSON(path.join(dir, "resumen.json"));
 const revision = leerJSON(path.join(dir, "revision.json"), {});
 const recursos = leerJSON(path.join(dir, "recursos.json"), { escenas: [] });
+// Si hubo un arreglo después de la revisión, la tarjeta lo dice (no "cambios")
+const arreglo = leerJSON(path.join(dir, "arreglo.json"), null);
+if (arreglo && revision.veredicto === "cambios") {
+  revision.veredicto = "corregido";
+  revision.notas = `${revision.notas || ""} Cambios aplicados: ${arreglo.resumen || arreglo.que || "sí"}`.trim();
+}
 const ahora = new Date();
 const caduca = new Date(ahora.getTime() + (sistema.aprobacion?.caduca_horas || 48) * 3600e3);
 

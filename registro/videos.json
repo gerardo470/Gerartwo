@@ -1,3 +1,18 @@
 {
- "videos": {}
+ "videos": {
+  "2026-11-28-c-001": {
+   "id": "2026-11-28-c-001",
+   "titulo": "El disco de oro de las Voyager: lo que enviamos a las estrellas",
+   "tema": "El disco de oro de las sondas Voyager: qué sonidos e imágenes enviamos al espacio",
+   "formato": "pregunta",
+   "estilo": "cosmos",
+   "voz": "es-ES-AlvaroNeural",
+   "experimento": "E1-voz",
+   "prueba_ig": true,
+   "creado": "2026-11-29T05:16:55.307Z",
+   "estado": "pendiente",
+   "duracion_s": 51,
+   "idea": "c-001"
+  }
+ }
 }

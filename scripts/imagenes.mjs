@@ -51,6 +51,8 @@ function descargarNasa({ it, d }, archivo) {
   // Normaliza a JPG de máx. 2000 px por lado (las fotos grandes ralentizan el render)
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", tmp, "-vf", "scale='if(gt(iw,ih),min(2000,iw),-2)':'if(gt(iw,ih),-2,min(2000,ih))'", "-q:v", "3", archivo]);
   fs.rmSync(tmp);
+  // Fondo ambiental 1080x1920: recorte central, desenfoque fuerte y más oscuro (sin filtros CSS en la plantilla)
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", archivo, "-vf", "scale=540:960:force_original_aspect_ratio=increase,crop=540:960,boxblur=24:2,eq=brightness=-0.10:saturation=0.85,scale=1080:1920", "-q:v", "6", archivo.replace(/\.jpg$/, "-fondo.jpg")]);
   const [w, h] = execFileSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", archivo]).toString().trim().split(",").map(Number);
   return {
     id: "nasa:" + d.nasa_id,

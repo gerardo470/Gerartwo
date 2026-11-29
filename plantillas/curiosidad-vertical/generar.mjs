@@ -64,18 +64,24 @@ escenas.forEach((e, i) => {
   const media = rec.archivo
     ? `<img id="e${i}-img" src="${esc(rec.archivo)}" alt="">`
     : `<div id="e${i}-img" class="sin-imagen"></div>`;
+  // Fondo ambiental: la misma foto, desenfocada y oscura (hecha con FFmpeg), llena toda la pantalla
+  const fondo = rec.archivo && estilo !== "documental" ? `<img id="e${i}-fondo" class="escena-fondo" src="${esc(rec.archivo.replace(/\.jpg$/, "-fondo.jpg"))}" alt="">` : "";
   const ficha = estilo === "laboratorio" ? `<div class="ficha">FIG. ${String(i + 1).padStart(2, "0")} · ${esc((g.etiqueta || "").toUpperCase())}</div>` : "";
   html.push(`<div id="e${i}" class="clip escena" data-start="${ini}" data-duration="${dur}" data-track-index="1" style="z-index:${2 + (i % 2)}">
-  <div id="e${i}-media" class="escena-media">${media}<div id="e${i}-luz" class="escena-luz"></div>${estilo === "laboratorio" ? '<div class="marca-esquina"></div>' : ""}</div>${ficha}
+  ${fondo}<div id="e${i}-media" class="escena-media">${media}<div id="e${i}-luz" class="escena-luz"></div>${estilo === "laboratorio" ? '<div class="marca-esquina"></div>' : ""}</div>${ficha}
 </div>`);
   // Entrada suave (la primera ya visible en el fotograma 0)
-  if (i === 0) T(`tl.set("#e0-media", {opacity: 1}, 0);`);
-  else T(`tl.fromTo("#e${i}-media", {opacity: 0}, {opacity: 1, duration: 0.5, ease: "sine.inOut"}, ${ini});`);
+  if (i === 0) { T(`tl.set("#e0-media", {opacity: 1}, 0);`); if (fondo) T(`tl.set("#e0-fondo", {opacity: 0.42}, 0);`); }
+  else {
+    T(`tl.fromTo("#e${i}-media", {opacity: 0}, {opacity: 1, duration: 0.5, ease: "sine.inOut"}, ${ini});`);
+    if (fondo) T(`tl.fromTo("#e${i}-fondo", {opacity: 0}, {opacity: 0.42, duration: 0.6, ease: "sine.inOut"}, ${ini});`);
+  }
   // Movimiento de cámara (Ken Burns) con dirección variable
   const dx = r2((azar() - 0.5) * 70), dy = r2((azar() - 0.5) * 50);
   const zoomIn = azar() > 0.35;
   const [s0, s1] = zoomIn ? [1.04, 1.17] : [1.17, 1.05];
   T(`tl.fromTo("#e${i}-img", {scale: ${s0}, x: ${-dx}, y: ${-dy}}, {scale: ${s1}, x: ${dx}, y: ${dy}, duration: ${dur}, ease: "sine.inOut"}, ${ini});`);
+  if (fondo) T(`tl.fromTo("#e${i}-fondo", {scale: 1.12, x: ${r2(dx * 0.6)}, y: ${r2(dy * 0.6)}}, {scale: 1.04, x: ${r2(-dx * 0.6)}, y: ${r2(-dy * 0.6)}, duration: ${dur}, ease: "sine.inOut"}, ${ini});`);
   // Barrido de luz
   if (estilo === "laboratorio") {
     T(`tl.fromTo("#e${i}-luz", {y: "-100%", opacity: 0.9}, {y: "100%", opacity: 0.9, duration: ${r2(Math.min(dur, 2.4))}, ease: "none"}, ${r2(ini + 0.2)});`);
@@ -117,7 +123,11 @@ escenas.forEach((e, i) => {
   html.push(`<div id="r${i}" class="clip recuadro tipo-${tipo}" data-start="${ini}" data-duration="${r2(fin - ini)}" data-track-index="4"><div id="r${i}-in" class="recuadro-in">${eti ? `<span class="recuadro-eti">${esc(eti)}</span>` : ""}<span class="recuadro-txt">${txt}</span></div></div>`);
   T(`tl.fromTo("#r${i}-in", {opacity: 0, y: -28, scale: 0.92}, {opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)"}, ${ini});`);
   if (numero) {
-    T(`(function(){ const o = {v: 0}; const el = document.getElementById("r${i}-num"); tl.fromTo(o, {v: 0}, {v: ${numero.v}, duration: ${r2(Math.min(1.4, fin - ini - 0.4))}, ease: "power2.out", onUpdate: () => { el.textContent = o.v.toLocaleString("es-ES", {minimumFractionDigits: ${numero.dec}, maximumFractionDigits: ${numero.dec}}); }}, ${r2(ini + 0.1)}); })();`);
+    // La cuenta termina justo cuando la voz dice la cifra (si la palabra coincide); si no, en 1,4 s
+    const cifra = String(numero.v).replace(/\D/g, "");
+    const dicha = e.palabras.find((p) => /\d/.test(p.t) && p.t.replace(/\D/g, "") === cifra);
+    const durCuenta = dicha ? Math.max(0.5, dicha.fin - (ini + 0.1)) : Math.min(1.4, fin - ini - 0.4);
+    T(`(function(){ const o = {v: 0}; const el = document.getElementById("r${i}-num"); tl.fromTo(o, {v: 0}, {v: ${numero.v}, duration: ${r2(durCuenta)}, ease: "power2.out", onUpdate: () => { el.textContent = o.v.toLocaleString("es-ES", {minimumFractionDigits: ${numero.dec}, maximumFractionDigits: ${numero.dec}}); }}, ${r2(ini + 0.1)}); })();`);
   }
   T(`tl.to("#r${i}-in", {opacity: 0, y: -16, duration: 0.22, ease: "power2.in"}, ${r2(fin - 0.24)});`);
 });

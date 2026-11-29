@@ -32,7 +32,7 @@ En la pestaña **Aprobados**:
 
 ## 5. Controles
 - **Pausar todo:** botón *Pausar sistema* en la página, o `pausa: "si"` en `config/sistema.yaml`.
-- **Más o menos vídeos y gasto:** `config/presupuesto.yaml` (`videos_por_dia`). El registro `registro/ejecuciones.md` muestra cuánto gastó cada ejecución. Con una semana de datos te propongo si subir a 2 o 3.
+- **Más o menos vídeos y gasto:** `config/presupuesto.yaml` (`videos_por_dia`). El registro `registro/ejecuciones.md` muestra cuánto gastó cada ejecución. **Dato real de la prueba:** 1 vídeo ≈ 1 USD "equivalente" de uso de Claude (medida de comparación, no un cobro). Con una semana de datos te propongo si subir a 2 o 3.
 - **Cambiar la voz:** `config/sistema.yaml` → `voz:` (`motor: kokoro` cambia al respaldo de código abierto con una línea).
 
 ## 6. Si algo falla
