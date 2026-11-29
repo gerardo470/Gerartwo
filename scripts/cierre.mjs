@@ -31,6 +31,7 @@ for (const id of videos) {
   const dir = ruta("trabajo", id);
   const g = leerJSON(path.join(dir, "guion.json"), null);
   if (!g) continue;
+  spawnSync("node", [ruta("scripts/comparar-revisiones.mjs"), id], { stdio: "ignore" });
   const r = leerJSON(path.join(dir, "resumen.json"), {});
   catalogo.videos[id] = { ...(catalogo.videos[id] || {}), id, titulo: g.titulo, tema: g.tema || g.titulo, formato: g.formato, estilo: g.estilo, voz: r.voz, experimento: g.experimento || null, prueba_ig: !!g.prueba_ig, creado: new Date().toISOString(), estado: "pendiente", duracion_s: r.duracion_s, idea: g.idea_id || null };
   if (!temas.temas.some((t) => t.video === id)) temas.temas.push({ tema: g.tema || g.titulo, angulo: g.angulo || "", video: id, fecha: hoy });

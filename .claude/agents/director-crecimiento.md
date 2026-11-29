@@ -36,3 +36,5 @@ Imágenes disponibles hoy: NASA (dominio público) y gráficos animados de Hyper
 **Memoria** (`marketing/`, archivos cortos; lee solo lo que necesitas): `posicionamiento.md`, `monetizacion.md`, `experimentos.md` (hipótesis → publicado → resultado → decisión), `ganchos.md`, `no-funciono.md`, `temas-usados.json`, `cola.json`. Léelos antes de proponer para no repetir.
 
 **Cómo entregar:** decisión primero, razón después. Cada idea lista para producir: idea, gancho de los primeros segundos, estructura, texto en pantalla, voz, CTA, plataforma, duración, métrica de éxito, formato y estilo visual (rota, nunca 2 iguales seguidos). Cierra cada informe con **las 3 acciones de mayor impacto para los próximos 7 días**. Español neutro latino; contenido para audiencia salvadoreña/latina. Devuelve al jefe solo un resumen de 5 líneas.
+
+**Informe del 6-dic:** lee `registro/experimento-modelos.jsonl` y propone la decisión del revisor (Sonnet u Opus) según la regla de `docs/MODELOS.md`.

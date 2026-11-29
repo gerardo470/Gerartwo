@@ -15,18 +15,19 @@ const subs = fs.existsSync(subDir) ? fs.readdirSync(subDir).filter((f) => f.ends
 
 const ROLES = ["director-crecimiento", "guionista", "director-video", "revisor", "publicista", "publicador", "analista-metricas"];
 function leer(f) {
-  const vistos = new Set(); const porModelo = {}; let rol = null;
+  const vistos = new Set(); const porModelo = {}; let rol = null; let modeloPrimero = null;
   for (const linea of fs.readFileSync(f, "utf8").split("\n")) {
     let d; try { d = JSON.parse(linea); } catch { continue; }
     if (!rol && d.type === "user") { const txt = JSON.stringify(d.message?.content || "").toLowerCase(); rol = ROLES.find((r) => txt.includes(`.claude/agents/${r}.md`) || txt.includes(`eres el ${r.replace("-", " ")}`)) || null; }
     const m = d.message || {}; const u = m.usage;
     if (d.type !== "assistant" || !u || vistos.has(m.id)) continue;
     vistos.add(m.id);
+    if (!modeloPrimero && m.model) modeloPrimero = m.model;
     const t = (porModelo[m.model || "?"] ||= { entrada: 0, salida: 0, cache_lectura: 0, cache_escritura: 0 });
     t.entrada += u.input_tokens || 0; t.salida += u.output_tokens || 0;
     t.cache_lectura += u.cache_read_input_tokens || 0; t.cache_escritura += u.cache_creation_input_tokens || 0;
   }
-  return { porModelo, rol };
+  return { porModelo, rol, modeloPrimero };
 }
 const { presupuesto } = config();
 const precios = presupuesto.precios_referencia || {};
@@ -40,5 +41,8 @@ const tokens = (porModelo) => Object.values(porModelo).reduce((a, t) => a + t.en
 const total = {}; const agentes = {};
 const sumar = (pm) => { for (const [m, t] of Object.entries(pm)) { const x = (total[m] ||= { entrada: 0, salida: 0, cache_lectura: 0, cache_escritura: 0 }); for (const k in t) x[k] += t[k]; } };
 const jefe = leer(principal); sumar(jefe.porModelo); agentes.jefe = tokens(jefe.porModelo);
-for (const s of subs) { const r = leer(s); sumar(r.porModelo); const k = r.rol || "otro"; agentes[k] = (agentes[k] || 0) + tokens(r.porModelo); }
-console.log(JSON.stringify({ ok: true, sesion: path.basename(principal, ".jsonl"), por_modelo: total, agentes, tokens_sin_cache: tokens(total), costo_equivalente_usd: Math.round(costo(total) * 100) / 100 }));
+for (const s of subs) { const r = leer(s); sumar(r.porModelo); const k = r.rol || "otro"; const tk = tokens(r.porModelo); agentes[k] = (agentes[k] || 0) + tk; if (r.rol && r.modeloPrimero) { const kk = `${k}@${familia(r.modeloPrimero)}`; agentes[kk] = (agentes[kk] || 0) + tk; } }
+const costoEq = Math.round(costo(total) * 100) / 100;
+const cap = Number(presupuesto.capacidad_ventana_5h_usd_eq) || 0;
+const extra = cap > 0 ? { pct_ventana_5h: Math.round((costoEq / cap) * 1000) / 10, ...(costoEq > 0 ? { ejecuciones_por_ventana: Math.floor(cap / costoEq) } : {}) } : {};
+console.log(JSON.stringify({ ok: true, sesion: path.basename(principal, ".jsonl"), por_modelo: total, agentes, tokens_sin_cache: tokens(total), costo_equivalente_usd: costoEq, ...extra }));

@@ -21,6 +21,8 @@ if (arreglo && revision.veredicto === "cambios") {
   revision.veredicto = "corregido";
   revision.notas = `${revision.notas || ""} Cambios aplicados: ${arreglo.resumen || arreglo.que || "sí"}`.trim();
 }
+const opus = leerJSON(path.join(dir, "revision-opus.json"), null);
+if (opus) revision.notas = `${revision.notas || ""} · Opus (prueba): ${opus.veredicto || "?"} · ¿en serie? ${opus.parece_en_serie || "?"}`.trim();
 const ahora = new Date();
 const caduca = new Date(ahora.getTime() + (sistema.aprobacion?.caduca_horas || 48) * 3600e3);
 
@@ -40,7 +42,7 @@ const item = {
   redes: textos,
   datos: guion.datos || [],
   imagenes: [...new Map((recursos.escenas || []).flatMap((x) => (x.b ? [x, x.b] : [x])).filter((r) => r.archivo && !r.reutilizada).map((r) => [r.id, { titulo: r.titulo, fuente: r.fuente, licencia: r.licencia, url: r.url_pagina }])).values()],
-  revision: { veredicto: revision.veredicto || "sin revisión", en_serie: revision.parece_en_serie || "?", notas: revision.notas || "" },
+  revision: { veredicto: revision.veredicto || "sin revisión", en_serie: revision.parece_en_serie || "?", notas: revision.notas || "", ...(opus ? { opus: { veredicto: opus.veredicto || "?", en_serie: opus.parece_en_serie || "?", nota: opus.notas || "" } } : {}) },
   version_de: guion.version_de || null,
 };
 escribirJSON(path.join(dir, "item.json"), item);
