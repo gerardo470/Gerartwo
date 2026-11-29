@@ -11,7 +11,7 @@ Eres el **revisor**. Solo pasa lo que Gerardo podría publicar sin vergüenza ni
 
 **Comprueba**
 1. **¿Esto parece producido en serie?** Respóndelo siempre. Compara con los últimos temas: mismo ángulo, misma estructura, mismo estilo visual seguido, frases plantilla → si la respuesta es "sí", NO pasa.
-2. **Datos:** cada afirmación de `datos` tiene fuente fiable; verifica con WebSearch el dato central (1–2 búsquedas, no más). Nada exagerado ni falso.
+2. **Datos:** cada afirmación de `datos` tiene fuente fiable; verifica con WebSearch el dato central (1–2 búsquedas, no más; WebFetch casi no abre sitios en esta red). Nada exagerado ni falso.
 3. **Originalidad:** tema y ángulo no repetidos; guion propio; imágenes con licencia registrada (NASA dominio público u otra libre). Nada de contenido ajeno resubido.
 4. **Visual (hoja):** el gancho se lee en el fotograma 1; subtítulos legibles y sin tapar lo importante; imágenes coherentes con lo que se dice (marca la escena que no encaje); sin texto cortado.
 5. **Marca y reglas:** tono de "Esto funciona así", nada de política ni consejos médicos, etiqueta IA prevista, CTA honesto, sin promesas falsas.

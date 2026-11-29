@@ -28,7 +28,12 @@ guion.id = id;
 
 function correr(cmd, args, etiqueta, opciones = {}) {
   const r = spawnSync(cmd, args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, timeout: 15 * 60e3, ...opciones });
-  if (r.status !== 0) fallo(`falló el paso "${etiqueta}"`, (r.stderr || r.stdout || r.error || "").toString().slice(-600));
+  if (r.status !== 0) {
+    // El detalle útil: la línea JSON de error del script, o las últimas líneas de stderr
+    const json = (r.stdout || "").split("\n").filter((l) => l.startsWith("{") && l.includes('"ok": false') || l.includes('"ok":false')).pop();
+    const ultimas = (r.stderr || String(r.error || "")).split("\n").filter(Boolean).slice(-4).join(" | ");
+    fallo(`falló el paso "${etiqueta}"`, (json || ultimas || r.stdout || "").slice(0, 600));
+  }
   return r.stdout;
 }
 const ultimaLineaJSON = (s) => JSON.parse(s.trim().split("\n").filter((l) => l.startsWith("{")).pop());

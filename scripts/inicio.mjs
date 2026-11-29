@@ -82,6 +82,8 @@ let cupo = Math.max(0, (presupuesto.videos_por_dia || 1) - yaHechos);
 if (plan.tipo === "semanal") cupo = 0; // el domingo se dedica a la estrategia semanal
 plan.cambios = plan.cambios.slice(0, cupo); // un cambio pedido usa el cupo del día (máx. 1 reintento)
 plan.producir_nuevos = Math.max(0, cupo - plan.cambios.length);
+// Modelo y esfuerzo de cada agente (el jefe los pasa al lanzar cada subagente)
+plan.modelos = Object.fromEntries(Object.entries(presupuesto.modelos || {}).map(([k, m]) => [k, { model: m, effort: presupuesto.esfuerzo?.[k] || "low" }]));
 plan.presupuesto = { videos_por_dia: presupuesto.videos_por_dia, ya_hechos_hoy: yaHechos, tope_costo_equivalente: presupuesto.tope_costo_equivalente_por_ejecucion, tope_tokens_subagentes: presupuesto.tope_tokens_subagentes_por_ejecucion };
 
 // ---------- Siguiente idea, rotando formato y estilo ----------

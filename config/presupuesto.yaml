@@ -29,7 +29,7 @@ modelos:
   director-video: sonnet
   revisor: sonnet
   publicista: sonnet
-  publicador: haiku
+  publicador: sonnet          # arranca con Sonnet; Haiku cuando la receta funcione
   analista-metricas: haiku
 
 # Esfuerzo de razonamiento: el más bajo que funcione.
@@ -44,3 +44,10 @@ esfuerzo:
 
 # Créditos de herramientas pagadas: $0. No usar ElevenLabs, Higgsfield ni nada de pago.
 presupuesto_herramientas_usd: 0
+
+# Precios de REFERENCIA por millón de tokens (API pública) para convertir tokens en "costo equivalente".
+# No es lo que pagas (tienes plan Pro): sirve para comparar ejecuciones. Ajústalos si cambian.
+precios_referencia:
+  haiku:  { entrada: 1.0, salida: 5.0,  cache_lectura: 0.10, cache_escritura: 1.25 }
+  sonnet: { entrada: 3.0, salida: 15.0, cache_lectura: 0.30, cache_escritura: 3.75 }
+  opus:   { entrada: 5.0, salida: 25.0, cache_lectura: 0.50, cache_escritura: 6.25 }

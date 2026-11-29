@@ -22,7 +22,12 @@ def palabras_de(texto):
 
 
 async def edge_escena(texto, voz, velocidad, salida):
-    import edge_tts
+    import edge_tts, ssl
+    import edge_tts.communicate as _c
+    # En la nube el tráfico pasa por un proxy con su propio certificado: usa el del sistema si existe
+    ca = os.environ.get("SSL_CERT_FILE") or os.environ.get("REQUESTS_CA_BUNDLE")
+    if ca and os.path.exists(ca):
+        _c._SSL_CTX = ssl.create_default_context(cafile=ca)
     kw = {"boundary": "WordBoundary"}
     if os.environ.get("HTTPS_PROXY"):
         kw["proxy"] = os.environ["HTTPS_PROXY"]
@@ -100,14 +105,19 @@ def main():
     carpeta = os.path.join(a.trabajo, "voz")
     os.makedirs(carpeta, exist_ok=True)
     motor, voz, aviso = a.motor, a.voz, None
+    def corto(ex):
+        return f"{type(ex).__name__}: {str(ex)[:220]}"
     try:
         partes = sintetizar(guion["escenas"], motor, voz, a.velocidad, carpeta)
     except Exception as ex:  # cae al respaldo de código abierto
         if not a.respaldo or a.respaldo == motor:
-            raise
-        aviso = f"{motor} falló ({type(ex).__name__}: {str(ex)[:120]}); se usó {a.respaldo}"
+            print(json.dumps({"ok": False, "error": f"voz {motor}: {corto(ex)}"}, ensure_ascii=False)); sys.exit(1)
+        aviso = f"{motor} falló ({corto(ex)}); se usó {a.respaldo}"
         motor, voz = a.respaldo, a.voz_respaldo
-        partes = sintetizar(guion["escenas"], motor, voz, a.velocidad, carpeta)
+        try:
+            partes = sintetizar(guion["escenas"], motor, voz, a.velocidad, carpeta)
+        except Exception as ex2:
+            print(json.dumps({"ok": False, "error": f"falló la voz principal y la de respaldo. Principal: {aviso}. Respaldo: {corto(ex2)}"}, ensure_ascii=False)); sys.exit(1)
 
     # Une escenas con una pausa corta y acumula tiempos
     escenas, lista, t = [], [], 0.0

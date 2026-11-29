@@ -1,6 +1,6 @@
 // Cierre de cada ejecución (cero tokens): registro, temas usados, cola, recursos, estado y commit + push.
-// Uso: node scripts/cierre.mjs --tipo diaria --sesion <id> --videos <id1,id2> --consumo '<json de get_session.usage>'
-//        [--agentes 'guionista=12345,revisor=8000'] [--estado ok|parcial|error|pausa] [--nota "texto"]
+// Uso: node scripts/cierre.mjs --tipo diaria --videos <id1,id2> [--estado ok|parcial|error|pausa] [--nota "texto"]
+//      (el consumo se mide solo con scripts/consumo.mjs)
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
@@ -9,9 +9,17 @@ import { ruta, leerJSON, escribirJSON, agregarLinea, leerLineas, fechaSV, config
 const arg = (k, d = "") => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : d);
 const tipo = arg("--tipo", "diaria");
 const videos = arg("--videos").split(",").filter(Boolean);
+// Consumo real medido de la transcripción local (scripts/consumo.mjs); --consumo solo si se quiere forzar
+let medido = {};
+try { medido = JSON.parse(execFileSync("node", [ruta("scripts/consumo.mjs")], { encoding: "utf8" })); } catch { medido = {}; }
 let consumo = {};
-try { consumo = JSON.parse(arg("--consumo", "{}")); } catch { consumo = { error: "consumo ilegible" }; }
-const agentes = Object.fromEntries(arg("--agentes").split(",").filter(Boolean).map((p) => { const [k, v] = p.split("="); return [k, Number(v) || 0]; }));
+try { consumo = JSON.parse(arg("--consumo", "{}")); } catch { consumo = {}; }
+if (!Object.keys(consumo).length && medido.ok) {
+  const t = Object.values(medido.por_modelo).reduce((a, x) => ({ input_tokens: a.input_tokens + x.entrada, output_tokens: a.output_tokens + x.salida, cache_read_tokens: a.cache_read_tokens + x.cache_lectura, cache_write_tokens: a.cache_write_tokens + x.cache_escritura }), { input_tokens: 0, output_tokens: 0, cache_read_tokens: 0, cache_write_tokens: 0 });
+  consumo = { ...t, cost_usd: medido.costo_equivalente_usd, por_modelo: medido.por_modelo };
+}
+const agentes = medido.ok ? Object.fromEntries(Object.entries(medido.agentes).filter(([k]) => k !== "jefe")) : Object.fromEntries(arg("--agentes").split(",").filter(Boolean).map((p) => { const [k, v] = p.split("="); return [k, Number(v) || 0]; }));
+if (medido.ok) agentes.jefe = medido.agentes.jefe;
 const { presupuesto } = config();
 const hoy = fechaSV();
 
@@ -41,12 +49,12 @@ escribirJSON(ruta("marketing/temas-usados.json"), temas);
 escribirJSON(ruta("marketing/cola.json"), cola);
 
 // ---------- Registro de la ejecución ----------
-const tokensAgentes = Object.values(agentes).reduce((a, b) => a + b, 0);
+const tokensAgentes = Object.entries(agentes).filter(([k]) => k !== "jefe").reduce((a, [, b]) => a + b, 0);
 const costo = Number(consumo.cost_usd ?? consumo.costo ?? NaN);
 const entrada = {
   fecha: hoy, inicio: leerJSON(ruta("estado/estado.json"), {}).ejecucion?.inicio || null, fin: new Date().toISOString(),
-  tipo, sesion: arg("--sesion") || null, estado: arg("--estado", "ok"), videos: videos.length, ids: videos,
-  consumo: { costo_equivalente_usd: isNaN(costo) ? null : costo, tokens_entrada: consumo.input_tokens ?? null, tokens_salida: consumo.output_tokens ?? null, cache_lectura: consumo.cache_read_tokens ?? null, cache_escritura: consumo.cache_write_tokens ?? null },
+  tipo, sesion: arg("--sesion") || medido.sesion || null, estado: arg("--estado", "ok"), videos: videos.length, ids: videos,
+  consumo: { costo_equivalente_usd: isNaN(costo) ? null : costo, tokens_entrada: consumo.input_tokens ?? null, tokens_salida: consumo.output_tokens ?? null, cache_lectura: consumo.cache_read_tokens ?? null, cache_escritura: consumo.cache_write_tokens ?? null, por_modelo: consumo.por_modelo || null },
   agentes, tokens_subagentes: tokensAgentes,
   sobre_presupuesto: (!isNaN(costo) && costo > presupuesto.tope_costo_equivalente_por_ejecucion) || tokensAgentes > presupuesto.tope_tokens_subagentes_por_ejecucion,
   nota: arg("--nota") || "",
