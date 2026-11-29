@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Genera la narración y los tiempos por palabra (cero tokens).
 
-Uso: python3 scripts/voz.py <carpeta-trabajo> --motor edge|kokoro --voz <id> [--velocidad -4%] [--respaldo kokoro]
+Uso: python3 scripts/voz.py <carpeta-trabajo> --motor edge|kokoro|azure --voz <id> [--velocidad -4%] [--respaldo kokoro]
 Lee guion.json (escenas[].narracion) y escribe voz/voz.mp3 + voz/tiempos.json.
 Cada escena se sintetiza por separado: así los cortes de escena son exactos.
 """
@@ -76,6 +76,45 @@ def kokoro_escena(texto, voz, velocidad, salida):
     return marcas
 
 
+def azure_escena(texto, voz, velocidad, salida):
+    """Azure TTS (F0) por API REST. La clave la inyecta el proxy de red (no hay claves en el código).
+    Sin tiempos por palabra: sintetiza por frase y reparte cada frase por número de letras (como Kokoro)."""
+    from xml.sax.saxutils import escape
+    region = os.environ.get("GERARTWO_AZURE_REGION", "eastus")
+    url = f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1"
+    frases = [f.strip() for f in re.split(r"(?<=[.!?…])\s+", texto) if f.strip()]
+    partes, marcas, t = [], [], 0.0
+    lang = "-".join(voz.split("-")[:2]) or "es-ES"
+    for k, fr in enumerate(frases):
+        ssml = (f"<speak version='1.0' xml:lang='{lang}'><voice name='{voz}'>"
+                f"<prosody rate='{velocidad or '0%'}'>{escape(fr)}</prosody></voice></speak>")
+        f = salida.replace(".mp3", f"-az{k}.mp3")
+        subprocess.run(["curl", "-sSf", "--max-time", "60", "-X", "POST", url,
+                        "-H", "Ocp-Apim-Subscription-Key: proxy-injected",
+                        "-H", "Content-Type: application/ssml+xml",
+                        "-H", "X-Microsoft-OutputFormat: audio-24khz-48kbitrate-mono-mp3",
+                        "-H", "User-Agent: GerartwoBot", "--data-binary", ssml, "-o", f],
+                       check=True, capture_output=True)
+        d = dur(f)
+        ws = palabras_de(fr)
+        total = sum(len(w) + 1 for w in ws) or 1
+        c = t
+        for w in ws:
+            dw = d * (len(w) + 1) / total
+            marcas.append({"t": re.sub(r"[.,]+$", "", w), "ini": round(c, 3), "fin": round(c + dw * 0.92, 3)})
+            c += dw
+        partes.append(f)
+        t += d
+    lista = salida.replace(".mp3", "-az.txt")
+    with open(lista, "w") as fh:
+        fh.writelines(f"file '{os.path.abspath(x)}'\n" for x in partes)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lista,
+                    "-b:a", "128k", salida], check=True)
+    for x in partes + [lista]:
+        os.remove(x)
+    return marcas
+
+
 def sintetizar(escenas, motor, voz, velocidad, carpeta):
     resultado = []
     for i, e in enumerate(escenas):
@@ -83,6 +122,8 @@ def sintetizar(escenas, motor, voz, velocidad, carpeta):
         texto = e["narracion"].strip()
         if motor == "edge":
             marcas = asyncio.run(edge_escena(texto, voz, velocidad, f))
+        elif motor == "azure":
+            marcas = azure_escena(texto, voz, velocidad, f)
         else:
             marcas = kokoro_escena(texto, voz, velocidad, f)
         if not marcas:

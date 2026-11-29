@@ -36,7 +36,7 @@ const item = {
   portada_cuadricula: urls.cuadricula || null,
   redes: textos,
   datos: guion.datos,
-  imagenes: [...new Map(recursos.escenas.filter((r) => r.archivo && !r.reutilizada).map((r) => [r.id, { titulo: r.titulo, fuente: r.fuente, licencia: r.licencia, url: r.url_pagina }])).values()],
+  imagenes: [...new Map(recursos.escenas.flatMap((x) => (x.b ? [x, x.b] : [x])).filter((r) => r.archivo && !r.reutilizada).map((r) => [r.id, { titulo: r.titulo, fuente: r.fuente, licencia: r.licencia, url: r.url_pagina }])).values()],
   revision: { veredicto: revision.veredicto || "sin revisión", en_serie: revision.parece_en_serie || "?", notas: revision.notas || "" },
   version_de: guion.version_de || null,
 };
