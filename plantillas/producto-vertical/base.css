@@ -17,7 +17,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .escena-luz { position: absolute; inset: -20%; z-index: 2; opacity: 0; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.16) 50%, rgba(255,255,255,0) 62%); }
 
 /* Nombre de la pieza o perfume (y 290–430) */
-.bloque-nombre { position: absolute; left: 120px; width: 768px; top: 290px; z-index: 8; text-align: center; }
+.bloque-nombre { position: absolute; left: 120px; width: 768px; top: 312px; z-index: 8; text-align: center; }
 .nombre { font-family: var(--fuente-titulo); font-weight: var(--peso-titulo); line-height: 1.02; text-transform: uppercase; opacity: 0; text-shadow: 0 6px 28px rgba(0,0,0,.7); }
 .insignia { display: inline-block; margin-top: 12px; padding: 9px 26px; font-size: 30px; font-weight: 600; opacity: 0; border: 2px solid var(--borde); background: rgba(0,0,0,.6); }
 .insignia b { font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--acento); }
@@ -33,7 +33,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .texto-in em { font-style: normal; color: var(--acento); }
 
 /* Subtítulos palabra por palabra (x 120–780) */
-#subs { position: absolute; left: 120px; width: 660px; top: 1010px; height: 170px; z-index: 9; }
+#subs { position: absolute; left: 120px; width: 660px; top: 1002px; height: 160px; z-index: 9; }
 .grupo { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; visibility: hidden; line-height: 1.12; }
 .palabra { display: inline-block; margin: 0 .2em; font-family: "Montserrat"; font-weight: 800; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9); }
 
@@ -48,4 +48,4 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .cta-marca { margin-top: 10px; font-size: 28px; font-weight: 600; letter-spacing: .12em; color: var(--acento); }
 
 /* Aviso legal pequeño (permanente) */
-.aviso { position: absolute; left: 120px; width: 660px; top: 1196px; z-index: 10; text-align: center; font-size: 22px; line-height: 1.2; font-weight: 600; color: rgba(255,255,255,.82); text-shadow: 0 2px 8px rgba(0,0,0,.9); }
+.aviso { position: absolute; left: 120px; width: 660px; top: 1178px; z-index: 10; text-align: center; font-size: 28px; line-height: 1.12; font-weight: 600; color: #ffffff; text-shadow: 0 2px 8px rgba(0,0,0,.9); }

@@ -9,4 +9,4 @@
 .texto-in { border-radius: 14px; border-left: 0; border: 2px solid var(--borde); font-weight: 600; }
 .cta-in { border-radius: 30px; border-color: var(--borde); }
 .cta-txt { font-size: 60px; text-transform: none; }
-.aviso { color: rgba(255,243,210,.85); }
+.aviso { color: #fff3d2; }
