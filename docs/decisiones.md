@@ -15,7 +15,6 @@
 | **Publicación manual** desde la página por ahora | Upload-Post gratis no alcanza. Fase 2: API oficial de Meta (gratis) para Instagram y Facebook, y navegador en tu laptop para YouTube y TikTok. |
 | **Música** desde la biblioteca de cada app al subir | Licencia de la plataforma, $0 y sin reclamos de copyright. El vídeo sale solo con voz. |
 | Domingo = estrategia (sin vídeo) | Investigar tendencias una vez por semana y usarlas toda la semana. |
-
 | La tarea llama **directo** a `add_repo` antes de clonar | La sesión programada no trae el repositorio autorizado; sin `add_repo` no puede guardar el registro (push 403). Probado: llamado directo funciona. |
 | Commits con autor `noreply@anthropic.com` y nunca reescribir historia | Lo exige el entorno de Claude Code; reescribir commits gastaba tokens. |
 | Fondo ambiental (la misma foto desenfocada con FFmpeg) | Llena la pantalla completa sin filtros CSS sobre fotos; lo pidió el revisor en la prueba. |
