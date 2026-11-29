@@ -19,7 +19,7 @@ Página de aprobación: `pagina_aprobacion` en `config/sistema.yaml` (lo llamare
    f. `node scripts/item-aprobacion.mjs <id> video=<url> tiktok=<url> instagram=<url> youtube=<url> facebook=<url> cuadricula=<url>` (las url `/_blob/…` del paso e).
    g. **ArtifactData** `set`: collection `videos`, doc_id `<id>`, `file_path` `trabajo/<id>/item.json`.
    **Presupuesto:** suma los tokens que reporta cada subagente. Si la suma pasa `tope_tokens_subagentes`, no empieces otro vídeo: cierra limpio.
-6. Consumo real: **get_session** (sin session_id) → copia `external_metadata.usage` y el `id` de la sesión.
+6. Consumo real: **get_session** (sin session_id) → copia `external_metadata.usage` y el `id` de la sesión. Si esa herramienta no existe, usa `{}` y sigue.
 7. `node scripts/cierre.mjs --tipo diaria --sesion <id sesión> --videos <ids subidos, separados por coma> --consumo '<usage JSON>' --agentes 'guionista=<tokens>,revisor=<tokens>' --estado ok --nota "<1 línea>"`
 8. Termina con 1–2 líneas en español: `N vídeo(s) listos para aprobar: <títulos>. Ábrelos aquí: <URL>`. Si no hubo vídeo, di por qué.
 
