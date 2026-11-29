@@ -12,7 +12,7 @@ import YAML from "yaml";
 const args = process.argv.slice(2);
 const iSim = args.indexOf("--simular-pexels");
 const archivoSim = iSim >= 0 ? args[iSim + 1] : null;
-const dir = path.resolve(args.find((a, k) => !a.startsWith("--") && k !== iSim + 1) || ".");
+const dir = path.resolve(args.find((a, k) => !a.startsWith("--") && (iSim < 0 || k !== iSim + 1)) || ".");
 const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 
 const guion = archivoSim ? { escenas: [] } : JSON.parse(fs.readFileSync(path.join(dir, "guion.json"), "utf8"));

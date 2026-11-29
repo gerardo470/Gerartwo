@@ -1,0 +1,10 @@
+/* PAPEL: formas recortadas con sombra suave y textura de papel hecha con CSS. */
+:root { --fuente-titulo: "Playfair Display"; }
+.p { position: absolute; box-shadow: 0 -8px 26px rgba(40,20,10,.30), 0 3px 6px rgba(40,20,10,.25); }
+.p-grano { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: .5;
+  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 2px, rgba(0,0,0,.035) 2px 4px), radial-gradient(rgba(0,0,0,.07) 1px, rgba(0,0,0,0) 1.5px);
+  background-size: auto, 7px 7px; }
+.rotulo-in { background: #f7f0e1; color: #3b2a20; font-family: "Playfair Display"; font-weight: 700; text-transform: none; font-size: 58px; border-radius: 6px; box-shadow: 0 8px 22px rgba(0,0,0,.35); transform-origin: 50% 50%; }
+.rotulo-in em { color: #c8442f; }
+.gancho-in { border-color: #f7f0e1; background: rgba(40,24,18,.78); }
+.gancho .gancho-txt { font-family: "Playfair Display"; text-transform: none; font-weight: 700; }

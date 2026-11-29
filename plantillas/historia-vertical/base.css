@@ -1,0 +1,41 @@
+/* Base común de las historias (1080x1920). Cada estilo pone el escenario y el rótulo. */
+:root { --azul: #2e9bff; --blanco: #fff; --fondo: #050608; --fuente-titulo: "Montserrat"; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--fondo); }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Montserrat"; color: var(--blanco); background: var(--fondo); }
+.escena { position: absolute; inset: 0; overflow: hidden; }
+.escena-in { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+.capa { position: absolute; left: -160px; top: 0; width: 1400px; height: 1920px; }
+.capa svg { display: block; width: 1400px; height: 1920px; }
+.capa-completa { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#scrim { position: absolute; left: 0; width: 1080px; top: 880px; height: 600px; z-index: 6; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.42) 40%, rgba(0,0,0,.42) 65%, rgba(0,0,0,0)); }
+#vineta { position: absolute; inset: 0; z-index: 7; pointer-events: none; background: radial-gradient(90% 60% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.6) 100%); }
+
+/* Tarjeta de inicio (fotograma 0 = gancho). Zona segura: x 120–888, y 300 en adelante */
+.gancho { position: absolute; left: 120px; width: 768px; top: 330px; z-index: 9; text-align: center; }
+.gancho-in { display: inline-block; width: 768px; padding: 34px 30px 38px; border-radius: 28px; background: rgba(4,5,10,.72); border: 3px solid var(--azul); }
+.gancho .parte { font-weight: 800; font-size: 44px; letter-spacing: .22em; color: var(--azul); text-transform: uppercase; }
+.gancho .serie { margin-top: 8px; font-weight: 600; font-size: 38px; color: rgba(255,255,255,.85); }
+.gancho .gancho-txt { margin-top: 22px; font-family: var(--fuente-titulo); font-weight: 800; font-size: 76px; line-height: 1.04; text-transform: uppercase; letter-spacing: -.02em; }
+.gancho em, .rotulo em { font-style: normal; color: var(--azul); }
+
+/* Rótulo de pantalla (palabra o frase clave de la escena) */
+.rotulo { position: absolute; left: 120px; width: 768px; top: 320px; z-index: 8; text-align: center; }
+.rotulo-in { display: inline-block; padding: 18px 36px 20px; font-weight: 800; font-size: 58px; line-height: 1.08; text-transform: uppercase; opacity: 0;
+  background: rgba(4,5,10,.7); border-radius: 18px; }
+
+/* Subtítulos palabra por palabra: blancos, resaltado azul */
+#subs { position: absolute; left: 120px; width: 660px; top: 1040px; height: 180px; z-index: 9; }
+.grupo { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; visibility: hidden; line-height: 1.12; }
+.palabra { display: inline-block; margin: 0 .2em; font-family: "Montserrat"; font-weight: 800; color: var(--blanco); text-shadow: 0 4px 18px rgba(0,0,0,.9), 0 0 2px rgba(0,0,0,.95); }
+
+#barra { position: absolute; left: 0; right: 0; top: 176px; height: 6px; z-index: 9; background: rgba(255,255,255,.1); }
+#barra-in { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: var(--azul); transform-origin: 0 50%; }
+
+/* Tarjeta final */
+.cierre { position: absolute; left: 120px; width: 768px; top: 330px; z-index: 10; text-align: center; }
+.cierre-in { display: inline-block; width: 768px; padding: 36px 30px 40px; border-radius: 28px; background: rgba(4,5,10,.86); border: 3px solid var(--azul); opacity: 0; }
+.c-titulo { font-weight: 800; font-size: 84px; letter-spacing: -.02em; }
+.c-sub { margin-top: 12px; font-weight: 700; font-size: 48px; color: var(--azul); text-transform: uppercase; letter-spacing: .12em; }
+.c-nota { margin-top: 14px; font-weight: 600; font-size: 28px; color: rgba(255,255,255,.7); }

@@ -1,0 +1,51 @@
+/* Base común de los anuncios de producto (1080x1920). Los looks (looks/chains.css, looks/estrato.css) cambian variables y adornos.
+   Zona segura: texto en x 120–888 (y<840) y x 120–780 (y 840–1248), y 290–1248. */
+:root { --fondo: #08080a; --fondo-2: #14151a; --acento: #ffffff; --borde: #c8ccd4; --texto: #ffffff;
+  --fuente-titulo: "Montserrat"; --fuente-texto: "Montserrat"; --peso-titulo: 800; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--fondo); }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: var(--fuente-texto); color: var(--texto); }
+#fondo { position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 42%, var(--fondo-2) 0%, var(--fondo) 72%); }
+#vineta { position: absolute; inset: 0; z-index: 7; pointer-events: none; background: radial-gradient(90% 60% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.7) 100%); }
+
+.escena { position: absolute; inset: 0; }
+.escena-fondo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; opacity: 0; }
+/* Marco de la foto: x 120–888, y 450–980 */
+.escena-media { position: absolute; left: 120px; top: 450px; width: 768px; height: 530px; overflow: hidden; opacity: 0; border: 3px solid var(--borde); }
+.escena-media img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.escena-media::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; z-index: 1; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.5)); }
+.escena-luz { position: absolute; inset: -20%; z-index: 2; opacity: 0; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.16) 50%, rgba(255,255,255,0) 62%); }
+
+/* Nombre de la pieza o perfume (y 290–430) */
+.bloque-nombre { position: absolute; left: 120px; width: 768px; top: 290px; z-index: 8; text-align: center; }
+.nombre { font-family: var(--fuente-titulo); font-weight: var(--peso-titulo); line-height: 1.02; text-transform: uppercase; opacity: 0; text-shadow: 0 6px 28px rgba(0,0,0,.7); }
+.insignia { display: inline-block; margin-top: 12px; padding: 9px 26px; font-size: 30px; font-weight: 600; opacity: 0; border: 2px solid var(--borde); background: rgba(0,0,0,.6); }
+.insignia b { font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--acento); }
+
+/* Precio: dentro de la foto, abajo a la izquierda (x ≤ 780) */
+.precio { position: absolute; left: 144px; top: 868px; width: 620px; z-index: 8; }
+.precio-in { display: inline-flex; gap: 12px; opacity: 0; }
+.precio-in span { padding: 10px 24px; font-size: 40px; font-weight: 800; background: var(--acento); color: #0b0b0d; }
+
+/* Texto en pantalla de cada escena: arriba dentro de la foto */
+.texto { position: absolute; left: 144px; width: 720px; top: 474px; z-index: 8; text-align: left; }
+.texto-in { display: inline-block; max-width: 720px; padding: 10px 24px; font-size: 40px; font-weight: 700; line-height: 1.1; opacity: 0; background: rgba(0,0,0,.72); border-left: 6px solid var(--acento); }
+.texto-in em { font-style: normal; color: var(--acento); }
+
+/* Subtítulos palabra por palabra (x 120–780) */
+#subs { position: absolute; left: 120px; width: 660px; top: 1010px; height: 170px; z-index: 9; }
+.grupo { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; visibility: hidden; line-height: 1.12; }
+.palabra { display: inline-block; margin: 0 .2em; font-family: "Montserrat"; font-weight: 800; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9); }
+
+#barra { position: absolute; left: 0; right: 0; top: 176px; height: 6px; z-index: 9; background: rgba(255,255,255,.08); }
+#barra-in { position: absolute; inset: 0; background: var(--acento); transform-origin: 0 50%; }
+
+/* Tarjeta final (CTA) en el lugar del nombre */
+.cta { position: absolute; left: 120px; width: 768px; top: 300px; z-index: 10; text-align: center; }
+.cta-in { display: inline-block; max-width: 768px; padding: 26px 40px; border: 4px solid var(--acento); background: rgba(5,5,7,.9); opacity: 0; }
+.cta-txt { font-family: var(--fuente-titulo); font-weight: var(--peso-titulo); font-size: 66px; line-height: 1.05; text-transform: uppercase; }
+.cta-txt em { font-style: normal; color: var(--acento); }
+.cta-marca { margin-top: 10px; font-size: 28px; font-weight: 600; letter-spacing: .12em; color: var(--acento); }
+
+/* Aviso legal pequeño (permanente) */
+.aviso { position: absolute; left: 120px; width: 660px; top: 1196px; z-index: 10; text-align: center; font-size: 22px; line-height: 1.2; font-weight: 600; color: rgba(255,255,255,.82); text-shadow: 0 2px 8px rgba(0,0,0,.9); }
