@@ -54,6 +54,54 @@ if (estilo === "cosmos") {
   }
 }
 
+// ---- Diagramas (escenas sin foto): formas CSS/SVG en línea con los colores de marca ----
+function diagrama(i, d, ini, dur) {
+  const L = [];
+  const at = (k, tot) => r2(ini + 0.45 + (Math.min(dur * 0.55, 2.2) * k) / Math.max(1, tot));
+  const tipo = d.tipo;
+  if (tipo === "barras") {
+    const v = (d.valores || []).slice(0, 5).map(([et, val]) => [String(et), Number(val) || 0]);
+    const max = Math.max(...v.map((x) => x[1]), 1);
+    const col = v.map(([et, val], k) => {
+      const alto = Math.max(14, Math.round((val / max) * 400));
+      const top = val === max ? "oro" : "azul";
+      L.push(`tl.fromTo("#e${i}-b${k}", {scaleY: 0}, {scaleY: 1, duration: 0.7, ease: "power3.out"}, ${at(k, v.length)});`);
+      L.push(`tl.fromTo("#e${i}-v${k}", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.4}, ${r2(at(k, v.length) + 0.45)});`);
+      return `<div class="barra-col"><div id="e${i}-v${k}" class="barra-val">${esc(val.toLocaleString("es-ES"))}${d.unidad ? `<small>${esc(d.unidad)}</small>` : ""}</div><div id="e${i}-b${k}" class="barra-b ${top}" style="height:${alto}px"></div><div class="barra-et">${esc(et)}</div></div>`;
+    });
+    return { html: `<div class="diag-barras">${col.join("")}</div>`, tl: L };
+  }
+  if (tipo === "ciclo") {
+    const pasos = (d.pasos || []).slice(0, 5).map(String);
+    const N = Math.max(pasos.length, 1);
+    const chips = pasos.map((t, k) => {
+      const a = -Math.PI / 2 + (k * 2 * Math.PI) / N;
+      const x = r2(380 + 255 * Math.cos(a) - 115), y = r2(320 + 215 * Math.sin(a) - 45);
+      L.push(`tl.fromTo("#e${i}-p${k}", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)"}, ${at(k, N)});`);
+      return `<div id="e${i}-p${k}" class="ciclo-paso" style="left:${x}px;top:${y}px"><b>${k + 1}</b><span>${esc(t)}</span></div>`;
+    });
+    L.push(`tl.fromTo("#e${i}-anillo", {strokeDashoffset: 1700}, {strokeDashoffset: 0, duration: ${r2(Math.min(dur * 0.6, 2.4))}, ease: "power1.inOut"}, ${r2(ini + 0.3)});`);
+    L.push(`(function(){ const o = {a: 0}; const el = document.getElementById("e${i}-punto"); tl.fromTo(o, {a: 0}, {a: 6.2832, duration: ${r2(Math.max(dur - 0.8, 1))}, ease: "none", onUpdate: () => { el.style.transform = "translate(" + (255 * Math.sin(o.a) - 14) + "px," + (-215 * Math.cos(o.a) - 14) + "px)"; }}, ${r2(ini + 0.5)}); })();`);
+    return { html: `<svg class="ciclo-svg" viewBox="0 0 760 640" width="760" height="640"><ellipse id="e${i}-anillo" cx="380" cy="320" rx="255" ry="215" fill="none" stroke="#2e9bff" stroke-width="5" stroke-dasharray="1700" stroke-linecap="round" opacity=".7"/></svg><div id="e${i}-punto" class="ciclo-punto" style="left:380px;top:320px"></div>${chips.join("")}`, tl: L };
+  }
+  if (tipo === "escala") {
+    const v = (d.valores || [d.a, d.b]).filter(Boolean).slice(0, 2).map((x) => (Array.isArray(x) ? x : [x.etiqueta, x.valor]));
+    const max = Math.max(...v.map((x) => Number(x[1]) || 1));
+    const circ = v.map(([et, val], k) => {
+      const D_ = Math.max(34, Math.round((Number(val) / max) * 430));
+      L.push(`tl.fromTo("#e${i}-c${k}", {scale: 0}, {scale: 1, duration: 0.7, ease: "back.out(1.4)"}, ${at(k, v.length)});`);
+      return `<div class="escala-col"><div id="e${i}-c${k}" class="escala-c ${k === 0 ? "azul" : "oro"}" style="width:${D_}px;height:${D_}px"></div><div class="escala-et">${esc(et)}</div></div>`;
+    });
+    const razon = v.length === 2 ? Math.round((Math.max(v[0][1], v[1][1]) / Math.max(1, Math.min(v[0][1], v[1][1]))) * 10) / 10 : 0;
+    if (razon > 1.05) { L.push(`tl.fromTo("#e${i}-x", {opacity: 0, y: -16}, {opacity: 1, y: 0, duration: 0.5}, ${at(2, 2)});`); }
+    return { html: `<div class="diag-escala">${razon > 1.05 ? `<div id="e${i}-x" class="escala-x">×${esc(razon.toLocaleString("es-ES"))}</div>` : ""}<div class="escala-fila">${circ.join("")}</div></div>`, tl: L };
+  }
+  // icono (por defecto): símbolo grande dentro de un anillo giratorio
+  L.push(`tl.fromTo("#e${i}-ico", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.5)"}, ${r2(ini + 0.4)});`);
+  L.push(`tl.fromTo("#e${i}-ring", {rotation: 0}, {rotation: 360, duration: ${r2(dur)}, ease: "none"}, ${ini});`);
+  return { html: `<div class="diag-icono"><svg id="e${i}-ring" viewBox="0 0 400 400" width="400" height="400"><circle cx="200" cy="200" r="188" fill="none" stroke="#d4af37" stroke-width="6" stroke-dasharray="26 18"/></svg><div id="e${i}-ico" class="icono-txt">${esc(d.texto || "?")}</div></div>`, tl: L };
+}
+
 // ---- Escenas ----
 escenas.forEach((e, i) => {
   const ini = i === 0 ? 0 : r2(e.inicio - 0.35);
@@ -61,15 +109,34 @@ escenas.forEach((e, i) => {
   const dur = r2(fin - ini);
   const rec = recursos.escenas?.[i] || {};
   const g = guion.escenas[i] || {};
-  const media = rec.archivo
-    ? `<img id="e${i}-img" src="${esc(rec.archivo)}" alt="">`
-    : `<div id="e${i}-img" class="sin-imagen"></div>`;
+  const esDiag = !rec.archivo && g.diagrama;
+  const esComp = !!(rec.archivo && rec.b);
+  const esVideo = !!(rec.archivo && rec.video);
+  const img = (id, src) => `<img id="${id}" src="${esc(src)}" alt="">`;
+  let media;
+  if (esVideo) {
+    const vd = r2(Math.min(dur, rec.duracion_video || dur));
+    media = `${img(`e${i}-poster`, rec.archivo)}<video id="e${i}-img" class="clip" data-start="${ini}" data-duration="${vd}" data-track-index="2" src="${esc(rec.video)}" muted playsinline></video>`;
+  } else if (esComp) {
+    media = `<div class="mitad a">${img(`e${i}-img`, rec.archivo)}${g.etiqueta ? `<span class="mitad-eti">${esc(g.etiqueta)}</span>` : ""}</div><div class="mitad b">${img(`e${i}-imgb`, rec.b.archivo)}${g.etiqueta_b ? `<span class="mitad-eti">${esc(g.etiqueta_b)}</span>` : ""}</div><div id="e${i}-vs" class="vs-franja"><span>VS</span></div>`;
+  } else if (rec.archivo) media = img(`e${i}-img`, rec.archivo);
+  else media = `<div id="e${i}-img" class="sin-imagen"></div>`;
+  const dg = esDiag ? diagrama(i, g.diagrama, ini, dur) : null;
   // Fondo ambiental: la misma foto, desenfocada y oscura (hecha con FFmpeg), llena toda la pantalla
   const fondo = rec.archivo && estilo !== "documental" ? `<img id="e${i}-fondo" class="escena-fondo" src="${esc(rec.archivo.replace(/\.jpg$/, "-fondo.jpg"))}" alt="">` : "";
-  const ficha = estilo === "laboratorio" ? `<div class="ficha">FIG. ${String(i + 1).padStart(2, "0")} · ${esc((g.etiqueta || "").toUpperCase())}</div>` : "";
+  const ficha = estilo === "laboratorio" && !esDiag ? `<div class="ficha" data-layout-allow-overlap data-layout-allow-occlusion>FIG. ${String(i + 1).padStart(2, "0")} · ${esc((g.etiqueta || "").toUpperCase())}</div>` : "";
+  const cuerpo = dg
+    ? `<div id="e${i}-media" class="diag-wrap">${dg.html}</div>`
+    : `<div id="e${i}-media" class="escena-media${esComp ? " comp" : ""}">${media}<div id="e${i}-luz" class="escena-luz"></div>${estilo === "laboratorio" ? '<div class="marca-esquina"></div>' : ""}</div>`;
   html.push(`<div id="e${i}" class="clip escena" data-start="${ini}" data-duration="${dur}" data-track-index="1" style="z-index:${2 + (i % 2)}">
-  ${fondo}<div id="e${i}-media" class="escena-media">${media}<div id="e${i}-luz" class="escena-luz"></div>${estilo === "laboratorio" ? '<div class="marca-esquina"></div>' : ""}</div>${ficha}
+  ${fondo}${cuerpo}${ficha}
 </div>`);
+  if (dg) {
+    dg.tl.forEach(T);
+    if (i === 0) T(`tl.set("#e0-media", {opacity: 1}, 0);`);
+    else T(`tl.fromTo("#e${i}-media", {opacity: 0}, {opacity: 1, duration: 0.5, ease: "sine.inOut"}, ${ini});`);
+    return;
+  }
   // Entrada suave (la primera ya visible en el fotograma 0)
   if (i === 0) { T(`tl.set("#e0-media", {opacity: 1}, 0);`); if (fondo) T(`tl.set("#e0-fondo", {opacity: 0.42}, 0);`); }
   else {
@@ -81,6 +148,8 @@ escenas.forEach((e, i) => {
   const zoomIn = azar() > 0.35;
   const [s0, s1] = zoomIn ? [1.04, 1.17] : [1.17, 1.05];
   T(`tl.fromTo("#e${i}-img", {scale: ${s0}, x: ${-dx}, y: ${-dy}}, {scale: ${s1}, x: ${dx}, y: ${dy}, duration: ${dur}, ease: "sine.inOut"}, ${ini});`);
+  if (esComp) T(`tl.fromTo("#e${i}-imgb", {scale: ${s1}, x: ${dx}, y: ${dy}}, {scale: ${s0}, x: ${-dx}, y: ${-dy}, duration: ${dur}, ease: "sine.inOut"}, ${ini});`);
+  if (esComp) T(`tl.fromTo("#e${i}-vs", {scaleX: 0}, {scaleX: 1, duration: 0.5, ease: "power3.out"}, ${r2(ini + 0.3)});`);
   if (fondo) T(`tl.fromTo("#e${i}-fondo", {scale: 1.12, x: ${r2(dx * 0.6)}, y: ${r2(dy * 0.6)}}, {scale: 1.04, x: ${r2(-dx * 0.6)}, y: ${r2(-dy * 0.6)}, duration: ${dur}, ease: "sine.inOut"}, ${ini});`);
   // Barrido de luz
   if (estilo === "laboratorio") {
@@ -91,7 +160,7 @@ escenas.forEach((e, i) => {
     T(`tl.to("#e${i}-luz", {opacity: 0, duration: 0.4}, ${r2(ini + dur * 0.75)});`);
   }
 });
-html.push(`<div id="vineta"></div>`);
+html.push(`<div id="vineta" data-layout-ignore></div>`);
 
 // ---- Gancho (portada) ----
 html.push(`<div id="gancho" class="clip gancho" data-start="0" data-duration="${finGancho}" data-track-index="3"><div id="gancho-in" class="gancho-in">${enfasis(guion.gancho_pantalla || guion.titulo)}</div></div>`);
@@ -106,8 +175,9 @@ escenas.forEach((e, i) => {
   if (i === 0) ini = Math.max(ini, r2(finGancho + 0.05));
   const fin = i === n - 1 ? r2(ultimaPalabra) : r2(escenas[i + 1].inicio);
   if (fin - ini < 0.8) return;
-  const tipo = ["dato", "numero", "paso", "mito", "realidad"].includes(g.tipo_recuadro) ? g.tipo_recuadro : "dato";
-  const eti = { paso: `Paso ${g.paso || i}`, mito: "Mito", realidad: "Realidad" }[tipo] || g.etiqueta_recuadro || "";
+  const tipo = ["dato", "numero", "paso", "mito", "realidad", "top", "vs", "hipotesis"].includes(g.tipo_recuadro) ? g.tipo_recuadro : "dato";
+  const eti = { paso: `Paso ${g.paso || i}`, mito: "Mito", realidad: "Realidad", vs: "VS", hipotesis: "Si…" }[tipo] || g.etiqueta_recuadro || "";
+  const insignia = tipo === "top" ? `<span class="insignia">#${esc(g.puesto || i)}</span>` : "";
   let txt = enfasis(g.texto_pantalla);
   let numero = null;
   if (tipo === "numero") {
@@ -120,7 +190,7 @@ escenas.forEach((e, i) => {
       }
     }
   }
-  html.push(`<div id="r${i}" class="clip recuadro tipo-${tipo}" data-start="${ini}" data-duration="${r2(fin - ini)}" data-track-index="4"><div id="r${i}-in" class="recuadro-in">${eti ? `<span class="recuadro-eti">${esc(eti)}</span>` : ""}<span class="recuadro-txt">${txt}</span></div></div>`);
+  html.push(`<div id="r${i}" class="clip recuadro tipo-${tipo}" data-start="${ini}" data-duration="${r2(fin - ini)}" data-track-index="4"><div id="r${i}-in" class="recuadro-in">${insignia}${eti ? `<span class="recuadro-eti">${esc(eti)}</span>` : ""}<span class="recuadro-txt">${txt}</span></div></div>`);
   T(`tl.fromTo("#r${i}-in", {opacity: 0, y: -28, scale: 0.92}, {opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)"}, ${ini});`);
   if (numero) {
     // La cuenta termina justo cuando la voz dice la cifra (si la palabra coincide); si no, en 1,4 s
@@ -165,7 +235,7 @@ html.push(`<div id="barra" class="clip" data-start="0" data-duration="${D}" data
 T(`tl.fromTo("#barra-in", {scaleX: 0}, {scaleX: 1, duration: ${D}, ease: "none"}, 0);`);
 const cIni = r2(ultimaPalabra + 0.1);
 const cDur = r2(D - cIni);
-const creditos = [...new Set((recursos.escenas || []).filter((r) => r.archivo).map((r) => r.credito_corto).filter(Boolean))].join(" · ");
+const creditos = [...new Set((recursos.escenas || []).flatMap((r) => (r.b ? [r, r.b] : [r])).filter((r) => r.archivo).map((r) => r.credito_corto).filter(Boolean))].join(" · ");
 html.push(`<div id="cierre" class="clip cierre" data-start="${cIni}" data-duration="${cDur}" data-track-index="10"><div id="cierre-in" class="cierre-in"><div class="cierre-marca">Esto funciona <em>así</em></div><div class="cierre-sub">${esc(guion.cierre_pantalla || "Sígueme para más")}</div></div></div>`);
 T(`tl.fromTo("#cierre-in", {opacity: 0, scale: 0.9}, {opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.5)"}, ${cIni});`);
 if (creditos) {

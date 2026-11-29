@@ -1,0 +1,254 @@
+// Publicación oficial y gratis en Instagram (Reels) y Facebook (Reels de página), cuentas propias.
+// Uso: node scripts/publicar-meta.mjs [--simular] [--listar] [--solo instagram|facebook] [--id <paquete>]
+//   --listar   solo muestra qué toca publicar ahora (video/portada a descargar), sin escribir nada.
+//   --simular  recorre todo con respuestas falsas, sin red (y sin tocar la config real si faltan ids).
+// Variable GERARTWO_RAIZ: carpeta raíz alternativa (para pruebas en copia temporal).
+//
+// Qué hace (cero tokens): lee paquetes/aprobados.json, toma lo que ya "toca" (hora programada pasada, con margen de 3 h;
+// más viejo = "vencido", no se publica), sube el MP4 de trabajo/publicar/<id>.mp4 y marca publicado.<red>.
+// Nunca publica dos veces: marca cada paso en el archivo apenas ocurre y retoma un contenedor a medias.
+//
+// SIN CLAVES AQUÍ. El proxy de red del entorno inyecta el token:
+//   - graph.facebook.com  → se envía "Authorization: Bearer proxy-injected" (el proxy cambia el valor).
+//   - rupload.facebook.com → se envía "Authorization: <prefijo> proxy-injected". Meta documenta "OAuth <token>" para rupload.
+//     El prefijo se puede cambiar con GERARTWO_META_RUPLOAD_PREFIX (por defecto OAuth). Si el proxy solo permite guardar
+//     la clave como "Bearer", el script reintenta solo con Bearer cuando rupload rechaza OAuth.
+//   Un solo token de PÁGINA de larga duración (no caduca) sirve para Facebook e Instagram (ver docs/GUIA-META.md).
+//
+// Endpoints (verificados por búsqueda 29-nov-2026; la red de desarrollo no llega a Meta, NO se probó en vivo):
+//  Instagram Reels (subida reanudable) https://developers.facebook.com/documentation/instagram-platform/content-publishing/resumable-uploads
+//    1) POST graph.facebook.com/{v}/{ig_user_id}/media  media_type=REELS & upload_type=resumable & caption & share_to_feed=true
+//       [& thumb_offset=<ms>] [& trial_params={"graduation_strategy":"MANUAL"}]  → {id, uri}
+//    2) POST {uri} (rupload.facebook.com/ig-api-upload/{v}/{id})  cabeceras Authorization: OAuth …, offset: 0, file_size: <bytes>; cuerpo = MP4
+//    3) GET  graph.facebook.com/{v}/{id}?fields=status_code  hasta FINISHED (ERROR/EXPIRED = fallo)
+//    4) POST graph.facebook.com/{v}/{ig_user_id}/media_publish  creation_id={id}   → {id}   5) GET /{media}?fields=permalink
+//    Portada: cover_url exige URL pública (los archivos son privados) → se usa thumb_offset (el fotograma 0 ya es el gancho).
+//    Reel de prueba: trial_params (compatible con la API desde dic-2025, graduación MANUAL en la app).
+//  Facebook Reels de página https://developers.facebook.com/docs/video-api/guides/reels-publishing
+//    1) POST graph.facebook.com/{v}/{page_id}/video_reels  upload_phase=start → {video_id, upload_url}
+//    2) POST {upload_url} (rupload.facebook.com/video-upload/{v}/{video_id})  Authorization: OAuth …, offset: 0, file_size; cuerpo = MP4
+//    3) POST graph.facebook.com/{v}/{page_id}/video_reels  upload_phase=finish & video_id & video_state=PUBLISHED & description
+//    4) GET  /{video_id}?fields=status,permalink_url  (ready = listo)
+//  Límites de la API: Instagram 100 publicaciones/24 h, Facebook Reels 30/24 h. Aquí: max_por_dia_por_red de config/sistema.yaml.
+//  Etiqueta "Información de IA": NO hay parámetro en la API (no encontrado en la documentación) → se anota en incidencias.
+import fs from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { RAIZ, leerJSON, escribirJSON, leerYAML, fechaSV } from "./lib/comun.mjs";
+
+const BASE = process.env.GERARTWO_RAIZ ? path.resolve(process.env.GERARTWO_RAIZ) : RAIZ;
+const R = (...p) => path.join(BASE, ...p);
+const arg = (k, d = null) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : d);
+const SIM = process.argv.includes("--simular");
+const SOLO = arg("--solo");
+const SOLO_ID = arg("--id");
+const MARGEN_MS = 3 * 3600e3;
+const PREFIJO_RUPLOAD = process.env.GERARTWO_META_RUPLOAD_PREFIX || "OAuth";
+const dormir = (ms) => new Promise((r) => setTimeout(r, SIM ? 0 : ms));
+const salir = (o, c = 0) => { console.log(JSON.stringify(o)); process.exit(c); };
+
+// ---------- Red (curl, para respetar el proxy del entorno) ----------
+function curl({ metodo = "POST", url, campos = {}, cabeceras = [], archivo = null }) {
+  const a = ["-sS", "--max-time", archivo ? "900" : "60", "-X", metodo, "-w", "\n%{http_code}"];
+  for (const h of cabeceras) a.push("-H", h);
+  if (archivo) a.push("--data-binary", `@${archivo}`);
+  else if (metodo === "GET") { a.push("-G"); for (const [k, v] of Object.entries(campos)) a.push("--data-urlencode", `${k}=${v}`); }
+  else for (const [k, v] of Object.entries(campos)) a.push("--data-urlencode", `${k}=${v}`);
+  a.push(url);
+  const r = spawnSync("curl", a, { encoding: "utf8", maxBuffer: 50e6 });
+  if (r.status !== 0) return { status: 0, json: { error: { message: `sin conexión: ${(r.stderr || "").trim().slice(0, 200)}`, code: "RED" } } };
+  const i = r.stdout.lastIndexOf("\n");
+  const cuerpo = r.stdout.slice(0, i), status = Number(r.stdout.slice(i + 1));
+  let json; try { json = JSON.parse(cuerpo); } catch { json = { error: { message: cuerpo.slice(0, 200) || `HTTP ${status}`, code: "NOJSON" } }; }
+  return { status, json };
+}
+
+// Respuestas falsas para --simular
+const simEstado = { sondeos: 0 };
+function falso({ metodo, url, campos }) {
+  if (/rupload\.facebook\.com/.test(url)) return { status: 200, json: { success: true } };
+  if (/\/media_publish$/.test(url)) return { status: 200, json: { id: "SIM_MEDIA_1" } };
+  if (/\/video_reels$/.test(url)) return campos.upload_phase === "start"
+    ? { status: 200, json: { video_id: "SIM_VID_1", upload_url: "https://rupload.facebook.com/video-upload/v0/SIM_VID_1" } }
+    : { status: 200, json: { success: true } };
+  if (/\/media$/.test(url)) return { status: 200, json: { id: "SIM_CONT_1", uri: "https://rupload.facebook.com/ig-api-upload/v0/SIM_CONT_1" } };
+  if (/SIM_CONT_1$/.test(url)) return { status: 200, json: { status_code: ++simEstado.sondeos < 2 ? "IN_PROGRESS" : "FINISHED" } };
+  if (/SIM_MEDIA_1$/.test(url)) return { status: 200, json: { permalink: "https://www.instagram.com/reel/SIMULADO/" } };
+  if (/SIM_VID_1$/.test(url)) return { status: 200, json: { status: { video_status: "ready" }, permalink_url: "/reel/SIMULADO" } };
+  if (/\/me$/.test(url)) return { status: 200, json: { id: "SIM" } };
+  return { status: 404, json: { error: { message: `simulación sin respuesta para ${metodo} ${url}` } } };
+}
+const llamar = (p) => (SIM ? falso(p) : curl(p));
+
+// Cabeceras: el token real lo pone el proxy
+const CAB_GRAPH = ["Authorization: Bearer proxy-injected"];
+let prefijoRupload = PREFIJO_RUPLOAD;
+const cabRupload = (bytes) => [`Authorization: ${prefijoRupload} proxy-injected`, "offset: 0", `file_size: ${bytes}`, "Content-Type: application/octet-stream"];
+const errTxt = (r) => r.json?.error ? `${r.json.error.message || "error"}${r.json.error.code ? ` (código ${r.json.error.code})` : ""}` : `HTTP ${r.status}`;
+const esAuth = (r) => [190, 102, 104, 200, 10].includes(Number(r.json?.error?.code)) || r.status === 401 || (r.status === 403 && r.json?.error?.code === "NOJSON");
+
+// ---------- Datos ----------
+const archivoPaq = R("paquetes/aprobados.json");
+const aprobados = leerJSON(archivoPaq, { paquetes: [] });
+const sistema = leerYAML(R("config/sistema.yaml"));
+const meta = sistema.meta || {};
+const tope = sistema.publicacion?.max_por_dia_por_red || 1;
+const REDES = ["instagram", "facebook"].filter((r) => !SOLO || SOLO === r);
+const V = meta.version || "v25.0";
+const ahora = new Date();
+const hoy = fechaSV(ahora);
+const guardar = () => escribirJSON(archivoPaq, aprobados);
+const incidencias = [];
+const nota = (txt) => incidencias.push(`- ${hoy} ${txt}`);
+
+// ---------- Qué toca hoy ----------
+const publicadosHoy = (red) => aprobados.paquetes.filter((p) => p.publicado?.[red]?.fecha && fechaSV(new Date(p.publicado[red].fecha)) === hoy).length;
+const tareas = [];
+const resumen = { ok: true, simulacion: SIM, publicado: [], vencidos: [], omitidos: [], errores: [], incidencias: [] };
+for (const p of aprobados.paquetes) {
+  if (SOLO_ID && p.id !== SOLO_ID) continue;
+  for (const red of REDES) {
+    const cfg = p.redes?.[red];
+    if (!cfg?.programado_iso || p.publicado?.[red]) continue;
+    const dt = ahora.getTime() - new Date(cfg.programado_iso).getTime();
+    if (dt < 0) continue; // todavía no es la hora
+    if (dt > MARGEN_MS) {
+      p.vencido ||= {};
+      if (!p.vencido[red]) { p.vencido[red] = ahora.toISOString(); resumen.vencidos.push({ id: p.id, red }); nota(`${p.id} (${red}): vencido, pasaron más de 3 h de la hora programada. No se publicó. Si lo quieres, publícalo a mano.`); }
+      continue;
+    }
+    if ((p.intentos?.[red] || 0) >= 3) { resumen.omitidos.push({ id: p.id, red, motivo: "3 intentos fallidos" }); continue; }
+    tareas.push({ p, red, cfg });
+  }
+}
+if (process.argv.includes("--listar")) salir({ ok: true, tocan: tareas.map((t) => ({ id: t.p.id, red: t.red, video: t.p.video?.url || null, portada: t.p.portadas?.[t.red] || null })), vencidos: resumen.vencidos }); // solo mira, no escribe
+guardar();
+
+function cerrar() {
+  if (incidencias.length && !SIM) {
+    fs.mkdirSync(path.dirname(R("paquetes/incidencias.md")), { recursive: true });
+    fs.appendFileSync(R("paquetes/incidencias.md"), incidencias.join("\n") + "\n");
+  }
+  resumen.incidencias = incidencias;
+  guardar();
+  escribirJSON(R("trabajo/publicados.json"), resumen.publicado);
+  salir(resumen, 0);
+}
+if (!tareas.length) { resumen.mensaje = "Nada que publicar ahora."; cerrar(); }
+
+// ---------- Configuración y token (solo si hay algo que publicar) ----------
+const faltan = [];
+if (!SIM) {
+  if (REDES.includes("instagram") && tareas.some((t) => t.red === "instagram") && !meta.ig_user_id) faltan.push("meta.ig_user_id (en config/sistema.yaml)");
+  if (REDES.includes("facebook") && tareas.some((t) => t.red === "facebook") && !meta.page_id) faltan.push("meta.page_id (en config/sistema.yaml)");
+  if (faltan.length) {
+    resumen.falta = faltan;
+    resumen.mensaje = `Falta configurar: ${faltan.join(", ")}. Sigue docs/GUIA-META.md y pásame esos números. No se publicó nada.`;
+    cerrar();
+  }
+  const sonda = curl({ metodo: "GET", url: `https://graph.facebook.com/${V}/me`, campos: { fields: "id" }, cabeceras: CAB_GRAPH });
+  if (sonda.json?.error || sonda.status !== 200) {
+    const e = sonda.json?.error;
+    resumen.falta = [esAuth(sonda) || e?.code === "NOJSON" ? "token de Meta" : "conexión con graph.facebook.com"];
+    resumen.mensaje = esAuth(sonda) || e?.code === "NOJSON"
+      ? "Falta la llave (token) de Meta o ya no sirve. Guárdala con el formulario seguro como dice docs/GUIA-META.md (host graph.facebook.com y rupload.facebook.com). No se publicó nada."
+      : `No pude hablar con Meta (${errTxt(sonda)}). Revisa que graph.facebook.com y rupload.facebook.com estén permitidos en la red del entorno. No se publicó nada.`;
+    cerrar();
+  }
+}
+const IG = meta.ig_user_id || "SIM_IG";
+const PAGE = meta.page_id || "SIM_PAGE";
+const graph = (ruta, metodo, campos = {}) => llamar({ metodo, url: `https://graph.facebook.com/${V}/${ruta}`, campos, cabeceras: CAB_GRAPH });
+
+// Sube el archivo a rupload (con reintento de prefijo si rechaza OAuth)
+function subir(uri, mp4) {
+  const bytes = fs.statSync(mp4).size;
+  let r = llamar({ metodo: "POST", url: uri, campos: {}, cabeceras: cabRupload(bytes), archivo: mp4 });
+  if (!SIM && (esAuth(r) || r.status === 401 || r.status === 403) && prefijoRupload !== "Bearer") {
+    prefijoRupload = "Bearer";
+    r = llamar({ metodo: "POST", url: uri, campos: {}, cabeceras: cabRupload(bytes), archivo: mp4 });
+    if (!r.json?.error) nota(`rupload aceptó el token como "Bearer" (no "OAuth"): pon GERARTWO_META_RUPLOAD_PREFIX=Bearer en el entorno para ahorrar un intento.`);
+  }
+  if (r.json?.error || r.status >= 400) throw new Error(`falló la subida del archivo: ${errTxt(r)}`);
+}
+
+async function publicarInstagram({ p, cfg }, mp4) {
+  const est = (p.en_curso ||= {});
+  let cont = est.instagram;
+  if (!cont) {
+    const campos = { media_type: "REELS", upload_type: "resumable", caption: String(cfg.texto || p.titulo || "").slice(0, 2200), share_to_feed: "true", thumb_offset: "0" };
+    if (p.prueba_ig) campos.trial_params = JSON.stringify({ graduation_strategy: "MANUAL" });
+    const r = graph(`${IG}/media`, "POST", campos);
+    if (r.json?.error || !r.json?.id) throw new Error(`no se creó el contenedor de Instagram: ${errTxt(r)}`);
+    cont = est.instagram = { id: r.json.id, uri: r.json.uri || `https://rupload.facebook.com/ig-api-upload/${V}/${r.json.id}`, subido: false };
+    guardar();
+  }
+  if (!cont.subido) { subir(cont.uri, mp4); cont.subido = true; guardar(); }
+  let listo = false;
+  for (let i = 0; i < 40; i++) { // hasta ~10 min
+    const s = graph(cont.id, "GET", { fields: "status_code,status" });
+    const c = s.json?.status_code;
+    if (c === "FINISHED") { listo = true; break; }
+    if (c === "ERROR" || c === "EXPIRED") { delete est.instagram; guardar(); throw new Error(`Instagram rechazó el vídeo (${c}: ${s.json?.status || "sin detalle"})`); }
+    await dormir(15000);
+  }
+  if (!listo) throw new Error("Instagram sigue procesando el vídeo; se retoma en la próxima ejecución (no se publicó).");
+  const pub = graph(`${IG}/media_publish`, "POST", { creation_id: cont.id });
+  if (pub.json?.error || !pub.json?.id) throw new Error(`no se pudo publicar en Instagram: ${errTxt(pub)}`);
+  delete est.instagram;
+  const info = graph(pub.json.id, "GET", { fields: "permalink" });
+  return { id: pub.json.id, permalink: info.json?.permalink || null, prueba: !!p.prueba_ig };
+}
+
+async function publicarFacebook({ p, cfg }, mp4) {
+  const est = (p.en_curso ||= {});
+  let v = est.facebook;
+  if (!v) {
+    const r = graph(`${PAGE}/video_reels`, "POST", { upload_phase: "start" });
+    if (r.json?.error || !r.json?.video_id) throw new Error(`no se inició la subida a Facebook: ${errTxt(r)}`);
+    v = est.facebook = { id: r.json.video_id, url: r.json.upload_url || `https://rupload.facebook.com/video-upload/${V}/${r.json.video_id}`, subido: false };
+    guardar();
+  }
+  if (!v.subido) { subir(v.url, mp4); v.subido = true; guardar(); }
+  const fin = graph(`${PAGE}/video_reels`, "POST", { upload_phase: "finish", video_id: v.id, video_state: "PUBLISHED", description: String(cfg.texto || p.titulo || "") });
+  if (fin.json?.error || fin.json?.success === false) throw new Error(`no se pudo publicar en Facebook: ${errTxt(fin)}`);
+  delete est.facebook;
+  guardar(); // ya está publicado: no repetir aunque falle lo que sigue
+  let permalink = null;
+  for (let i = 0; i < 12; i++) {
+    const s = graph(v.id, "GET", { fields: "status,permalink_url" });
+    if (s.json?.permalink_url) permalink = s.json.permalink_url.startsWith("http") ? s.json.permalink_url : `https://www.facebook.com${s.json.permalink_url}`;
+    const st = s.json?.status?.video_status;
+    if (st === "ready" || st === "error") break;
+    await dormir(10000);
+  }
+  // Portada de Facebook: no hay llamada documentada para Reels; se deja el fotograma 0 (el gancho). Cambiarla a mano si hace falta.
+  return { id: v.id, permalink };
+}
+
+// ---------- Recorrido ----------
+for (const t of tareas) {
+  const { p, red } = t;
+  if (publicadosHoy(red) >= tope) { resumen.omitidos.push({ id: p.id, red, motivo: `tope de ${tope} al día` }); continue; }
+  const mp4 = R("trabajo/publicar", `${p.id}.mp4`);
+  if (!fs.existsSync(mp4)) {
+    if (SIM) fs.mkdirSync(path.dirname(mp4), { recursive: true }), fs.writeFileSync(mp4, "mp4 falso");
+    else { resumen.omitidos.push({ id: p.id, red, motivo: "falta trabajo/publicar/<id>.mp4 (el jefe debe descargarlo)" }); continue; }
+  }
+  try {
+    const r = red === "instagram" ? await publicarInstagram(t, mp4) : await publicarFacebook(t, mp4);
+    p.publicado ||= {};
+    p.publicado[red] = { fecha: new Date().toISOString(), id: r.id, permalink: r.permalink };
+    guardar();
+    resumen.publicado.push({ id: p.id, red, titulo: p.titulo, fecha: p.publicado[red].fecha, id_publicacion: r.id, permalink: r.permalink, reel_de_prueba: !!r.prueba });
+    if (p.etiqueta_ia) nota(`${p.id} (${red}): activa a mano la etiqueta "Información de IA" (la API no lo permite). Enlace: ${r.permalink || "búscalo en tu perfil"}`);
+    if (p.prueba_ig && red === "instagram") nota(`${p.id} (instagram): se subió como Reel de prueba (trial); gradúalo a mano en la app si funciona bien.`);
+  } catch (e) {
+    p.intentos ||= {}; p.intentos[red] = (p.intentos[red] || 0) + 1;
+    guardar();
+    resumen.errores.push({ id: p.id, red, error: String(e.message).slice(0, 300) });
+    nota(`${p.id} (${red}): no se pudo publicar (${String(e.message).slice(0, 200)}). Intento ${p.intentos[red]} de 3.`);
+  }
+}
+resumen.mensaje = `${resumen.publicado.length} publicado(s), ${resumen.errores.length} con error, ${resumen.vencidos.length} vencido(s).`;
+cerrar();

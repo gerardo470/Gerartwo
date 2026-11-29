@@ -1,0 +1,12 @@
+/* ESTRATO: elegante, cálido, dorado */
+:root { --fondo: #0f0a07; --fondo-2: #2a1a10; --acento: #e8c872; --borde: #d4af37;
+  --fuente-titulo: "Playfair Display"; --fuente-texto: "Montserrat"; --peso-titulo: 700; }
+#fondo::after { content: ""; position: absolute; left: 100px; right: 100px; top: 1010px; height: 160px; background: radial-gradient(50% 50% at 50% 50%, rgba(212,175,55,.16), rgba(0,0,0,0)); }
+.escena-media { border-radius: 30px; border: 3px solid var(--borde); box-shadow: 0 0 80px rgba(212,175,55,.25), 0 30px 90px rgba(0,0,0,.8); }
+.nombre { text-transform: none; letter-spacing: -.01em; color: #fff3d2; }
+.insignia { border-radius: 40px; border-color: var(--borde); font-size: 28px; }
+.precio-in span { border-radius: 40px; background: linear-gradient(90deg, #d4af37, #f3d77a); color: #1a1008; }
+.texto-in { border-radius: 14px; border-left: 0; border: 2px solid var(--borde); font-weight: 600; }
+.cta-in { border-radius: 30px; border-color: var(--borde); }
+.cta-txt { font-size: 60px; text-transform: none; }
+.aviso { color: #fff3d2; }

@@ -24,8 +24,11 @@ if (arreglo && revision.veredicto === "cambios") {
 const ahora = new Date();
 const caduca = new Date(ahora.getTime() + (sistema.aprobacion?.caduca_horas || 48) * 3600e3);
 
+const tipoContenido = guion.tipo === "historia" ? "historia" : guion.tipo === "anuncio" ? "anuncio" : "curiosidad";
 const item = {
-  id, tipo: "video", marca: "Esto funciona así",
+  id, tipo: "video", tipo_contenido: tipoContenido, marca: tipoContenido === "anuncio" ? String(guion.marca || "").toLowerCase().replace(/\s*sv$/, "").trim() : "Esto funciona así",
+  ...(tipoContenido === "historia" ? { serie: guion.serie_id, parte: guion.parte, total_partes: guion.total_partes, titulo_serie: guion.titulo_serie } : {}),
+  ...(tipoContenido === "anuncio" ? { productos: (guion.productos || []).map((p) => ({ nombre: p.nombre, asset_id: p.asset_id || null })) } : {}),
   titulo: guion.titulo, tema: guion.tema || guion.titulo, formato: guion.formato, estilo: guion.estilo,
   voz: resumen.voz, experimento: guion.experimento || null, prueba_ig: !!guion.prueba_ig,
   etiqueta_ia: !!sistema.publicacion.etiqueta_ia,
@@ -35,8 +38,8 @@ const item = {
   portadas: Object.fromEntries(sistema.publicacion.redes.filter((r) => urls[r]).map((r) => [r, urls[r]])),
   portada_cuadricula: urls.cuadricula || null,
   redes: textos,
-  datos: guion.datos,
-  imagenes: [...new Map(recursos.escenas.filter((r) => r.archivo && !r.reutilizada).map((r) => [r.id, { titulo: r.titulo, fuente: r.fuente, licencia: r.licencia, url: r.url_pagina }])).values()],
+  datos: guion.datos || [],
+  imagenes: [...new Map((recursos.escenas || []).flatMap((x) => (x.b ? [x, x.b] : [x])).filter((r) => r.archivo && !r.reutilizada).map((r) => [r.id, { titulo: r.titulo, fuente: r.fuente, licencia: r.licencia, url: r.url_pagina }])).values()],
   revision: { veredicto: revision.veredicto || "sin revisión", en_serie: revision.parece_en_serie || "?", notas: revision.notas || "" },
   version_de: guion.version_de || null,
 };

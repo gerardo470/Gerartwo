@@ -19,6 +19,10 @@ Rotan: nunca el mismo formato dos vídeos seguidos.
 - `mito`: "Te han dicho que…" → escena con recuadro `mito` → pruebas → recuadro `realidad`.
 - `escala`: compara tamaños, tiempos o cifras enormes/diminutas; recuadros `numero` (cuenta animada).
 - `proceso`: cómo funciona algo en 3–4 pasos; recuadros `paso` (con `paso: 1, 2, 3`).
+- `lista`: top de 3–5 (cuenta atrás, el #1 al final); recuadros `top` con `puesto`.
+- `comparativa`: una escena con dos imágenes (`busqueda_imagen` y `busqueda_imagen_b`) y franja VS; recuadro `vs`.
+- `que-pasaria`: "¿Qué pasaría si…?"; recuadro `hipotesis` (etiqueta "SI…"), explica la consecuencia paso a paso.
+- Sin fotos buenas: escena con `diagrama` (`barras`, `ciclo`, `escala`, `icono`); ver `manual/guion-formato.md`.
 
 ## Estilos visuales
 Rotan: nunca el mismo estilo dos vídeos seguidos (lo impone `scripts/inicio.mjs`).

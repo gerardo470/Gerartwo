@@ -36,7 +36,7 @@ for (const id of videos) {
   if (!temas.temas.some((t) => t.video === id)) temas.temas.push({ tema: g.tema || g.titulo, angulo: g.angulo || "", video: id, fecha: hoy });
   const idea = cola.ideas.find((i) => i.id === g.idea_id);
   if (idea) { idea.estado = "producido"; idea.video_id = id; }
-  for (const rec of leerJSON(path.join(dir, "recursos.json"), { escenas: [] }).escenas.filter((x) => x.archivo && !x.reutilizada)) {
+  for (const rec of leerJSON(path.join(dir, "recursos.json"), { escenas: [] }).escenas.flatMap((x) => (x.b ? [x, x.b] : [x])).filter((x) => x.archivo && !x.reutilizada)) {
     agregarLinea(ruta("registro/recursos.jsonl"), { id: rec.id, video: id, fecha: hoy, fuente: rec.fuente, titulo: rec.titulo, autor: rec.autor, licencia: rec.licencia, url: rec.url_pagina });
   }
   // Guarda una copia ligera del trabajo (guion, textos, revisión) para auditar; los medios pesados no van al repo

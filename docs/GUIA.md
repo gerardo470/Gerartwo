@@ -35,5 +35,11 @@ En la pestaña **Aprobados**:
 - **Más o menos vídeos y gasto:** `config/presupuesto.yaml` (`videos_por_dia`). El registro `registro/ejecuciones.md` muestra cuánto gastó cada ejecución. **Dato real de la prueba:** 1 vídeo ≈ 1 USD "equivalente" de uso de Claude (medida de comparación, no un cobro). Con una semana de datos te propongo si subir a 2 o 3.
 - **Cambiar la voz:** `config/sistema.yaml` → `voz:` (`motor: kokoro` cambia al respaldo de código abierto con una línea).
 
-## 6. Si algo falla
+## 6. Lo nuevo de la página
+- **Productos:** sube aquí las fotos de las piezas de Chains y de los perfumes de ESTRATO (nombre, precio y "inspirado en"). Los jueves el publicista hace un anuncio con ellas.
+- **Oficina:** ves a cada agente en su cuarto: trabajando, esperando o descansando, con su energía y su ánimo.
+- **Informes:** el domingo llega la estrategia de la semana para que la apruebes.
+- **Cosas que necesitan tu computadora:** en `docs/PROMPTS-COMPUTADORA.md` hay prompts listos para pegar en Claude de escritorio con Chrome: acceso al repositorio, conexión con Meta y preparación de la laptop.
+
+## 7. Si algo falla
 El último mensaje de la ejecución (el de la notificación) te dice en español sencillo qué pasó y qué hacer. Mientras tanto no se publica nada. También puedes ver qué hace cada agente en `estado/estado.json`.

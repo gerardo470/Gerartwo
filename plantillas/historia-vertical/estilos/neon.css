@@ -1,0 +1,5 @@
+/* NEÓN: líneas con glow sobre negro. El brillo se dibuja con trazos anchos y transparentes (sin filtros). */
+:root { --fondo: #02020a; }
+.rotulo-in { background: rgba(2,2,10,.75); border: 3px solid #19f0ff; color: #fff; box-shadow: 0 0 24px rgba(25,240,255,.55), 0 0 60px rgba(25,240,255,.25) inset; letter-spacing: .04em; }
+.rotulo-in em { color: #ff3df0; }
+.gancho-in { border-color: #19f0ff; box-shadow: 0 0 30px rgba(25,240,255,.5); }
