@@ -1,0 +1,281 @@
+{
+ "fecha": "2026-11-28",
+ "fuente": "Google Trends (RSS público)",
+ "paises": {
+  "SV": {
+   "nombre": "El Salvador",
+   "temas": [
+    {
+     "tema": "américa - monterrey",
+     "trafico": "1000+",
+     "noticia": "¿Cómo ver el partido América vs Rayados por canal de TV y Streaming Online?"
+    },
+    {
+     "tema": "san salvador",
+     "trafico": "1000+",
+     "noticia": "Qué calles evitar este domingo por las restricciones de paso en San Salvador"
+    },
+    {
+     "tema": "instituto - river plate",
+     "trafico": "500+",
+     "noticia": "Parmetler firmó un convenio con el Instituto River Plate"
+    },
+    {
+     "tema": "atlas - toluca",
+     "trafico": "1000+",
+     "noticia": "Helinho da la victoria a Toluca y el pase a semifinales como regalo a Turco Mohamed"
+    },
+    {
+     "tema": "fas",
+     "trafico": "2000+",
+     "noticia": ""
+    },
+    {
+     "tema": "cd aguila",
+     "trafico": "100+",
+     "noticia": ""
+    },
+    {
+     "tema": "maría de dinamarca",
+     "trafico": "500+",
+     "noticia": "Tacones de aguja a 3.150 metros de altura: el posado de Mary de Dinamarca en Colombia que nos devuelve a Lady Di en 1992"
+    },
+    {
+     "tema": "posiciones de inter milan contra genoa",
+     "trafico": "200+",
+     "noticia": "Inter Milan vs Genoa: Italian Serie A stats & head-to-head"
+    },
+    {
+     "tema": "marca",
+     "trafico": "100+",
+     "noticia": ""
+    },
+    {
+     "tema": "posiciones de psg contra fc lorient",
+     "trafico": "1000+",
+     "noticia": "PSG 2-0 Lorient (Nov 28, 2026) Game Analysis"
+    }
+   ]
+  },
+  "MX": {
+   "nombre": "México",
+   "temas": [
+    {
+     "tema": "sergio ramos",
+     "trafico": "100+",
+     "noticia": "La gran fiesta de cumpleaños de la madre de Sergio Ramos: \"Que cumplas muchos más a mi lado\""
+    },
+    {
+     "tema": "oregon vs washington",
+     "trafico": "100+",
+     "noticia": "Oregon Hosts Washington in Big Ten Rivalry Week Showdown"
+    },
+    {
+     "tema": "maraton puebla 2026",
+     "trafico": "100+",
+     "noticia": "Operación especial por el Maratón Internacional de Puebla 2026"
+    },
+    {
+     "tema": "raphael veiga",
+     "trafico": "200+",
+     "noticia": "Raphael Veiga presume playera del América y banderín de Palmeiras previo a sus partidos clave"
+    },
+    {
+     "tema": "america fc",
+     "trafico": "1000+",
+     "noticia": "San Diego FC roster update: Aníbal Godoy in talks, Cédric Bakambu departs"
+    },
+    {
+     "tema": "los autenticos caligaris",
+     "trafico": "100+",
+     "noticia": "Desatan Los Auténticos y Los Caligaris &apos;La Fórmula Perfecta&apos;"
+    },
+    {
+     "tema": "concierto katseye mexico",
+     "trafico": "1000+",
+     "noticia": "Katseye termina primer concierto en México con tres integrantes"
+    },
+    {
+     "tema": "jonathan orozco",
+     "trafico": "100+",
+     "noticia": "Jonathan Orozco enfrenta señalamientos de su exesposa por presunta violencia y responde públicamente"
+    },
+    {
+     "tema": "malagon",
+     "trafico": "5000+",
+     "noticia": "¿Indirecta para Almada? Luis Malagón publica misterioso mensaje en redes sociales"
+    },
+    {
+     "tema": "préstamo gota a gota",
+     "trafico": "200+",
+     "noticia": "Préstamos \"gota a gota\" en CDMX: alerta SSC por extorsiones y emite recomendaciones"
+    }
+   ]
+  },
+  "GT": {
+   "nombre": "Guatemala",
+   "temas": [
+    {
+     "tema": "estados unidos",
+     "trafico": "100+",
+     "noticia": ""
+    },
+    {
+     "tema": "america",
+     "trafico": "200+",
+     "noticia": "Alineaciones CONFIRMADAS del América vs Monterrey de la vuelta de cuartos de final, Almada manda este 11 en busca de las semifinales"
+    },
+    {
+     "tema": "américa - monterrey",
+     "trafico": "2000+",
+     "noticia": "América vs Monterrey: posibles alineaciones y lo que debes saber"
+    },
+    {
+     "tema": "frío",
+     "trafico": "200+",
+     "noticia": "La Rosilla y Ciénega de la Vaca: el epicentro helado de la primera tormenta invernal en México"
+    },
+    {
+     "tema": "lafc - st. louis city sc",
+     "trafico": "100+",
+     "noticia": "Son Heung-Min & LAFC aim big in Audi MLS Cup Playoffs"
+    },
+    {
+     "tema": "los ángeles",
+     "trafico": "2000+",
+     "noticia": "Numerosas réplicas se sienten tras un sismo de magnitud preliminar 5,0 frente a la costa cerca de Los Ángeles"
+    },
+    {
+     "tema": "saprissa - inter san carlos",
+     "trafico": "100+",
+     "noticia": ""
+    },
+    {
+     "tema": "liga mx",
+     "trafico": "2000+",
+     "noticia": "Así se jugarán los cuartos de final del Torneo Apertura 2026"
+    },
+    {
+     "tema": "cartaginés - pérez zeledón",
+     "trafico": "1000+",
+     "noticia": "Esto decidió Amarini Villatoro para el partido decisivo de Cartaginés por el liderato"
+    },
+    {
+     "tema": "instituto - river plate",
+     "trafico": "500+",
+     "noticia": "Montiel, entre la alegría por la clasificación y la bronca por el arbitraje: \"Hubo polémica otra vez\""
+    }
+   ]
+  },
+  "CO": {
+   "nombre": "Colombia",
+   "temas": [
+    {
+     "tema": "loteria de boyaca 28 de noviembre 2026",
+     "trafico": "10000+",
+     "noticia": "Lotería de Boyacá y del Cauca: conozca los números ganadores del sábado 28 de noviembre del 2026"
+    },
+    {
+     "tema": "andrea petro",
+     "trafico": "200+",
+     "noticia": "Petro denuncia el retiro de su retrato de la galería de exmandatarios de Colombia"
+    },
+    {
+     "tema": "américa - monterrey",
+     "trafico": "2000+",
+     "noticia": "América vs Monterrey: posibles alineaciones y lo que debes saber"
+    },
+    {
+     "tema": "seguridad",
+     "trafico": "1000+",
+     "noticia": "Presidencia se refirió al esquema de seguridad de Petro: \"se va a mantener\""
+    },
+    {
+     "tema": "patrick stewart",
+     "trafico": "100+",
+     "noticia": "Inside Patrick Stewart’s final performance: ‘Xavier’s the conscience in the movie’ (exclusive)"
+    },
+    {
+     "tema": "lafc - st. louis city sc",
+     "trafico": "100+",
+     "noticia": "Son Heung-Min & LAFC aim big in Audi MLS Cup Playoffs"
+    },
+    {
+     "tema": "medellin",
+     "trafico": "200+",
+     "noticia": "A la cárcel pareja por muerte tras liposucción en Medellín: prometían cirugías en redes y las hacían en sitios clandestinos | El Colombiano"
+    },
+    {
+     "tema": "hugo rodallega",
+     "trafico": "100+",
+     "noticia": "Hugo Rodallega alcanza una gran cifra de goles en su carrera"
+    },
+    {
+     "tema": "bulls - pacers",
+     "trafico": "200+",
+     "noticia": "NBA: Indiana Pacers at Chicago Bulls"
+    },
+    {
+     "tema": "bucks - thunder",
+     "trafico": "200+",
+     "noticia": "Kel’el Ware, Bucks add to Thunder’s losing streak"
+    }
+   ]
+  },
+  "US": {
+   "nombre": "EE. UU.",
+   "temas": [
+    {
+     "tema": "will iowa make the college football playoffs",
+     "trafico": "200+",
+     "noticia": "College football winners, losers: Jeremiah Smith, Ohio State obliterate Michigan; UCLA melts down"
+    },
+    {
+     "tema": "mountain west championship game",
+     "trafico": "200+",
+     "noticia": "Lobos Make History, Beat Air Force 42-19 to Clinch First-Ever Mountain West Championship Game"
+    },
+    {
+     "tema": "keisean henderson",
+     "trafico": "200+",
+     "noticia": "Houston 34-31 West Virginia (Nov 21, 2026) Game Recap"
+    },
+    {
+     "tema": "cfp rankings",
+     "trafico": "20000+",
+     "noticia": "College Football Playoff bracket, based on current committee rankings"
+    },
+    {
+     "tema": "cfb rankings",
+     "trafico": "5000+",
+     "noticia": "AP Poll Prediction: Projecting Top 25 ranking after Week 13 of college football"
+    },
+    {
+     "tema": "is there a new snl tonight",
+     "trafico": "500+",
+     "noticia": "Is Saturday Night Live New Tonight? About the November 28 Host and Musical Guest"
+    },
+    {
+     "tema": "edmundo sosa",
+     "trafico": "1000+",
+     "noticia": "Twins, utility man Sosa agree to 2-year contract (report)"
+    },
+    {
+     "tema": "alabama football schedule",
+     "trafico": "2000+",
+     "noticia": "What we learned from the 2026 Alabama HS football semifinals"
+    },
+    {
+     "tema": "cfp top 25",
+     "trafico": "1000+",
+     "noticia": "Arizona football moves up to No. 16 in CFP rankings"
+    },
+    {
+     "tema": "cody sigler auburn",
+     "trafico": "200+",
+     "noticia": "Cody Sigler ‘grateful for every moment’ at Auburn"
+    }
+   ]
+  }
+ }
+}

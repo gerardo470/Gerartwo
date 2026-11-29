@@ -1,0 +1,46 @@
+# ============================================================
+#  PRESUPUESTO DE GERARTWO — el ÚNICO lugar para ajustar el gasto
+#  Cambia un número, guarda, y la próxima ejecución lo respeta.
+# ============================================================
+
+# Vídeos de curiosidades por ejecución diaria. Arranque conservador.
+videos_por_dia: 1
+
+# Tope de uso de Claude por ejecución, medido al final de cada corrida con la
+# herramienta get_session ("costo equivalente" en USD que reporta Claude Code).
+# No es dinero que pagas: es la mejor medida disponible de cuánto de tu límite
+# del plan Pro se usó. Si una ejecución lo va a pasar, deja todo limpio y para.
+tope_costo_equivalente_por_ejecucion: 2.00
+
+# Tope de tokens sumando todos los subagentes de una ejecución (los reporta cada agente).
+tope_tokens_subagentes_por_ejecucion: 300000
+
+# Reglas anti-desperdicio
+max_subagentes_por_ejecucion: 4        # jefe no cuenta
+max_revisiones_visuales_por_video: 1
+max_reintentos_por_paso: 1
+
+# Modelo de cada agente: el más barato que haga bien el trabajo.
+# Opus solo con permiso de Gerardo y una razón medida.
+# (scripts/aplicar-config.mjs copia estos valores a .claude/agents/*.md)
+modelos:
+  director-crecimiento: sonnet
+  guionista: sonnet
+  director-video: sonnet
+  revisor: sonnet
+  publicista: sonnet
+  publicador: haiku
+  analista-metricas: haiku
+
+# Esfuerzo de razonamiento: el más bajo que funcione.
+esfuerzo:
+  guionista: low
+  director-video: low
+  revisor: low
+  publicista: medium
+  publicador: low
+  analista-metricas: low
+  director-crecimiento: high   # solo en la estrategia semanal
+
+# Créditos de herramientas pagadas: $0. No usar ElevenLabs, Higgsfield ni nada de pago.
+presupuesto_herramientas_usd: 0

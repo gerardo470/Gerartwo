@@ -1,0 +1,7 @@
+/* DOCUMENTAL: foto a pantalla completa, movimiento de cámara lento, tipografía serif y degradado cinematográfico. */
+:root { --fuente-titulo: "Playfair Display"; --peso-titulo: 700; --fondo: #000; --fondo-2: #0a0a0a; }
+.escena-media { left: 0; top: 0; width: 1080px; height: 1920px; }
+.escena::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.1) 26%, rgba(0,0,0,.08) 52%, rgba(0,0,0,.82) 78%, rgba(0,0,0,.92) 100%); }
+.gancho-in { text-transform: none; font-size: 96px; }
+.recuadro-in { background: rgba(0,0,0,.55); border-width: 3px; }

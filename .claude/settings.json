@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bash scripts/*)",
+      "Bash(node scripts/*)",
+      "Bash(node plantillas/*)",
+      "Bash(python3 scripts/*)",
+      "Bash(npx hyperframes *)",
+      "Bash(npm ci*)",
+      "Bash(npm install*)",
+      "Bash(git *)",
+      "Bash(curl -s*)",
+      "Read",
+      "Write(trabajo/**)",
+      "Write(marketing/**)",
+      "Write(metricas/**)",
+      "Edit(trabajo/**)",
+      "Edit(marketing/**)",
+      "WebSearch",
+      "WebFetch",
+      "Agent",
+      "Artifact",
+      "ArtifactData",
+      "mcp__claude-code-remote__get_session"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(rm -rf /*)"
+    ]
+  }
+}

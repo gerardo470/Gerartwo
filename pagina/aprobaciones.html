@@ -1,0 +1,404 @@
+<title>GERARTWO Aprobaciones</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Mesa de aprobación de un canal oscuro: tarjetas de vídeo con borde dorado, acento azul de los subtítulos. Una sola columna en el celular. */
+:root {
+  --bg: #0b0c0f;
+  --panel: #14161b;
+  --panel-2: #1b1e25;
+  --line: #2a2e37;
+  --fg: #eef0f4;
+  --muted: #9aa1ad;
+  --oro: #d4af37;
+  --oro-suave: #f3d77a;
+  --azul: #2e9bff;
+  --ok: #3ccf8e;
+  --warn: #f0b43c;
+  --bad: #ff6b6b;
+  --f-display: "Montserrat", "Arial Black", system-ui, sans-serif;
+  --f-text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--f-text); margin: 0; }
+.wrap { max-width: 720px; margin: 0 auto; padding-block: 18px 120px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 18px; }
+h1 { font: 800 22px/1.1 var(--f-display); letter-spacing: -0.01em; margin: 0; }
+h1 em { font-style: normal; color: var(--azul); }
+.cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.sub { color: var(--muted); font-size: 13px; }
+.pausa { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.pausa.on { border-color: var(--warn); }
+.pausa b { font-weight: 600; }
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.tab { flex: none; border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 999px; padding: 7px 14px; font: 600 13px var(--f-text); cursor: pointer; }
+.tab[aria-selected="true"] { color: var(--bg); background: var(--oro-suave); border-color: var(--oro-suave); }
+.tab .n { opacity: .75; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.lote { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.vacio { border: 1px dashed var(--line); border-radius: 16px; padding: 28px 18px; text-align: center; color: var(--muted); }
+.card { border: 1px solid var(--line); border-radius: 18px; background: var(--panel); overflow: hidden; display: grid; }
+.card.pendiente { border-color: color-mix(in srgb, var(--oro) 55%, var(--line)); }
+.card-top { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 14px; padding: 14px; }
+@media (max-width: 460px) { .card-top { grid-template-columns: minmax(0, 1fr); } .vid { max-width: 260px; margin: 0 auto; } }
+.vid { width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; background: #000; border: 2px solid var(--oro); overflow: hidden; }
+.vid video, .vid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.info { min-width: 0; display: grid; gap: 8px; align-content: start; }
+.titulo { font: 800 18px/1.2 var(--f-display); margin: 0; text-wrap: balance; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: var(--panel-2); }
+.chip.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); }
+.chip.warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); }
+.chip.bad { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
+.chip.azul { color: var(--azul); border-color: color-mix(in srgb, var(--azul) 45%, var(--line)); }
+.nota-rev { font-size: 13px; color: var(--muted); }
+.sel { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.redes { border-top: 1px solid var(--line); padding: 12px 14px; display: grid; gap: 10px; }
+.red-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.red-tab { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 8px; padding: 5px 10px; font: 600 12px var(--f-text); cursor: pointer; }
+.red-tab[aria-selected="true"] { color: var(--fg); border-color: var(--azul); }
+.texto { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--panel-2); border-radius: 10px; padding: 10px 12px; font-size: 14px; margin: 0; }
+.fila { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-size: 13px; color: var(--muted); }
+details { border-top: 1px solid var(--line); padding: 10px 14px; }
+summary { cursor: pointer; font-weight: 600; font-size: 13px; color: var(--muted); }
+details ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13px; }
+details a { color: var(--azul); overflow-wrap: anywhere; }
+.acciones { border-top: 1px solid var(--line); padding: 12px 14px; display: grid; gap: 10px; }
+.botones { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; }
+button { font: 600 14px var(--f-text); border-radius: 12px; padding: 12px 10px; border: 1px solid var(--line); background: var(--panel-2); color: var(--fg); cursor: pointer; }
+button:focus-visible, .tab:focus-visible, textarea:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
+button:disabled { opacity: .45; cursor: default; }
+.b-ok { background: var(--oro); border-color: var(--oro); color: #16130a; }
+.b-mini { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+.b-bad { color: var(--bad); }
+textarea { width: 100%; min-height: 84px; resize: vertical; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); color: var(--fg); padding: 10px; font: 14px var(--f-text); }
+.estado-final { font-weight: 600; font-size: 14px; }
+.barra-lote { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); border-top: 1px solid var(--line); padding-block: 12px calc(12px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); backdrop-filter: blur(8px); }
+.barra-lote .in { max-width: 720px; margin: 0 auto; display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.aviso { border: 1px solid var(--warn); color: var(--warn); border-radius: 12px; padding: 10px 14px; font-size: 13px; }
+.informe { white-space: pre-wrap; overflow-wrap: anywhere; padding: 14px; font-size: 14px; max-height: 420px; overflow: auto; }
+.metricas { display: grid; gap: 10px; border: 1px solid var(--line); border-radius: 16px; padding: 14px; background: var(--panel); }
+.metricas h2 { font: 800 16px var(--f-display); margin: 0; }
+.mini-lista { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+.toast { position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: 13px; z-index: 30; max-width: calc(100% - 32px); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<div class="wrap">
+  <div class="cab">
+    <div>
+      <h1>Esto funciona <em>así</em> · Aprobaciones</h1>
+      <div class="sub" id="resumen">Cargando la bandeja…</div>
+    </div>
+    <div class="pausa" id="pausa-box">
+      <span id="pausa-txt">Sistema <b>activo</b></span>
+      <button class="b-mini" id="pausa-btn" type="button">Pausar sistema</button>
+    </div>
+  </div>
+  <div id="avisos"></div>
+  <div class="tabs" role="tablist" id="tabs">
+    <button class="tab" role="tab" data-f="pendiente" aria-selected="true">Por aprobar<span class="n" id="n-pendiente"></span></button>
+    <button class="tab" role="tab" data-f="aprobado" aria-selected="false">Aprobados<span class="n" id="n-aprobado"></span></button>
+    <button class="tab" role="tab" data-f="informe" aria-selected="false">Informes<span class="n" id="n-informe"></span></button>
+    <button class="tab" role="tab" data-f="todos" aria-selected="false">Historial</button>
+  </div>
+  <div class="lote" id="lote-top" hidden>
+    <button class="b-mini" id="sel-todos" type="button">Seleccionar todos</button>
+    <span class="sub">Revisa cada vídeo antes de aprobar en lote.</span>
+  </div>
+  <div id="lista">
+    <div class="vacio">Aquí aparecerán los vídeos que el equipo prepara cada madrugada. Cada uno trae el vídeo, los textos de cada red y sus fuentes.</div>
+  </div>
+  <section class="metricas" aria-labelledby="met-h">
+    <h2 id="met-h">Métricas de la semana</h2>
+    <div class="sub">Sube capturas o exportaciones de TikTok, Instagram, YouTube y Facebook (5 minutos a la semana). El analista solo copia los números que se ven; nunca inventa datos.</div>
+    <div class="fila">
+      <input type="file" id="met-file" accept="image/*,.csv,text/csv,application/pdf" multiple>
+      <button class="b-mini" id="met-subir" type="button">Subir</button>
+    </div>
+    <div class="mini-lista" id="met-lista"></div>
+  </section>
+</div>
+<div class="barra-lote" id="barra-lote" hidden>
+  <div class="in">
+    <span id="lote-n">0 seleccionados</span>
+    <span style="display:flex; gap:8px">
+      <button class="b-mini" id="lote-limpiar" type="button">Quitar selección</button>
+      <button class="b-ok" id="lote-aprobar" type="button">Aprobar seleccionados</button>
+    </span>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function () {
+  const REDES = { tiktok: "TikTok", instagram: "Instagram", youtube: "YouTube", facebook: "Facebook" };
+  const $ = (s, el = document) => el.querySelector(s);
+  const state = { docs: [], paquetes: {}, filtro: "pendiente", sel: new Set(), redSel: {}, abiertoCambios: null, confirmarDescartar: null, pausa: false, db: null, downloads: null, assets: null };
+
+  function el(tag, attrs = {}, ...hijos) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === "class") e.className = v;
+      else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+      else if (k === "text") e.textContent = v;
+      else e.setAttribute(k, v === true ? "" : v);
+    }
+    for (const h of hijos.flat()) if (h != null && h !== false) e.append(h.nodeType ? h : document.createTextNode(String(h)));
+    return e;
+  }
+  const seguro = (u) => (typeof u === "string" && (u.startsWith("https://") || u.startsWith("/_blob/"))) ? u : null;
+  let toastT;
+  function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (t.hidden = true), 2600); }
+  function horasRestantes(d) { return (new Date(d.caduca).getTime() - Date.now()) / 3600e3; }
+  function estadoVisible(d) { return d.estado === "pendiente" && d.caduca && horasRestantes(d) <= 0 ? "caducado" : d.estado; }
+  function fecha(iso) { try { return new Date(iso).toLocaleString("es-SV", { timeZone: "America/El_Salvador", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch { return iso; } }
+
+  async function copiar(texto, boton) {
+    try { await navigator.clipboard.writeText(texto); toast("Copiado"); }
+    catch { const pre = boton.closest(".redes")?.querySelector(".texto"); if (pre) { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } toast("Selecciona y copia el texto"); }
+  }
+
+  async function descargar(d, boton) {
+    const url = seguro(d.video?.url);
+    if (!url) return;
+    if (!state.downloads) { toast("Descarga no disponible aquí: abre el vídeo y guárdalo desde el reproductor"); return; }
+    boton.disabled = true; const t = boton.textContent; boton.textContent = "Preparando…";
+    try {
+      const blob = await (await fetch(url)).blob();
+      await state.downloads.save({ filename: `${d.id}.mp4`, data: blob });
+      toast("Vídeo guardado");
+    } catch (e) { toast(e && e.code === "declined" ? "Descarga cancelada" : "No se pudo descargar: " + (e?.message || "error")); }
+    boton.disabled = false; boton.textContent = t;
+  }
+
+  async function decidir(ids, estado, nota) {
+    if (!state.db) { toast("Sin conexión con la base de datos"); return; }
+    for (const id of ids) {
+      const upd = { estado, decidido_en: new Date().toISOString() };
+      if (nota != null) upd.nota = nota;
+      try { await state.db.doc("videos/" + id).update(upd); }
+      catch (e) { toast("No se guardó " + id + ": " + (e?.message || e?.code || "error")); return; }
+    }
+    state.sel.clear(); state.abiertoCambios = null; state.confirmarDescartar = null;
+    toast({ aprobado: ids.length > 1 ? `${ids.length} aprobados` : "Aprobado", cambios: "Cambios enviados al equipo", descartado: "Descartado" }[estado] || "Guardado");
+  }
+
+  function textoRed(r) { return r.titulo ? `${r.titulo}\n\n${r.descripcion || ""}` : (r.texto || ""); }
+
+  function tarjetaVideo(d) {
+    const ev = estadoVisible(d);
+    const pendiente = ev === "pendiente";
+    const card = el("article", { class: "card " + ev });
+    const url = seguro(d.video?.url);
+    const poster = seguro(d.portadas?.tiktok) || seguro(d.portadas?.instagram);
+    const vid = el("div", { class: "vid" }, url ? el("video", { src: url, poster, controls: true, playsinline: true, preload: "metadata" }) : (poster ? el("img", { src: poster, alt: "Portada" }) : null));
+    const chips = el("div", { class: "chips" },
+      el("span", { class: "chip", text: d.formato || "" }),
+      el("span", { class: "chip", text: d.estilo || "" }),
+      d.duracion_s ? el("span", { class: "chip", text: `${d.duracion_s} s` }) : null,
+      d.voz ? el("span", { class: "chip", text: "Voz " + String(d.voz).replace(/^es-..-|Neural$/g, "") }) : null,
+      d.experimento ? el("span", { class: "chip azul", text: "Experimento " + d.experimento }) : null,
+      d.prueba_ig ? el("span", { class: "chip azul", text: "Reel de prueba IG" }) : null,
+      d.etiqueta_ia ? el("span", { class: "chip", text: "Etiqueta IA" }) : null,
+    );
+    const rev = d.revision || {};
+    const revChips = el("div", { class: "chips" },
+      el("span", { class: "chip " + (rev.veredicto === "aprobado" ? "ok" : "warn"), text: "Revisor: " + (rev.veredicto || "—") }),
+      el("span", { class: "chip " + (rev.en_serie === "no" ? "ok" : "bad"), text: "¿En serie? " + (rev.en_serie || "?") }),
+      pendiente ? el("span", { class: "chip " + (horasRestantes(d) < 12 ? "warn" : ""), text: `Caduca en ${Math.max(0, Math.round(horasRestantes(d)))} h` }) : null,
+      ev === "caducado" ? el("span", { class: "chip bad", text: "Caducado: no se publica" }) : null,
+      ev === "aprobado" ? el("span", { class: "chip ok", text: "Aprobado" }) : null,
+      ev === "cambios" ? el("span", { class: "chip warn", text: "Cambios pedidos" }) : null,
+      ev === "descartado" ? el("span", { class: "chip bad", text: "Descartado" }) : null,
+    );
+    const info = el("div", { class: "info" },
+      el("h2", { class: "titulo", text: d.titulo || d.id }),
+      chips, revChips,
+      rev.notas ? el("div", { class: "nota-rev", text: rev.notas }) : null,
+      d.nota && ev !== "pendiente" ? el("div", { class: "nota-rev", text: "Tu nota: " + d.nota }) : null,
+      pendiente ? el("label", { class: "sel" }, el("input", { type: "checkbox", id: "sel-" + d.id, checked: state.sel.has(d.id), onchange: (e) => { e.target.checked ? state.sel.add(d.id) : state.sel.delete(d.id); pintar(); } }), "Incluir en aprobación en lote") : null,
+    );
+    card.append(el("div", { class: "card-top" }, vid, info));
+
+    // Textos por red
+    const redes = d.redes || {};
+    const claves = Object.keys(REDES).filter((k) => redes[k]);
+    if (claves.length) {
+      const actual = state.redSel[d.id] && redes[state.redSel[d.id]] ? state.redSel[d.id] : claves[0];
+      const r = redes[actual];
+      const prog = state.paquetes[d.id]?.redes?.[actual];
+      const bloque = el("div", { class: "redes" },
+        el("div", { class: "red-tabs", role: "tablist" }, claves.map((k) => el("button", { class: "red-tab", role: "tab", type: "button", "aria-selected": String(k === actual), onclick: () => { state.redSel[d.id] = k; pintar(); } }, REDES[k]))),
+        el("pre", { class: "texto", text: textoRed(r) }),
+        el("div", { class: "fila" },
+          el("span", { text: prog ? `Programar: ${prog.fecha} · ${prog.hora}` : `Hora sugerida: ${r.hora_sugerida || "—"} (El Salvador)` }),
+          el("span", { style: "display:flex;gap:6px;flex-wrap:wrap" },
+            seguro(d.portadas?.[actual]) ? el("a", { class: "chip azul", href: seguro(d.portadas[actual]), target: "_blank", rel: "noopener", text: "Ver portada" }) : null,
+            el("button", { class: "b-mini", type: "button", onclick: (e) => copiar(textoRed(r), e.currentTarget) }, "Copiar texto"),
+          ),
+        ),
+      );
+      card.append(bloque);
+    }
+
+    // Fuentes y licencias
+    const datos = Array.isArray(d.datos) ? d.datos : [];
+    const imgs = Array.isArray(d.imagenes) ? d.imagenes : [];
+    if (datos.length || imgs.length) {
+      card.append(el("details", {},
+        el("summary", {}, `Datos verificados (${datos.length}) e imágenes con licencia (${imgs.length})`),
+        el("ul", {},
+          datos.map((x) => el("li", {}, x.afirmacion || "", " — ", seguro(x.fuente) ? el("a", { href: x.fuente, target: "_blank", rel: "noopener", text: "fuente" }) : "sin fuente", seguro(x.fuente2) ? [" · ", el("a", { href: x.fuente2, target: "_blank", rel: "noopener", text: "fuente 2" })] : null)),
+          imgs.map((x) => el("li", {}, `Imagen: ${x.titulo || ""} — ${x.licencia || ""} `, seguro(x.url) ? el("a", { href: x.url, target: "_blank", rel: "noopener", text: "origen" }) : null)),
+        ),
+      ));
+    }
+
+    // Acciones
+    const acc = el("div", { class: "acciones" });
+    if (pendiente) {
+      if (state.abiertoCambios === d.id) {
+        const ta = el("textarea", { id: "nota-" + d.id, placeholder: "¿Qué hay que cambiar? Ej.: la imagen de la escena 3 no encaja; el gancho más corto." });
+        acc.append(ta, el("div", { class: "botones" },
+          el("button", { class: "b-ok", type: "button", onclick: () => { const n = ta.value.trim(); if (!n) { toast("Escribe qué cambiar"); return; } decidir([d.id], "cambios", n); } }, "Enviar cambios"),
+          el("button", { type: "button", onclick: () => { state.abiertoCambios = null; pintar(); } }, "Cancelar"),
+          el("span"),
+        ));
+      } else if (state.confirmarDescartar === d.id) {
+        acc.append(el("div", { class: "fila" }, el("span", { text: "¿Descartar este vídeo? No se publicará." })), el("div", { class: "botones" },
+          el("button", { class: "b-bad", type: "button", onclick: () => decidir([d.id], "descartado", null) }, "Sí, descartar"),
+          el("button", { type: "button", onclick: () => { state.confirmarDescartar = null; pintar(); } }, "No"),
+          el("span"),
+        ));
+      } else {
+        acc.append(el("div", { class: "botones" },
+          el("button", { class: "b-ok", type: "button", onclick: () => decidir([d.id], "aprobado", null) }, "Aprobar"),
+          el("button", { type: "button", onclick: () => { state.abiertoCambios = d.id; state.confirmarDescartar = null; pintar(); } }, "Pedir cambios"),
+          el("button", { class: "b-bad", type: "button", onclick: () => { state.confirmarDescartar = d.id; state.abiertoCambios = null; pintar(); } }, "Descartar"),
+        ));
+      }
+    } else if (ev === "aprobado") {
+      acc.append(el("div", { class: "fila" },
+        el("span", { class: "estado-final", text: state.paquetes[d.id]?.listo ? "Paquete listo para subir" : "Aprobado: el paquete se arma en la próxima ejecución" }),
+        url ? el("button", { class: "b-mini", type: "button", onclick: (e) => descargar(d, e.currentTarget) }, "Descargar vídeo") : null,
+      ));
+    }
+    if (acc.childNodes.length) card.append(acc);
+    return card;
+  }
+
+  function tarjetaInforme(d) {
+    const ev = estadoVisible(d);
+    const card = el("article", { class: "card " + ev },
+      el("div", { class: "card-top", style: "grid-template-columns:1fr" }, el("div", { class: "info" },
+        el("h2", { class: "titulo", text: d.titulo || "Informe" }),
+        el("div", { class: "chips" }, el("span", { class: "chip azul", text: "Informe del Director de Crecimiento" }), el("span", { class: "chip", text: fecha(d.creado) }), ev !== "pendiente" ? el("span", { class: "chip " + (ev === "aprobado" ? "ok" : "warn"), text: ev }) : null),
+      )),
+      el("div", { class: "informe", text: d.texto || "" }),
+    );
+    if (ev === "pendiente") {
+      const acc = el("div", { class: "acciones" });
+      if (state.abiertoCambios === d.id) {
+        const ta = el("textarea", { id: "nota-" + d.id, placeholder: "¿Qué cambiarías de esta propuesta?" });
+        acc.append(ta, el("div", { class: "botones" }, el("button", { class: "b-ok", type: "button", onclick: () => { const n = ta.value.trim(); if (n) decidir([d.id], "cambios", n); } }, "Enviar"), el("button", { type: "button", onclick: () => { state.abiertoCambios = null; pintar(); } }, "Cancelar"), el("span")));
+      } else {
+        acc.append(el("div", { class: "botones" },
+          el("button", { class: "b-ok", type: "button", onclick: () => decidir([d.id], "aprobado", null) }, "Aprobar"),
+          el("button", { type: "button", onclick: () => { state.abiertoCambios = d.id; pintar(); } }, "Pedir cambios"),
+          el("button", { class: "b-bad", type: "button", onclick: () => decidir([d.id], "descartado", null) }, "Descartar"),
+        ));
+      }
+      card.append(acc);
+    }
+    return card;
+  }
+
+  function pintar() {
+    const docs = state.docs;
+    const vids = docs.filter((d) => d.tipo !== "informe");
+    const cuenta = { pendiente: vids.filter((d) => estadoVisible(d) === "pendiente").length, aprobado: vids.filter((d) => d.estado === "aprobado").length, informe: docs.filter((d) => d.tipo === "informe" && d.estado === "pendiente").length };
+    $("#n-pendiente").textContent = cuenta.pendiente || "";
+    $("#n-aprobado").textContent = cuenta.aprobado || "";
+    $("#n-informe").textContent = cuenta.informe || "";
+    $("#resumen").textContent = `${cuenta.pendiente} por aprobar · ${cuenta.aprobado} aprobados · lo que no apruebes en 48 h caduca`;
+    for (const t of document.querySelectorAll(".tab")) t.setAttribute("aria-selected", String(t.dataset.f === state.filtro));
+    let lista;
+    if (state.filtro === "pendiente") lista = vids.filter((d) => estadoVisible(d) === "pendiente");
+    else if (state.filtro === "aprobado") lista = vids.filter((d) => d.estado === "aprobado");
+    else if (state.filtro === "informe") lista = docs.filter((d) => d.tipo === "informe");
+    else lista = docs.slice();
+    lista.sort((a, b) => String(b.creado || "").localeCompare(String(a.creado || "")));
+    const cont = $("#lista");
+    cont.replaceChildren();
+    if (!lista.length) {
+      cont.append(el("div", { class: "vacio", text: { pendiente: "No hay nada por aprobar. El equipo deja vídeos nuevos cada madrugada y te avisa en el celular.", aprobado: "Todavía no hay vídeos aprobados.", informe: "Aún no hay informes. El Director de Crecimiento entrega uno cada domingo.", todos: "Aún no hay historial." }[state.filtro] }));
+    } else {
+      const g = el("div", { style: "display:grid;gap:18px" });
+      for (const d of lista) g.append(d.tipo === "informe" ? tarjetaInforme(d) : tarjetaVideo(d));
+      cont.append(g);
+    }
+    for (const id of [...state.sel]) if (!vids.some((d) => d.id === id && estadoVisible(d) === "pendiente")) state.sel.delete(id);
+    $("#lote-top").hidden = !(state.filtro === "pendiente" && cuenta.pendiente > 1);
+    $("#barra-lote").hidden = state.sel.size === 0;
+    $("#lote-n").textContent = `${state.sel.size} seleccionado${state.sel.size === 1 ? "" : "s"}`;
+    $("#pausa-box").classList.toggle("on", state.pausa);
+    $("#pausa-txt").replaceChildren("Sistema ", el("b", { text: state.pausa ? "en pausa" : "activo" }));
+    $("#pausa-btn").textContent = state.pausa ? "Reanudar" : "Pausar sistema";
+  }
+
+  document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => { state.filtro = t.dataset.f; pintar(); }));
+  $("#sel-todos").addEventListener("click", () => { state.docs.filter((d) => d.tipo !== "informe" && estadoVisible(d) === "pendiente").forEach((d) => state.sel.add(d.id)); pintar(); });
+  $("#lote-limpiar").addEventListener("click", () => { state.sel.clear(); pintar(); });
+  $("#lote-aprobar").addEventListener("click", (e) => {
+    const b = e.currentTarget;
+    if (b.dataset.confirmar !== "1") { b.dataset.confirmar = "1"; b.textContent = `Confirmar: aprobar ${state.sel.size}`; setTimeout(() => { b.dataset.confirmar = ""; b.textContent = "Aprobar seleccionados"; }, 5000); return; }
+    b.dataset.confirmar = ""; b.textContent = "Aprobar seleccionados";
+    decidir([...state.sel], "aprobado", null);
+  });
+  $("#pausa-btn").addEventListener("click", async () => {
+    if (!state.db) { toast("Sin conexión con la base de datos"); return; }
+    const nuevo = !state.pausa;
+    try { await state.db.doc("control/sistema").set({ pausa: nuevo, actualizado: new Date().toISOString() }); toast(nuevo ? "Sistema en pausa: no se producirá nada" : "Sistema reanudado"); }
+    catch (e) { toast("No se guardó: " + (e?.message || "error")); }
+  });
+  $("#met-subir").addEventListener("click", async () => {
+    const files = [...($("#met-file").files || [])];
+    if (!files.length) { toast("Elige una o más capturas"); return; }
+    if (!state.assets || !state.db) { toast("Subida no disponible en esta vista"); return; }
+    for (const f of files) {
+      try {
+        const r = await state.assets.upload(f);
+        await state.db.collection("metricas").add({ nombre: f.name, url: r.url, asset_id: r.id, subido: new Date().toISOString(), procesado: false });
+      } catch (e) { toast("No se subió " + f.name + ": " + (e?.message || e?.code || "error")); return; }
+    }
+    $("#met-file").value = ""; toast("Métricas subidas");
+  });
+
+  let timer = setTimeout(() => { $("#resumen").textContent = "No se pudo conectar con la base de datos. Recarga la página."; }, 12000);
+  let intentos = 0;
+  (function conectar() {
+    if (!window.claude?.use) { if (++intentos < 50) setTimeout(conectar, 200); return; }
+    window.claude.use("downloads").then((d) => { state.downloads = d; }).catch(() => {});
+    window.claude.use("assets").then((a) => { state.assets = a; }).catch(() => {});
+    window.claude.use("db").then(iniciarDB).catch(() => {});
+  })();
+  function iniciarDB(db) {
+    if (!db) { clearTimeout(timer); $("#resumen").textContent = "Abre esta página con tu cuenta de Claude para ver la bandeja."; return; }
+    state.db = db;
+    db.collection("videos").onSnapshot((snap) => {
+      clearTimeout(timer);
+      state.docs = snap.docs.map((s) => ({ id: s.id, ...(s.data() || {}) }));
+      pintar();
+    }, (e) => { clearTimeout(timer); $("#avisos").replaceChildren(el("div", { class: "aviso", text: "Error de la base de datos: " + (e?.message || e?.code) })); });
+    db.collection("paquetes").onSnapshot((snap) => { state.paquetes = Object.fromEntries(snap.docs.map((s) => [s.id, s.data() || {}])); pintar(); }, () => {});
+    db.doc("control/sistema").onSnapshot((s) => { state.pausa = !!(s.exists && s.data()?.pausa); pintar(); }, () => {});
+    db.collection("metricas").onSnapshot((snap) => {
+      const items = snap.docs.map((s) => s.data() || {}).sort((a, b) => String(b.subido).localeCompare(String(a.subido))).slice(0, 6);
+      $("#met-lista").replaceChildren(...items.map((m) => el("div", {}, `${fecha(m.subido)} · ${m.nombre || "archivo"} · ${m.procesado ? "procesado" : "pendiente de leer"}`)));
+    }, () => {});
+  }
+  pintar();
+})();
+</script>

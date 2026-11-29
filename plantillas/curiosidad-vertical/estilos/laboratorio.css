@@ -1,0 +1,12 @@
+/* LABORATORIO: rejilla técnica, marcas de esquina, línea de escaneo y etiquetas tipo ficha. */
+:root { --fuente-titulo: "Oswald"; --peso-titulo: 700; --fondo: #04080c; --fondo-2: #0b1824; }
+#fondo { background:
+  repeating-linear-gradient(0deg, rgba(46,155,255,.07) 0 1px, transparent 1px 60px),
+  repeating-linear-gradient(90deg, rgba(46,155,255,.07) 0 1px, transparent 1px 60px),
+  radial-gradient(110% 70% at 50% 45%, #0b1824 0%, #04080c 75%); }
+.escena-media { left: 124px; top: 430px; width: 760px; height: 860px; border-radius: 6px; border: 2px solid rgba(46,155,255,.55); }
+.escena-media::before { content: ""; position: absolute; width: 70px; height: 70px; z-index: 2; border: solid var(--oro); left: 10px; top: 10px; border-width: 5px 0 0 5px; }
+.marca-esquina { position: absolute; width: 70px; height: 70px; z-index: 2; border: solid var(--oro); right: 10px; bottom: 10px; border-width: 0 5px 5px 0; }
+.escena-luz { inset: 0; background: linear-gradient(180deg, rgba(46,155,255,0) 0%, rgba(46,155,255,.28) 50%, rgba(46,155,255,0) 52%); }
+.ficha { position: absolute; left: 146px; top: 450px; font-family: "JetBrains Mono"; font-size: 24px; letter-spacing: .12em; color: rgba(46,155,255,.9); z-index: 6; }
+.gancho-in { letter-spacing: 0; }

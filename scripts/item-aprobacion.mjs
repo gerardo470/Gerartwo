@@ -1,0 +1,38 @@
+// Arma el documento que verá Gerardo en la página de aprobación (cero tokens).
+// Uso: node scripts/item-aprobacion.mjs <id> video=<url> tiktok=<url> instagram=<url> youtube=<url> facebook=<url> [cuadricula=<url>]
+// Escribe trabajo/<id>/item.json → el jefe lo sube con ArtifactData set (collection "videos", doc_id <id>, file_path).
+import path from "node:path";
+import { ruta, leerJSON, escribirJSON, config, fallo } from "./lib/comun.mjs";
+
+const [id, ...pares] = process.argv.slice(2);
+if (!id) fallo("uso: item-aprobacion.mjs <id> video=<url> tiktok=<url> ...");
+const urls = Object.fromEntries(pares.map((p) => p.split(/=(.*)/s).slice(0, 2)));
+if (!urls.video) fallo("falta la URL del vídeo subido (video=<url>)");
+const dir = ruta("trabajo", id);
+const { sistema } = config();
+const guion = leerJSON(path.join(dir, "guion.json"));
+const textos = leerJSON(path.join(dir, "textos.json"));
+const resumen = leerJSON(path.join(dir, "resumen.json"));
+const revision = leerJSON(path.join(dir, "revision.json"), {});
+const recursos = leerJSON(path.join(dir, "recursos.json"), { escenas: [] });
+const ahora = new Date();
+const caduca = new Date(ahora.getTime() + (sistema.aprobacion?.caduca_horas || 48) * 3600e3);
+
+const item = {
+  id, tipo: "video", marca: "Esto funciona así",
+  titulo: guion.titulo, tema: guion.tema || guion.titulo, formato: guion.formato, estilo: guion.estilo,
+  voz: resumen.voz, experimento: guion.experimento || null, prueba_ig: !!guion.prueba_ig,
+  etiqueta_ia: !!sistema.publicacion.etiqueta_ia,
+  creado: ahora.toISOString(), caduca: caduca.toISOString(), estado: "pendiente", nota: "",
+  duracion_s: resumen.duracion_s, peso_mb: resumen.peso_mb,
+  video: { url: urls.video },
+  portadas: Object.fromEntries(sistema.publicacion.redes.filter((r) => urls[r]).map((r) => [r, urls[r]])),
+  portada_cuadricula: urls.cuadricula || null,
+  redes: textos,
+  datos: guion.datos,
+  imagenes: [...new Map(recursos.escenas.filter((r) => r.archivo && !r.reutilizada).map((r) => [r.id, { titulo: r.titulo, fuente: r.fuente, licencia: r.licencia, url: r.url_pagina }])).values()],
+  revision: { veredicto: revision.veredicto || "sin revisión", en_serie: revision.parece_en_serie || "?", notas: revision.notas || "" },
+  version_de: guion.version_de || null,
+};
+escribirJSON(path.join(dir, "item.json"), item);
+console.log(JSON.stringify({ ok: true, item: `trabajo/${id}/item.json`, caduca: item.caduca }));

@@ -1,0 +1,18 @@
+# Banco de ganchos (todos [HIPÓTESIS] hasta medirlos)
+Meta: dicho o escrito en 1 segundo. Marca el resultado en `experimentos.md` y mueve lo que falle a `no-funciono.md`.
+
+1. [HIPÓTESIS] ¿Qué hay en el disco que lanzamos a las estrellas? (pregunta)
+2. [HIPÓTESIS] Esto no se ve desde el espacio, aunque te lo hayan dicho. (mito)
+3. [HIPÓTESIS] Tus vasos sanguíneos darían la vuelta al mundo. (escala)
+4. [HIPÓTESIS] La primera foto tardó 8 horas en tomarse. (proceso)
+5. [HIPÓTESIS] El pulpo tiene tres corazones. ¿Para qué? (pregunta)
+6. [HIPÓTESIS] Una máquina de hace 2,000 años predecía eclipses. (proceso)
+7. [HIPÓTESIS] El rayo sí cae dos veces en el mismo lugar. (mito)
+8. [HIPÓTESIS] Si el Sol fuera una pelota, la Tierra sería un grano de arena. (escala)
+9. [HIPÓTESIS] Tu cuerpo reemplaza sus células... pero no todas. (mito)
+10. [HIPÓTESIS] Así se fabrica una moneda en 60 segundos. (proceso)
+11. [HIPÓTESIS] ¿Por qué el cielo es azul y los atardeceres rojos? (pregunta)
+12. [HIPÓTESIS] Lo más rápido que ha hecho el ser humano es esto. (escala)
+13. [HIPÓTESIS] Nadie te dijo esto de los dientes de los tiburones. (mito)
+14. [HIPÓTESIS] ¿Cómo sabe un pájaro hacia dónde migrar? (pregunta)
+15. [HIPÓTESIS] El primer ordenador ocupaba una habitación entera. (escala)

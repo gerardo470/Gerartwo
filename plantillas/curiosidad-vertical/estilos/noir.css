@@ -1,0 +1,6 @@
+/* NOIR: fondo oscuro, objeto central en marco con borde dorado y foco de luz. El estilo clásico del canal. */
+:root { --fondo: #030304; --fondo-2: #15171c; }
+.escena-media { left: 134px; top: 430px; width: 740px; height: 860px; border-radius: 34px;
+  border: 4px solid var(--oro); box-shadow: 0 0 80px rgba(212,175,55,.22), 0 30px 90px rgba(0,0,0,.8); }
+#fondo::after { content: ""; position: absolute; left: 160px; right: 220px; top: 1290px; height: 120px;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(212,175,55,.18), rgba(0,0,0,0)); }

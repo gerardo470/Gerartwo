@@ -1,0 +1,7 @@
+/* COSMOS: campo de estrellas con profundidad, objeto circular brillante y dorado cálido. */
+:root { --fuente-titulo: "Outfit"; --peso-titulo: 800; --fondo: #01020a; --fondo-2: #0a0f2a; }
+.estrellas { position: absolute; inset: -60px; }
+.estrella { position: absolute; border-radius: 50%; background: #fff; }
+.escena-media { left: 134px; top: 440px; width: 740px; height: 740px; border-radius: 50%;
+  border: 3px solid rgba(243,215,122,.85); box-shadow: 0 0 120px rgba(90,140,255,.35), 0 0 40px rgba(243,215,122,.25); }
+.escena-luz { background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.22), rgba(255,255,255,0) 45%); inset: 0; }

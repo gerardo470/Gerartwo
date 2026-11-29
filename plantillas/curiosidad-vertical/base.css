@@ -1,0 +1,64 @@
+/* Base común de "Esto funciona así" (1080x1920). Los estilos solo cambian variables y la escena. */
+:root {
+  --azul: #2e9bff;
+  --oro: #d4af37;
+  --oro-claro: #f3d77a;
+  --blanco: #ffffff;
+  --fondo: #050608;
+  --fondo-2: #0d1118;
+  --fuente-titulo: "Montserrat";
+  --fuente-texto: "Montserrat";
+  --peso-titulo: 800;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--fondo); }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: var(--fuente-texto); color: var(--blanco); }
+
+/* Fondo y atmósfera (sin filtros CSS sobre fotos) */
+#fondo { position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 42%, var(--fondo-2) 0%, var(--fondo) 70%); }
+#vineta { position: absolute; inset: 0; z-index: 7; pointer-events: none;
+  background: radial-gradient(90% 60% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.72) 100%); }
+
+/* Escenas */
+.escena { position: absolute; inset: 0; }
+.escena-media { position: absolute; overflow: hidden; opacity: 0; }
+.escena-media::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 38%; z-index: 1; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.55)); }
+.escena-media img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.escena-luz { position: absolute; inset: -20%; opacity: 0; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255,255,255,0) 35%, rgba(255,236,190,.16) 50%, rgba(255,255,255,0) 65%); }
+.sin-imagen { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(46,155,255,.35), rgba(0,0,0,0) 60%); }
+
+/* Gancho (fotograma 0 = portada) */
+/* Zona segura común TikTok/Reels/Shorts: texto entre x 120–888 (y<840) y x 120–780 (y 840–1248), y 290–1248 */
+.gancho { position: absolute; left: 120px; right: 192px; top: 300px; z-index: 8; text-align: center; }
+.gancho-in { display: inline-block; font-family: var(--fuente-titulo); font-weight: var(--peso-titulo);
+  font-size: 84px; line-height: 1.02; letter-spacing: -0.02em; text-transform: uppercase;
+  text-shadow: 0 6px 30px rgba(0,0,0,.65); }
+.gancho-in em { font-style: normal; color: var(--azul); }
+
+/* Recuadro con borde dorado */
+.recuadro { position: absolute; left: 120px; right: 192px; top: 300px; z-index: 8; text-align: center; }
+.recuadro-in { display: inline-block; padding: 22px 38px 24px; border: 4px solid var(--oro); border-radius: 22px;
+  background: rgba(8,10,14,.78); box-shadow: 0 0 0 1px rgba(243,215,122,.25) inset, 0 12px 40px rgba(0,0,0,.55); opacity: 0; }
+.recuadro-txt { font-family: var(--fuente-titulo); font-weight: var(--peso-titulo); font-size: 56px; line-height: 1.08;
+  letter-spacing: -0.01em; color: var(--blanco); }
+.recuadro-eti { display: block; font-size: 30px; font-weight: 700; letter-spacing: .18em; color: var(--oro-claro); margin-bottom: 8px; text-transform: uppercase; }
+.tipo-mito .recuadro-in { border-color: #e05050; }
+.tipo-mito .recuadro-eti { color: #ff8a8a; }
+.tipo-realidad .recuadro-in { border-color: var(--oro); }
+
+/* Subtítulos palabra por palabra: blancos con resaltado azul */
+#subs { position: absolute; left: 120px; width: 660px; top: 1040px; height: 180px; z-index: 9; }
+.grupo { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; visibility: hidden; line-height: 1.12; }
+.palabra { display: inline-block; margin: 0 .2em; font-family: "Montserrat"; font-weight: 800; color: var(--blanco);
+  text-shadow: 0 4px 18px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9); }
+
+/* Barra de progreso dorada y cierre */
+#barra { position: absolute; left: 0; right: 0; top: 176px; height: 6px; z-index: 9; background: rgba(255,255,255,.08); }
+#barra-in { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: linear-gradient(90deg, var(--oro), var(--oro-claro)); transform-origin: 0 50%; }
+.cierre { position: absolute; left: 120px; right: 192px; top: 330px; z-index: 10; text-align: center; }
+.cierre-in { display: inline-block; padding: 26px 46px; border: 4px solid var(--oro); border-radius: 26px; background: rgba(5,6,8,.86); opacity: 0; }
+.cierre-marca { font-family: "Montserrat"; font-weight: 800; font-size: 58px; letter-spacing: -0.01em; }
+.cierre-marca em { font-style: normal; color: var(--azul); }
+.cierre-sub { margin-top: 10px; font-size: 34px; font-weight: 600; color: var(--oro-claro); }
+.creditos { position: absolute; left: 120px; width: 660px; top: 1180px; z-index: 10; text-align: center; font-size: 28px; color: rgba(255,255,255,.75); opacity: 0; }

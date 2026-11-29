@@ -1,0 +1,39 @@
+# Configuración del sistema (no es el presupuesto: eso está en presupuesto.yaml)
+
+# INTERRUPTOR DE PAUSA: pon "si" para detener TODO hasta que lo vuelvas a "no".
+# También puedes pausar desde la página de aprobación (botón "Pausar sistema").
+pausa: "no"
+
+zona_horaria: America/El_Salvador
+
+# Página privada de aprobación (la crea el sistema; no la compartas)
+pagina_aprobacion: "https://claude.ai/artifact/4XkPj23KNNwnMxaDDKgKWy"
+
+voz:
+  # Cambia el motor con UNA línea: edge | kokoro
+  motor: edge
+  voz: es-ES-AlvaroNeural          # edge: es-ES-AlvaroNeural, es-SV-RodrigoNeural, es-MX-JorgeNeural
+  velocidad: "-4%"
+  respaldo: kokoro                  # si edge falla, cae solo a este motor de código abierto
+  voz_respaldo: em_alex
+  # Voces del experimento E1 (España vs latina)
+  experimento_E1: { a: es-ES-AlvaroNeural, b: es-SV-RodrigoNeural }
+
+imagenes:
+  fuentes: [nasa]                   # fase 2: pexels (clave gratis)
+
+produccion:
+  formatos: [pregunta, mito, escala, proceso]
+  estilos: [noir, documental, laboratorio, cosmos]
+  duracion_objetivo_s: [35, 55]
+  peso_max_mb: 14                   # para la página de aprobación y para subir
+
+aprobacion:
+  caduca_horas: 48                  # lo que no apruebes en 48 h no se publica
+
+publicacion:
+  redes: [tiktok, instagram, youtube, facebook]
+  # Horas sugeridas (hora de El Salvador). Se separan para no parecer spam.
+  horas: { tiktok: "18:00", instagram: "18:30", facebook: "19:00", youtube: "19:30" }
+  max_por_dia_por_red: 1
+  etiqueta_ia: true                 # marcar como contenido alterado/sintético (regla 5)
