@@ -20,6 +20,7 @@ const estado = (tarea) => spawnSync("node", [ruta("scripts/estado.mjs"), "direct
 // ---------- 0. Validar el guion ----------
 const guion = leerJSON(path.join(dir, "guion.json"));
 const esHistoria = guion.tipo === "historia";
+const esAnuncio = guion.tipo === "anuncio";
 const AMBIENTES = ["ciudad", "bosque", "habitacion", "carretera"];
 const ESTILOS_HISTORIA = ["tipografia", "siluetas", "papel", "neon"];
 if (esHistoria) {
@@ -33,6 +34,28 @@ if (esHistoria) {
   if (guion.escenas.some((e) => !AMBIENTES.includes(e.ambiente))) fallo(`cada escena necesita ambiente: ${AMBIENTES.join(" | ")}`);
   guion.titulo = guion.titulo || `${guion.titulo_serie} · Parte ${guion.parte}`;
   guion.formato = guion.formato || "historia";
+} else if (esAnuncio) {
+  // Anuncio de producto (manual/anuncios.md): generar.mjs de la plantilla revisa las reglas de marca y texto
+  const faltan = ["marca", "productos", "escenas", "redes"].filter((k) => !guion[k]);
+  if (faltan.length) fallo(`el anuncio no tiene: ${faltan.join(", ")}`);
+  if (!Array.isArray(guion.productos) || !guion.productos.length) fallo("el anuncio no tiene productos");
+  if (!Array.isArray(guion.escenas) || guion.escenas.length < 4 || guion.escenas.length > 6) fallo(`el anuncio debe tener de 4 a 6 escenas (tiene ${guion.escenas?.length})`);
+  if (guion.escenas.some((e) => !e.narracion)) fallo("hay escenas sin narración");
+  guion.marca = String(guion.marca).toLowerCase().replace(/\s*sv$/, "").trim();
+  guion.titulo = guion.titulo || `${guion.marca} · ${guion.productos[0].nombre}`;
+  guion.formato = guion.formato || "anuncio";
+  guion.estilo = guion.estilo || guion.marca;
+  // Fotos: el jefe las descargó en trabajo/<id>/fotos (descargar[] del plan); aquí se localiza cada archivo (con su extensión)
+  const carpetaFotos = path.join(dir, "fotos");
+  const archivosFotos = fs.existsSync(carpetaFotos) ? fs.readdirSync(carpetaFotos) : [];
+  for (const p of guion.productos) {
+    const base = path.basename(String(p.foto || p.asset_id || "")).replace(/\.[a-z0-9]+$/i, "");
+    const directo = p.foto && [path.resolve(p.foto), ruta(p.foto), path.join(dir, p.foto), ruta("assets/productos", p.foto)].find((x) => fs.existsSync(x) && fs.statSync(x).isFile());
+    const hallado = directo || (base && archivosFotos.map((f) => path.join(carpetaFotos, f)).find((f) => path.basename(f).replace(/\.[a-z0-9]+$/i, "") === base || path.basename(f).startsWith(base)));
+    if (!hallado) fallo(`falta la foto de «${p.nombre}»: descárgala con Artifact read (descargar[] del plan) en trabajo/${id}/fotos`);
+    p.foto = hallado;
+  }
+  fs.writeFileSync(path.join(dir, "guion.json"), JSON.stringify(guion, null, 1) + "\n");
 } else {
   const faltan = ["titulo", "formato", "estilo", "gancho_pantalla", "escenas", "redes", "datos"].filter((k) => !guion[k]);
   if (faltan.length) fallo(`el guion no tiene: ${faltan.join(", ")}`);
@@ -59,8 +82,8 @@ let infoVoz;
 if (hacer("voz")) {
   estado(`voz: ${guion.titulo}`);
   const v = sistema.voz;
-  const voz = guion.voz || v.voz;
   const motor = guion.motor_voz || v.motor;
+  const voz = guion.voz || (esAnuncio && motor === "edge" ? "es-MX-JorgeNeural" : v.voz);
   infoVoz = ultimaLineaJSON(correr("python3", [ruta("scripts/voz.py"), dir, "--motor", motor, "--voz", voz, `--velocidad=${v.velocidad}`, "--respaldo", v.respaldo, "--voz-respaldo", v.voz_respaldo], "voz"));
 }
 const tiempos = leerJSON(path.join(dir, "voz/tiempos.json"));
@@ -68,7 +91,7 @@ if (esHistoria && (tiempos.duracion < 43 || tiempos.duracion > 76)) fallo(`la pa
 
 // ---------- 2. Imágenes libres ----------
 let infoImg;
-if (hacer("imagenes") && !esHistoria) {
+if (hacer("imagenes") && !esHistoria && !esAnuncio) {
   estado(`imágenes: ${guion.titulo}`);
   fs.rmSync(path.join(dir, "proyecto"), { recursive: true, force: true });
   infoImg = ultimaLineaJSON(correr("node", [ruta("scripts/imagenes.mjs"), dir], "imágenes"));
@@ -78,7 +101,7 @@ if (hacer("imagenes") && !esHistoria) {
 let avisosCheck = 0;
 if (hacer("generar")) {
   estado(`composición: ${guion.titulo}`);
-  correr("node", [ruta(esHistoria ? "plantillas/historia-vertical/generar.mjs" : "plantillas/curiosidad-vertical/generar.mjs"), dir], "plantilla");
+  correr("node", [ruta(esHistoria ? "plantillas/historia-vertical/generar.mjs" : esAnuncio ? "plantillas/producto-vertical/generar.mjs" : "plantillas/curiosidad-vertical/generar.mjs"), dir], "plantilla");
   const r = spawnSync("npx", ["hyperframes", "check", "--json"], { cwd: path.join(dir, "proyecto"), encoding: "utf8", maxBuffer: 64 * 1024 * 1024, timeout: 10 * 60e3 });
   let errores = [];
   try {
@@ -115,9 +138,9 @@ for (let intento = 0; intento < 3; intento++) {
 // ---------- 5. Portadas por red y hoja de contacto (una sola revisión visual) ----------
 estado(`portadas: ${guion.titulo}`);
 let infoPortadas;
-if (esHistoria) {
-  // La tarjeta de inicio (fotograma 0,4 s) es la portada; el hueco de la cuadrícula de Instagram es un recorte 4:5
-  for (const red of ["tiktok", "instagram", "youtube", "facebook"]) correr("ffmpeg", ["-y", "-loglevel", "error", "-ss", "0.4", "-i", final, "-frames:v", "1", "-q:v", "3", path.join(dir, `portada-${red}.jpg`)], "portada");
+if (esHistoria || esAnuncio) {
+  // Un fotograma es la portada (historia: la tarjeta de inicio, 0,4 s; anuncio: el primer producto, 1 s); el hueco de la cuadrícula de Instagram es un recorte 4:5
+  for (const red of ["tiktok", "instagram", "youtube", "facebook"]) correr("ffmpeg", ["-y", "-loglevel", "error", "-ss", esAnuncio ? "1" : "0.4", "-i", final, "-frames:v", "1", "-q:v", "3", path.join(dir, `portada-${red}.jpg`)], "portada");
   correr("ffmpeg", ["-y", "-loglevel", "error", "-i", path.join(dir, "portada-instagram.jpg"), "-vf", "crop=1080:1350:0:285", "-q:v", "3", path.join(dir, "portada-instagram-cuadricula.jpg")], "portada");
   infoPortadas = { motor: "fotograma" };
 } else infoPortadas = ultimaLineaJSON(correr("node", [ruta("scripts/portadas.mjs"), dir], "portadas"));
@@ -128,16 +151,17 @@ const recursos = leerJSON(path.join(dir, "recursos.json"), { escenas: [] });
 const creditos = [...new Map(recursos.escenas.filter((r) => r.archivo && !r.reutilizada).map((r) => [r.id, r])).values()];
 const lineaCreditos = creditos.length ? "Imágenes: " + [...new Set(creditos.map((c) => `${c.credito_corto} (${c.licencia.startsWith("Dominio") ? "dominio público" : c.licencia})`))].join(", ") + "." : "";
 const avisoFiccion = "Historia de ficción narrada con voz IA.";
-const avisoIA = esHistoria ? avisoFiccion : "Narración con voz sintética (IA). Guion e investigación propios.";
+const avisoLegalMarca = esAnuncio ? (guion.marca === "estrato" ? "Perfumes inspirados en fragancias conocidas (notas similares). No son originales ni de esas marcas." : (guion.aviso || "")) : "";
+const avisoIA = esAnuncio ? "Narración con voz sintética (IA)." : esHistoria ? avisoFiccion : "Narración con voz sintética (IA). Guion e investigación propios.";
 const textos = {};
 const hashtags = (lista = []) => lista.map((h) => (h.startsWith("#") ? h : "#" + h)).join(" ");
 for (const red of sistema.publicacion.redes) {
   const r = guion.redes[red] || {};
   const base = { red, etiqueta_ia: !!sistema.publicacion.etiqueta_ia, prueba_ig: red === "instagram" && !!guion.prueba_ig, portada: `portada-${red}.jpg`, hora_sugerida: sistema.publicacion.horas[red] };
   if (red === "youtube") {
-    textos[red] = { ...base, titulo: (r.titulo || guion.titulo).slice(0, 100), descripcion: [r.descripcion || r.texto || "", "", hashtags(r.hashtags), "", lineaCreditos, avisoIA].join("\n").trim() };
+    textos[red] = { ...base, titulo: (r.titulo || guion.titulo).slice(0, 100), descripcion: [r.descripcion || r.texto || "", "", hashtags(r.hashtags), "", esAnuncio ? avisoLegalMarca : lineaCreditos, avisoIA].join("\n").trim() };
   } else {
-    textos[red] = { ...base, texto: [r.texto || "", "", hashtags(r.hashtags), "", esHistoria ? avisoFiccion : red === "tiktok" ? "" : lineaCreditos].join("\n").replace(/\n{3,}/g, "\n\n").trim() };
+    textos[red] = { ...base, texto: [r.texto || "", "", hashtags(r.hashtags), "", esAnuncio ? [avisoLegalMarca, avisoIA].filter(Boolean).join(" ") : esHistoria ? avisoFiccion : red === "tiktok" ? "" : lineaCreditos].join("\n").replace(/\n{3,}/g, "\n\n").trim() };
   }
 }
 escribirJSON(path.join(dir, "textos.json"), textos);

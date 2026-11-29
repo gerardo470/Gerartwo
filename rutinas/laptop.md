@@ -15,11 +15,17 @@ Tarea programada de la app de escritorio de Claude en la laptop de Gerardo (Wind
 3. Por cada uno, guarda una ficha en `marketing/referencias/<AAAA-MM-DD>/<nn>.md` con la plantilla de `marketing/referencias/README.md`. Captura solo los fotogramas clave que hagan falta (gancho y estructura), como máximo 2 por vídeo.
 4. Al final, `marketing/referencias/<AAAA-MM-DD>/resumen.md`: 5 patrones repetibles que podamos adaptar con guion propio.
 
+## Parte 1 bis — Montar largo (si hay `marketing/largos/largo-<fecha>/` sin `episodio.mp4`)
+1. Descarga cada vídeo de `plan.json` desde la página de aprobación (Artifact `read` con el `asset_id` de `video_asset`, o el botón "Descargar vídeo") a `<carpeta>/videos/<id>.mp4`.
+2. `node scripts/montar-largo.mjs marketing/largos/largo-<fecha>` (opciones en `manual/largos.md`). Sale `episodio.mp4` y `descripcion.txt`.
+3. El episodio se programa en YouTube en la Parte 2, junto a lo demás, con la receta de YouTube Studio y la descripción generada.
+
 ## Parte 2 — Programar lo aprobado (si no hay nada aprobado, termina)
 1. Para cada red con pendientes, abre SOLO su receta: `docs/recetas/youtube-studio.md`, `docs/recetas/tiktok-studio.md` o `docs/recetas/meta-business-suite.md` (si Instagram y Facebook ya se publican por API, sáltalas).
 2. Descarga los vídeos aprobados desde la página de aprobación (Artifact `read` con el `asset_id`) o con el botón "Descargar vídeo".
 3. Programa en lote con el calendario propio de la red, en la fecha y hora del paquete. Etiqueta de IA si `etiqueta_ia`; "Reel de prueba" si `prueba_ig`.
-4. Marca `publicado.<red>` en `paquetes/aprobados.json`, haz commit y push.
+4. Para el largo: sube `episodio.mp4` a YouTube (programado) antes de cerrar; nada se publica sin aprobación de Gerardo.
+5. Marca `publicado.<red>` en `paquetes/aprobados.json`, haz commit y push.
 
 ## Cierre
 Anota en `registro/ejecuciones.jsonl` (con `node scripts/cierre.mjs --tipo laptop ...`) los tokens usados. En la primera ejecución, mide y propone la frecuencia definitiva.

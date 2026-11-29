@@ -19,6 +19,22 @@ voz:
   # Voces del experimento E1 (España vs latina)
   experimento_E1: { a: es-ES-AlvaroNeural, b: es-SV-RodrigoNeural }
 
+# Qué se produce cada día (hora de El Salvador). Gerardo lo puede cambiar:
+# curiosidad | historia | anuncio | estrategia (la estrategia no produce vídeos).
+calendario: {lunes: curiosidad, martes: historia, miercoles: curiosidad, jueves: anuncio, viernes: curiosidad, sabado: curiosidad, domingo: estrategia}
+
+# Anuncios de producto: las marcas se alternan en este orden
+anuncios:
+  marcas: [estrato, chains]
+
+# Historias por capítulos: estilos que rotan entre series y partes de cada serie
+historias:
+  estilos: [tipografia, siluetas, papel, neon]
+  partes_por_serie: 4
+
+# Publicación automática en Instagram y Facebook (ver docs/GUIA-META.md). Los datos se llenan una sola vez.
+meta: {ig_user_id: "", page_id: "", version: "v25.0"}
+
 imagenes:
   fuentes: [nasa]                   # fase 2: pexels (clave gratis)
 

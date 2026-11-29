@@ -26,6 +26,7 @@ max_reintentos_por_paso: 1
 modelos:
   director-crecimiento: sonnet
   guionista: sonnet
+  guionista-historias: sonnet
   director-video: sonnet
   revisor: sonnet
   publicista: sonnet
@@ -35,6 +36,7 @@ modelos:
 # Esfuerzo de razonamiento: el más bajo que funcione.
 esfuerzo:
   guionista: low
+  guionista-historias: low
   director-video: low
   revisor: low
   publicista: medium

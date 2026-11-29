@@ -1,5 +1,17 @@
 # Plan de fases
 
+## Estado (29-nov-2026)
+| Fase | Qué | Estado |
+|---|---|---|
+| 1 | Equipo diario, plantilla, página de aprobación, registro y consumo | ✅ Probado en la nube |
+| 1.5 | Formatos lista / comparativa / "¿qué pasaría si…?", diagramas animados, Pexels y voz Azure | ✅ Hecho. Pexels y Azure esperan tus claves |
+| 2 | Historias por capítulos (4 estilos), calendario semanal, anuncios de ESTRATO y Chains, vídeos largos (plan en la nube, montaje en la laptop) | ✅ Hecho y probado en local |
+| 2 | Publicación oficial gratis en Instagram y Facebook (API de Meta) + tarea de las 6:23 p. m. | ✅ Hecho (simulado). Espera tu token: `docs/PROMPTS-COMPUTADORA.md` paso 2 |
+| 2 | Laptop: tendencias + YouTube/TikTok + montaje de largos | ✅ Rutina y recetas listas. Falta preparar la laptop: paso 3 |
+| 3 | Oficina animada (pestaña "Oficina" de la página) | ✅ Publicada |
+
+**Calendario** (`config/sistema.yaml` → `calendario`): lun/mié/vie/sáb curiosidad · mar parte de historia · jue anuncio (alterna ESTRATO y Chains; si no hay fotos de productos, hace curiosidad) · dom estrategia. Sigue siendo 1 vídeo al día.
+
 ## Fase 1 — v1 (hecha)
 - Equipo: jefe (tarea diaria, Sonnet) + guionista + revisor (Sonnet, esfuerzo bajo); director de vídeo solo para arreglos; Director de Crecimiento (Sonnet, esfuerzo alto, solo los domingos o si la cola se vacía).
 - Producción sin tokens: voz (edge-tts, con respaldo Kokoro), imágenes NASA de dominio público, plantilla HyperFrames vertical con 4 estilos que rotan, portadas por red y textos por red.
