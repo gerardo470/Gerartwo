@@ -10,9 +10,10 @@
    "experimento": "E1-voz",
    "prueba_ig": true,
    "creado": "2026-11-29T05:16:55.307Z",
-   "estado": "pendiente",
+   "estado": "aprobado",
    "duracion_s": 51,
-   "idea": "c-001"
+   "idea": "c-001",
+   "aprobado_en": "2026-11-30T02:32:39.961Z"
   }
  }
 }

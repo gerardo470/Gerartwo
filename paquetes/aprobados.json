@@ -1,3 +1,69 @@
 {
- "paquetes": []
+ "paquetes": [
+  {
+   "id": "2026-11-28-c-001",
+   "titulo": "El disco de oro de las Voyager: lo que enviamos a las estrellas",
+   "tipo": "curiosidad",
+   "aprobado_en": "2026-11-30T02:32:39.961Z",
+   "video": {
+    "url": "/_blob/6bf9ea9c868673e719ce45543a7c7788"
+   },
+   "portadas": {
+    "facebook": "/_blob/a7d97aee8686caff3e67e6952679ccae",
+    "instagram": "/_blob/507e2b5db25e6e9ef7cee6ff1b7933d6",
+    "tiktok": "/_blob/717eed68b11b982567d3261cf2cbffe4",
+    "youtube": "/_blob/6623554292bcec2c7d281a502af2e6ed"
+   },
+   "etiqueta_ia": true,
+   "prueba_ig": true,
+   "redes": {
+    "tiktok": {
+     "etiqueta_ia": true,
+     "hora_sugerida": "18:00",
+     "portada": "portada-tiktok.jpg",
+     "prueba_ig": false,
+     "red": "tiktok",
+     "texto": "Esto es lo que mandamos al espacio en 1977. ¿Cuál sería tu sonido favorito de la Tierra?\n\n#curiosidades #espacio #voyager #nasa",
+     "fecha": "2026-11-30",
+     "hora": "18:00",
+     "programado_iso": "2026-12-01T00:00:00.000Z"
+    },
+    "instagram": {
+     "etiqueta_ia": true,
+     "hora_sugerida": "18:30",
+     "portada": "portada-instagram.jpg",
+     "prueba_ig": true,
+     "red": "instagram",
+     "texto": "El disco de oro de las Voyager: 55 saludos, música, sonidos de la Tierra y unas 115 imágenes. Guárdalo para contárselo a alguien. Comenta tu sonido favorito.\n\n#curiosidades #espacio #voyager #ciencia #nasa\n\nImágenes: NASA (dominio público).",
+     "fecha": "2026-11-30",
+     "hora": "18:30",
+     "programado_iso": "2026-12-01T00:30:00.000Z"
+    },
+    "youtube": {
+     "descripcion": "Saludos en 55 idiomas, música y unas 115 imágenes viajan por el espacio desde 1977.\nUn repaso rápido a lo que la humanidad envió a las estrellas.\n\n#shorts #voyager #espacio #curiosidades\n\nImágenes: NASA (dominio público).\nNarración con voz sintética (IA). Guion e investigación propios.",
+     "etiqueta_ia": true,
+     "hora_sugerida": "19:30",
+     "portada": "portada-youtube.jpg",
+     "prueba_ig": false,
+     "red": "youtube",
+     "titulo": "¿Qué hay en el disco de oro de las Voyager?",
+     "fecha": "2026-11-30",
+     "hora": "19:30",
+     "programado_iso": "2026-12-01T01:30:00.000Z"
+    },
+    "facebook": {
+     "etiqueta_ia": true,
+     "hora_sugerida": "19:00",
+     "portada": "portada-facebook.jpg",
+     "prueba_ig": false,
+     "red": "facebook",
+     "texto": "Desde 1977 viaja por el espacio un disco con saludos, música y fotos de la Tierra. Si tuvieras que elegir un solo sonido de nuestro planeta para enviarlo, ¿cuál sería?\n\n#curiosidades #espacio #voyager\n\nImágenes: NASA (dominio público).",
+     "fecha": "2026-11-30",
+     "hora": "19:00",
+     "programado_iso": "2026-12-01T01:00:00.000Z"
+    }
+   },
+   "publicado": {}
+  }
+ ]
 }

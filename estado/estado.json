@@ -1,63 +1,74 @@
 {
  "version": 1,
- "ejecucion": null,
+ "ejecucion": {
+  "tipo": "diaria",
+  "inicio": "2026-11-30T09:19:00.908Z",
+  "fin": "2026-11-30T09:20:05.314Z"
+ },
  "agentes": {
   "jefe": {
    "nombre": "Jefe",
    "rol": "coordina la ejecución",
-   "estado": "libre",
-   "tarea": "",
-   "desde": "2026-11-29T15:11:49.513Z"
+   "estado": "error",
+   "tarea": "Falta el módulo de voz (edge_tts / kokoro_onnx) en el entorno",
+   "desde": "2026-11-30T09:20:05.106Z"
   },
   "director-crecimiento": {
    "nombre": "Director de Crecimiento",
    "rol": "estrategia, tendencias y métricas",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-11-29T15:11:49.513Z"
+   "desde": "2026-11-30T09:20:05.314Z"
   },
   "guionista": {
    "nombre": "Guionista",
    "rol": "guion, datos verificados y textos por red",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-11-29T15:11:49.513Z"
+   "desde": "2026-11-30T09:20:05.314Z"
   },
   "director-video": {
    "nombre": "Director de vídeo",
    "rol": "voz, imágenes, HyperFrames y render",
    "estado": "libre",
-   "tarea": "listo: La luz del kilómetro 40 · Parte 1",
-   "desde": "2026-11-29T15:15:53.293Z"
+   "tarea": "",
+   "desde": "2026-11-30T09:20:05.314Z"
   },
   "revisor": {
    "nombre": "Revisor",
    "rol": "originalidad, marca, datos y etiqueta IA",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-11-29T15:11:49.513Z"
+   "desde": "2026-11-30T09:20:05.314Z"
   },
   "publicista": {
    "nombre": "Publicista",
    "rol": "anuncios de Chains SV y ESTRATO (fase 2)",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-11-29T15:11:49.513Z"
+   "desde": "2026-11-30T09:20:05.314Z"
   },
   "publicador": {
    "nombre": "Publicador",
    "rol": "página de aprobación y paquetes de subida",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-11-29T15:11:49.513Z"
+   "desde": "2026-11-30T09:20:05.314Z"
   },
   "analista-metricas": {
    "nombre": "Analista de métricas",
    "rol": "lee capturas y exportaciones (fase 2)",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-11-29T15:11:49.513Z"
+   "desde": "2026-11-30T09:20:05.314Z"
+  },
+  "guionista-historias": {
+   "nombre": "Guionista de historias",
+   "rol": "series de ficción por capítulos",
+   "estado": "libre",
+   "tarea": "",
+   "desde": "2026-11-30T09:20:05.314Z"
   }
  },
- "actualizado": "2026-11-29T15:15:53.293Z"
+ "actualizado": "2026-11-30T09:20:05.314Z"
 }

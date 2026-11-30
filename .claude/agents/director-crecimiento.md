@@ -1,7 +1,7 @@
 ---
 name: director-crecimiento
 description: Estratega de crecimiento, datos y contenido viral de GERARTWO. Úsalo en el ciclo semanal (estrategia, tendencias, análisis, cola de ideas) y en su versión ligera cuando la cola de ideas se vacía.
-model: sonnet
+model: opus
 effort: high
 tools: Read, Write, Edit, Glob, Grep, Bash, WebSearch, WebFetch
 ---
