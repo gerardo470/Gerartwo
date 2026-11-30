@@ -33,7 +33,12 @@ historias:
   partes_por_serie: 4
 
 # Publicación automática en Instagram y Facebook (ver docs/GUIA-META.md). Los datos se llenan una sola vez.
-meta: {ig_user_id: "", page_id: "", version: "v25.0"}
+meta:
+  ig_user_id: "17841415991042316"
+  page_id: "1442600672268554"
+  version: "v25.0"
+  # Solo nota (el script no las usa): cuentas de marcas aún sin conectar
+  cuentas_pendientes: {estrato: {page_id: "1352145314658514", ig_user_id: ""}}
 
 imagenes:
   fuentes: [nasa]                   # fase 2: pexels (clave gratis)

@@ -21,7 +21,10 @@ No necesitas pagar nada ni darme contraseñas. Si algún día hace falta una lla
    - **Descartar**.
 4. Lo que no apruebes en **48 horas** caduca y no se publica.
 
-## 4. Cómo publicar mientras tanto (a mano, 3 minutos por vídeo)
+## 4. Qué se publica solo y qué va a mano
+**Solo:** Instagram y Facebook de "Esto funciona así" (curiosidades e historias ya aprobadas), a las 6:23 p. m. (publica lo programado para 6:30 y 7:00 p. m.). **A mano:** TikTok, YouTube, los anuncios de ESTRATO y Chains (sus cuentas aún no están conectadas; el sistema te deja el aviso en `paquetes/incidencias.md`) y la etiqueta de IA en Meta. Detalles en `docs/GUIA-META.md`.
+
+Para lo que va a mano (3 minutos por vídeo):
 En la pestaña **Aprobados**:
 1. **Descargar vídeo**: un solo archivo limpio, sin marcas de agua, que sirve para las 4 redes.
 2. En cada red, toca **Copiar texto**, pega el texto en la app y usa la **portada** de esa red ("Ver portada").
