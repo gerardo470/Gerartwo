@@ -16,7 +16,7 @@ tope_costo_equivalente_por_ejecucion: 2.00
 tope_tokens_subagentes_por_ejecucion: 300000
 
 # Reglas anti-desperdicio
-max_subagentes_por_ejecucion: 4        # jefe no cuenta
+max_subagentes_por_ejecucion: 5        # jefe no cuenta; guionista + revisor + revisor Opus en sombra + 1 arreglo + margen
 max_revisiones_visuales_por_video: 1
 max_reintentos_por_paso: 1
 

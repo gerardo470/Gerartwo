@@ -52,6 +52,7 @@ h1 em { font-style: normal; color: var(--azul); }
 .chip.bad { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
 .chip.azul { color: var(--azul); border-color: color-mix(in srgb, var(--azul) 45%, var(--line)); }
 .nota-rev { font-size: 13px; color: var(--muted); }
+details.nota-rev { border-top: 0; padding: 0; }
 .sel { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
 .redes { border-top: 1px solid var(--line); padding: 12px 14px; display: grid; gap: 10px; }
 .red-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -718,8 +719,8 @@ const OFICINA = {
     for (const r of [...cuartos, ...comunes]) {
       if (chico && !(selA && selA.x >= r.caja[0] && selA.x <= r.caja[0] + r.caja[2] && selA.y >= r.caja[1] && selA.y <= r.caja[1] + r.caja[3])) continue;
       const [x0, y0, w, h] = r.caja, [px, py] = P(x0 + w / 2, y0 + h - 0.28), maxW = (w * TW / 2) * k * 1.5;
-      let fs = Math.round(10.5 * dpr); ctx.font = `600 ${fs}px Inter, system-ui, sans-serif`;
-      let tw = ctx.measureText(r.nombre).width; if (tw > maxW) { fs = Math.max(Math.round(7 * dpr), Math.floor(fs * maxW / tw)); ctx.font = `600 ${fs}px Inter, system-ui, sans-serif`; tw = ctx.measureText(r.nombre).width; }
+      const minFs = Math.round((cssW < 500 ? 11 : 7) * dpr); let fs = Math.max(minFs, Math.round(10.5 * dpr)); ctx.font = `600 ${fs}px Inter, system-ui, sans-serif`;
+      let tw = ctx.measureText(r.nombre).width; if (tw > maxW) { fs = Math.max(minFs, Math.floor(fs * maxW / tw)); ctx.font = `600 ${fs}px Inter, system-ui, sans-serif`; tw = ctx.measureText(r.nombre).width; }
       ctx.fillStyle = "rgba(12,14,20,.62)"; ctx.beginPath(); ctx.roundRect(px * k - tw / 2 - 5 * dpr, py * k - fs * 0.8, tw + 10 * dpr, fs * 1.6, fs * 0.8); ctx.fill();
       ctx.fillStyle = "#f2f4f8"; ctx.fillText(r.nombre, px * k, py * k + 0.5);
     }
@@ -816,6 +817,11 @@ const OFICINA = {
   const $ = (s, el = document) => el.querySelector(s);
   const state = { docs: [], paquetes: {}, filtro: "pendiente", sel: new Set(), redSel: {}, abiertoCambios: null, confirmarDescartar: null, pausa: false, db: null, downloads: null, assets: null };
 
+  function notaPlegada(txt) {
+    const m = txt.match(/^.*?[.!?](\s|$)/), pri = m && m[0].trim().length <= 90 ? m[0].trim() : txt.slice(0, 90).trim() + (txt.length > 90 ? "…" : "");
+    if (txt.trim() === pri) return el("div", { class: "nota-rev", text: txt });
+    return el("details", { class: "nota-rev" }, el("summary", {}, pri + " · ver más"), el("div", { text: txt }));
+  }
   function el(tag, attrs = {}, ...hijos) {
     const e = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) {
@@ -896,7 +902,7 @@ const OFICINA = {
     const info = el("div", { class: "info" },
       el("h2", { class: "titulo", text: d.titulo || d.id }),
       chips, revChips,
-      rev.notas ? el("div", { class: "nota-rev", text: rev.notas }) : null,
+      rev.notas ? notaPlegada(rev.notas) : null,
       d.nota && ev !== "pendiente" ? el("div", { class: "nota-rev", text: "Tu nota: " + d.nota }) : null,
       pendiente ? el("label", { class: "sel" }, el("input", { type: "checkbox", id: "sel-" + d.id, checked: state.sel.has(d.id), onchange: (e) => { e.target.checked ? state.sel.add(d.id) : state.sel.delete(d.id); pintar(); } }), "Incluir en aprobación en lote") : null,
     );

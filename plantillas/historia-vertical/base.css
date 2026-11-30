@@ -39,3 +39,4 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .c-titulo { font-weight: 800; font-size: 84px; letter-spacing: -.02em; }
 .c-sub { margin-top: 12px; font-weight: 700; font-size: 48px; color: var(--azul); text-transform: uppercase; letter-spacing: .12em; }
 .c-nota { margin-top: 14px; font-weight: 600; font-size: 28px; color: rgba(255,255,255,.7); }
+.grupo-in { display: inline-block; background: rgba(5,6,8,.45); padding: 6px 16px 10px; border-radius: 16px; }

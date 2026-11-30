@@ -49,3 +49,4 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 
 /* Aviso legal pequeño (permanente) */
 .aviso { position: absolute; left: 120px; width: 660px; top: 1178px; z-index: 10; text-align: center; font-size: 28px; line-height: 1.12; font-weight: 600; color: #ffffff; text-shadow: 0 2px 8px rgba(0,0,0,.9); }
+.grupo-in { display: inline-block; background: rgba(5,6,8,.45); padding: 6px 16px 10px; border-radius: 16px; }

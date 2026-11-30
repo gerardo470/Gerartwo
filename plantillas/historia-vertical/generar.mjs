@@ -101,7 +101,7 @@ grupos.forEach((g, gi) => {
   const gIni = r2(Math.max(0.12, g[0].ini - 0.05));
   const sig = grupos[gi + 1];
   const gFin = r2(Math.min(g[g.length - 1].fin + 0.25, sig ? sig[0].ini - 0.06 : D));
-  subs.push(`<div id="g${gi}" class="grupo" style="font-size:${fs_}px">${g.map((w) => `<span id="w${w.k}" class="palabra">${esc(w.t)}</span>`).join("")}</div>`);
+  subs.push(`<div id="g${gi}" class="grupo" style="font-size:${fs_}px"><span class="grupo-in">${g.map((w) => `<span id="w${w.k}" class="palabra">${esc(w.t)}</span>`).join("")}</span></div>`);
   T(`tl.set("#g${gi}", {visibility: "visible"}, ${gIni}); tl.fromTo("#g${gi}", {opacity: 0, y: 18}, {opacity: 1, y: 0, duration: 0.12, ease: "power2.out"}, ${gIni});`);
   g.forEach((w) => {
     T(`tl.to("#w${w.k}", {color: "#2e9bff", scale: 1.07, duration: 0.07, ease: "power1.out"}, ${r2(w.ini)}); tl.to("#w${w.k}", {color: "#ffffff", scale: 1, duration: 0.07}, ${r2(Math.max(w.ini + 0.08, w.fin))});`);
