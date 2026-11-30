@@ -55,3 +55,8 @@ Cada una necesita su propia página de Facebook vinculada y su propio `page_id`/
 - La etiqueta "Información de IA" de Instagram y Facebook no se puede poner por la API: el sistema te deja un aviso en `paquetes/incidencias.md` con el enlace de cada publicación.
 - "Reel de prueba" (trial): sí se puede publicar así por la API; graduarlo se hace a mano en la app.
 - El token no caduca, pero Meta lo anula si cambias tu contraseña o quitas la app. Si el sistema te dice "falta la llave", repite desde el paso 5.
+
+## 11. Qué publica solo y la prueba privada
+- **Solo:** Instagram y Facebook de "Esto funciona así", únicamente curiosidades e historias aprobadas, a las 6:23 p. m. (hora de El Salvador): publica lo programado de 6:30 y 7:00 p. m. (ventana de -3 h a +75 min). Máximo 1 por red al día.
+- **A mano:** TikTok, YouTube, los anuncios de ESTRATO y Chains (se saltan y quedan avisados en `paquetes/incidencias.md`) y la etiqueta "Información de IA".
+- **Prueba privada:** `node scripts/publicar-meta.mjs --probar archivo.mp4` lee la cuenta, la página y el cupo, sube el vídeo a Instagram sin publicarlo (el contenedor caduca solo en 24 h) y a Facebook como borrador. El borrador de prueba se puede borrar en Meta Business Suite (Contenido → Borradores) o ignorar: solo lo ven los administradores.
