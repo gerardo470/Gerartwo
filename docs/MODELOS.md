@@ -32,3 +32,7 @@
 
 ## Separación del límite
 Opus solo corre dentro de la ejecución de las 3:17 (unos 20 s de revisión) y el domingo. La laptop (mar/vie 10:17) y la publicación (18:23, Haiku) quedan a horas de distancia. Ninguna ejecución pesada va pegada a otra.
+
+## Aclaraciones
+- La tarea "GERARTWO publicación Meta" corre con Haiku porque solo ejecuta un script. `publicador: sonnet` en `presupuesto.yaml` es el agente de navegador de la laptop (arranca en Sonnet y pasa a Haiku cuando la receta funcione). No se contradicen.
+- El límite de 5 h se comparte con el chat de Gerardo: evita sesiones largas con Opus entre 10 p. m. y 3 a. m.

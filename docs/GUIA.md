@@ -1,10 +1,10 @@
 # Guía para Gerardo (corta)
 
 ## 1. Cómo funciona
-Cada madrugada, a las **2:11 a. m.**, una tarea en la nube de Claude despierta al equipo. El jefe lee tus aprobaciones, el guionista escribe con datos verificados, los scripts hacen la voz, las imágenes y el vídeo (HyperFrames), y el revisor lo revisa. El vídeo te queda en tu **página privada de aprobación**. Te llega una notificación al celular. **Nada se publica sin tu aprobación.** Los domingos no hay vídeo: el Director de Crecimiento hace la estrategia y te deja un informe.
+Cada madrugada, a las **3:17 a. m.**, una tarea en la nube de Claude despierta al equipo. El jefe lee tus aprobaciones, el guionista escribe con datos verificados, los scripts hacen la voz, las imágenes y el vídeo (HyperFrames), y el revisor lo revisa. El vídeo te queda en tu **página privada de aprobación**. Te llega una notificación al celular. **Nada se publica sin tu aprobación.** Los domingos no hay vídeo: el Director de Crecimiento hace la estrategia y te deja un informe.
 
 ## 2. Lo que tienes que hacer tú (una sola vez)
-1. **Hacer privado el repositorio** (recomendado): GitHub → `gerardo470/Gerartwo` → Settings → abajo del todo, *Change visibility* → *Private*.
+1. **Hacer privado el repositorio** (recomendado): hazlo SOLO después de que el equipo confirme que una ejecución de las 3:17 (con el repositorio ya añadido a las tareas) clonó y guardó bien en GitHub. Entonces: GitHub → `gerardo470/Gerartwo` → Settings → abajo del todo, *Change visibility* → *Private*.
 2. **Notificaciones:** en el celular, app de Claude → Ajustes → Notificaciones → actívalas. Así te llega el aviso cuando el equipo termina.
 3. **Guarda la página de aprobación** en favoritos o fíjala en Claude: https://claude.ai/artifact/4XkPj23KNNwnMxaDDKgKWy (solo tú puedes abrirla).
 4. **Elige la voz principal:** escucha las 4 muestras de `muestras/voces/` y dime cuál. Mientras tanto se usa Álvaro (España) y, en el experimento E1, Rodrigo (El Salvador).
@@ -33,6 +33,7 @@ En la pestaña **Aprobados**:
 ## 5. Controles
 - **Pausar todo:** botón *Pausar sistema* en la página, o `pausa: "si"` en `config/sistema.yaml`.
 - **Más o menos vídeos y gasto:** `config/presupuesto.yaml` (`videos_por_dia`). El registro `registro/ejecuciones.md` muestra cuánto gastó cada ejecución. **Dato real de la prueba:** 1 vídeo ≈ 1 USD "equivalente" de uso de Claude (medida de comparación, no un cobro). Con una semana de datos te propongo si subir a 2 o 3.
+- Evita sesiones largas de chat con Opus entre 10 p. m. y 3 a. m.: comparten el límite de 5 h con la tarea de las 3:17.
 - **Cambiar la voz:** `config/sistema.yaml` → `voz:` (`motor: kokoro` cambia al respaldo de código abierto con una línea).
 
 ## 6. Lo nuevo de la página
