@@ -3,7 +3,7 @@
  "ejecucion": {
   "tipo": "diaria",
   "inicio": "2026-11-30T09:19:00.908Z",
-  "fin": "2026-11-30T09:20:05.314Z"
+  "fin": "2026-12-01T00:24:24.591Z"
  },
  "agentes": {
   "jefe": {
@@ -18,57 +18,57 @@
    "rol": "estrategia, tendencias y métricas",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-11-30T09:20:05.314Z"
+   "desde": "2026-12-01T00:24:24.591Z"
   },
   "guionista": {
    "nombre": "Guionista",
    "rol": "guion, datos verificados y textos por red",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-11-30T09:20:05.314Z"
+   "desde": "2026-12-01T00:24:24.591Z"
   },
   "director-video": {
    "nombre": "Director de vídeo",
    "rol": "voz, imágenes, HyperFrames y render",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-11-30T09:20:05.314Z"
+   "desde": "2026-12-01T00:24:24.591Z"
   },
   "revisor": {
    "nombre": "Revisor",
    "rol": "originalidad, marca, datos y etiqueta IA",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-11-30T09:20:05.314Z"
+   "desde": "2026-12-01T00:24:24.591Z"
   },
   "publicista": {
    "nombre": "Publicista",
    "rol": "anuncios de Chains SV y ESTRATO (fase 2)",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-11-30T09:20:05.314Z"
+   "desde": "2026-12-01T00:24:24.591Z"
   },
   "publicador": {
    "nombre": "Publicador",
    "rol": "página de aprobación y paquetes de subida",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-11-30T09:20:05.314Z"
+   "desde": "2026-12-01T00:24:24.591Z"
   },
   "analista-metricas": {
    "nombre": "Analista de métricas",
    "rol": "lee capturas y exportaciones (fase 2)",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-11-30T09:20:05.314Z"
+   "desde": "2026-12-01T00:24:24.591Z"
   },
   "guionista-historias": {
    "nombre": "Guionista de historias",
    "rol": "series de ficción por capítulos",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-11-30T09:20:05.314Z"
+   "desde": "2026-12-01T00:24:24.591Z"
   }
  },
- "actualizado": "2026-11-30T09:20:05.314Z"
+ "actualizado": "2026-12-01T00:24:24.591Z"
 }

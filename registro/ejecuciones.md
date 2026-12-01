@@ -4,5 +4,6 @@ Costo equivalente = medida de Claude Code del uso de tu plan (no es dinero cobra
 
 | Fecha | Tipo | Estado | Vídeos | Costo eq. USD | Tokens subagentes | Por agente | Nota |
 |---|---|---|---|---|---|---|---|
+| 2026-11-30 | publicacion | nada | 0 | 0.11 | 0 | jefe 32k | Falta el token de Meta; no se publicó nada. Pendientes: 2026-11-28-c-001 (Instagram y Facebook). |
 | 2026-11-30 | diaria | error | 0 | 0.64 | 85960 | guionista 43k, guionista@sonnet 43k, jefe 36k | No se pudo generar la voz: faltan los módulos edge_tts y kokoro_onnx en el entorno de la nube. Guion de c-002 listo, sin vídeo. |
 | 2026-11-28 | diaria | ok | 1 | 1.01 | 0 |  | Prueba de punta a punta nº 2 (registrada a mano: el cierre no pudo subir a GitHub). |
