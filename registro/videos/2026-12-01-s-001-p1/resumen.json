@@ -1,0 +1,23 @@
+{
+ "ok": true,
+ "id": "2026-12-01-s-001-p1",
+ "titulo": "El mensaje de mi número · Parte 1",
+ "formato": "historia",
+ "estilo": "tipografia",
+ "duracion_s": 69.4,
+ "peso_mb": 4.9,
+ "voz": "es-ES-AlvaroNeural",
+ "motor_voz": "edge",
+ "aviso_voz": null,
+ "caracteres_voz": 710,
+ "imagenes": "0/0",
+ "avisos_check": 12,
+ "portadas": "fotograma",
+ "segundos": 234,
+ "archivos": {
+  "video": "trabajo/2026-12-01-s-001-p1/final.mp4",
+  "hoja": "trabajo/2026-12-01-s-001-p1/hoja.jpg",
+  "portadas": "trabajo/2026-12-01-s-001-p1/portada-*.jpg",
+  "textos": "trabajo/2026-12-01-s-001-p1/textos.json"
+ }
+}

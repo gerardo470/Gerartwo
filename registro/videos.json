@@ -14,6 +14,19 @@
    "duracion_s": 51,
    "idea": "c-001",
    "aprobado_en": "2026-11-30T02:32:39.961Z"
+  },
+  "2026-12-01-s-001-p1": {
+   "id": "2026-12-01-s-001-p1",
+   "titulo": "El mensaje de mi número · Parte 1",
+   "tema": "El mensaje de mi número · Parte 1",
+   "estilo": "tipografia",
+   "voz": "es-ES-AlvaroNeural",
+   "experimento": null,
+   "prueba_ig": false,
+   "creado": "2026-12-02T02:32:37.480Z",
+   "estado": "pendiente",
+   "duracion_s": 69.4,
+   "idea": null
   }
  }
 }

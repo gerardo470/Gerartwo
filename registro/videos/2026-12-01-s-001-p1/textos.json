@@ -1,0 +1,35 @@
+{
+ "tiktok": {
+  "red": "tiktok",
+  "etiqueta_ia": true,
+  "prueba_ig": false,
+  "portada": "portada-tiktok.jpg",
+  "hora_sugerida": "18:00",
+  "texto": "Parte 1/4. Me llegó un mensaje de mi propio número y no estoy solo en casa. Sigue la serie para la parte 2.\n\n#historia #misterio #suspenso #ficcion\n\nHistoria de ficción narrada con voz IA."
+ },
+ "instagram": {
+  "red": "instagram",
+  "etiqueta_ia": true,
+  "prueba_ig": false,
+  "portada": "portada-instagram.jpg",
+  "hora_sugerida": "18:30",
+  "texto": "El mensaje de mi número, parte 1 de 4. ¿Abrirías la puerta? Cuéntame abajo y sigue la serie.\n\n#historiasdemiedo #misterio #suspenso #ficcion\n\nHistoria de ficción narrada con voz IA."
+ },
+ "youtube": {
+  "red": "youtube",
+  "etiqueta_ia": true,
+  "prueba_ig": false,
+  "portada": "portada-youtube.jpg",
+  "hora_sugerida": "19:30",
+  "titulo": "El mensaje de mi número · Parte 1 de 4",
+  "descripcion": "Un mensaje imposible, un sobre y una foto de un lugar que nunca visité. Parte 1 de 4. Historia de ficción narrada con voz IA.\n\n#historia #misterio #shorts\n\n\nHistoria de ficción narrada con voz IA."
+ },
+ "facebook": {
+  "red": "facebook",
+  "etiqueta_ia": true,
+  "prueba_ig": false,
+  "portada": "portada-facebook.jpg",
+  "hora_sugerida": "19:00",
+  "texto": "Nueva serie de misterio: El mensaje de mi número. Parte 1 de 4. ¿Qué harías tú en mi lugar? Mañana sigue la historia.\n\n#historia #misterio\n\nHistoria de ficción narrada con voz IA."
+ }
+}

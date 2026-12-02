@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-01-s-001-p1", "tipo": "historia",
+  "serie_id": "s-001", "parte": 1, "total_partes": 4,
+  "titulo_serie": "El mensaje de mi número",
+  "titulo": "El mensaje de mi número · Parte 1",
+  "estilo": "tipografia",
+  "final": false,
+  "gancho_pantalla": "Me escribió *mi propio* número",
+  "escenas": [
+    { "narracion": "Anoche recibí un mensaje de mi propio número. Decía: «No abras la puerta». Yo vivo solo.", "texto_pantalla": "Mi *propio* número", "ambiente": "ciudad" },
+    { "narracion": "Miré el celular otra vez. El mensaje seguía ahí. Entonces alguien tocó dos veces, muy despacio.", "texto_pantalla": "Tocaron *dos* veces", "ambiente": "habitacion" },
+    { "narracion": "No me moví. Por la mirilla vi un pasillo vacío. Sentí frío en la nuca. Pero en el suelo había un sobre con mi nombre.", "texto_pantalla": "Un *sobre* con mi nombre", "ambiente": "ciudad" },
+    { "narracion": "Esperé diez minutos y lo recogí. Dentro había una foto vieja: yo, de niño, frente a una cabaña en el bosque. Yo nunca he estado en ese lugar.", "texto_pantalla": "Nunca *estuve* ahí", "ambiente": "bosque" },
+    { "narracion": "Atrás, con letra torcida, una dirección: kilómetro 41, carretera del norte. Y una hora: medianoche. La reconocí. Era mi letra.", "texto_pantalla": "Era *mi* letra", "ambiente": "carretera" },
+    { "narracion": "Mi celular vibró otra vez. Mismo número, el mío. «Ya saliste de casa». Yo seguía sentado. Entonces oí mis propias llaves girar en la cerradura.", "texto_pantalla": "Mis *propias* llaves", "ambiente": "habitacion" }
+  ],
+  "cliffhanger": "Entonces oí mis propias llaves girar en la cerradura.",
+  "redes": {
+    "tiktok": { "texto": "Parte 1/4. Me llegó un mensaje de mi propio número y no estoy solo en casa. Sigue la serie para la parte 2.", "hashtags": ["#historia", "#misterio", "#suspenso", "#ficcion"], "portada": "Mi *propio* número" },
+    "instagram": { "texto": "El mensaje de mi número, parte 1 de 4. ¿Abrirías la puerta? Cuéntame abajo y sigue la serie.", "hashtags": ["#historiasdemiedo", "#misterio", "#suspenso", "#ficcion"], "portada": "Mi *propio* número" },
+    "youtube": { "titulo": "El mensaje de mi número · Parte 1 de 4", "descripcion": "Un mensaje imposible, un sobre y una foto de un lugar que nunca visité. Parte 1 de 4. Historia de ficción narrada con voz IA.", "hashtags": ["#historia", "#misterio", "#shorts"], "portada": "Mi *propio* número" },
+    "facebook": { "texto": "Nueva serie de misterio: El mensaje de mi número. Parte 1 de 4. ¿Qué harías tú en mi lugar? Mañana sigue la historia.", "hashtags": ["#historia", "#misterio"], "portada": "Mi *propio* número" }
+  }
+}
