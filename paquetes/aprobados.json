@@ -15,7 +15,7 @@
     "youtube": "/_blob/6623554292bcec2c7d281a502af2e6ed"
    },
    "etiqueta_ia": true,
-   "prueba_ig": true,
+   "prueba_ig": false,
    "redes": {
     "tiktok": {
      "etiqueta_ia": true,
@@ -35,9 +35,9 @@
      "prueba_ig": true,
      "red": "instagram",
      "texto": "El disco de oro de las Voyager: 55 saludos, música, sonidos de la Tierra y unas 115 imágenes. Guárdalo para contárselo a alguien. Comenta tu sonido favorito.\n\n#curiosidades #espacio #voyager #ciencia #nasa\n\nImágenes: NASA (dominio público).",
-     "fecha": "2026-11-30",
+     "fecha": "2026-12-01",
      "hora": "18:30",
-     "programado_iso": "2026-12-01T00:30:00.000Z"
+     "programado_iso": "2026-12-02T01:39:58.000Z"
     },
     "youtube": {
      "descripcion": "Saludos en 55 idiomas, música y unas 115 imágenes viajan por el espacio desde 1977.\nUn repaso rápido a lo que la humanidad envió a las estrellas.\n\n#shorts #voyager #espacio #curiosidades\n\nImágenes: NASA (dominio público).\nNarración con voz sintética (IA). Guion e investigación propios.",
@@ -58,12 +58,27 @@
      "prueba_ig": false,
      "red": "facebook",
      "texto": "Desde 1977 viaja por el espacio un disco con saludos, música y fotos de la Tierra. Si tuvieras que elegir un solo sonido de nuestro planeta para enviarlo, ¿cuál sería?\n\n#curiosidades #espacio #voyager\n\nImágenes: NASA (dominio público).",
-     "fecha": "2026-11-30",
+     "fecha": "2026-12-01",
      "hora": "19:00",
-     "programado_iso": "2026-12-01T01:00:00.000Z"
+     "programado_iso": "2026-12-02T01:39:58.000Z"
     }
    },
-   "publicado": {}
+   "publicado": {
+    "facebook": {
+     "fecha": "2026-12-02T02:25:00.562Z",
+     "id": "1839949820483422",
+     "permalink": "https://www.facebook.com/reel/1839949820483422/"
+    },
+    "instagram": {
+     "fecha": "2026-12-02T02:26:18.378Z",
+     "id": "18347877175278574",
+     "permalink": "https://www.instagram.com/reel/Dgbef_NqGi5/"
+    }
+   },
+   "en_curso": {},
+   "intentos": {
+    "instagram": 2
+   }
   }
  ]
 }

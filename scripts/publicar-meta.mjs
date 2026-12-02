@@ -251,6 +251,11 @@ function subir(uri, mp4, fallback = true) {
     r = llamar({ metodo: "POST", url: uri, campos: {}, cabeceras: cabRupload(bytes), archivo: mp4 });
     if (!r.json?.error) nota(`rupload aceptó el token como "Bearer" (no "OAuth"): pon GERARTWO_META_RUPLOAD_PREFIX=Bearer en el entorno para ahorrar un intento.`);
   }
+  for (let i = 0; i < 2 && !SIM && (r.status === 400 || r.status >= 500 || r.status === 0); i++) {
+    // rupload a veces responde 400/5xx justo después de crear el contenedor: espera y reintenta
+    spawnSync("sleep", [String(20 * (i + 1))]);
+    r = llamar({ metodo: "POST", url: uri, campos: {}, cabeceras: cabRupload(bytes), archivo: mp4 });
+  }
   if (r.json?.error || r.status >= 400) throw new Error(`falló la subida del archivo: ${errTxt(r)}`);
 }
 
@@ -260,7 +265,13 @@ async function publicarInstagram({ p, cfg }, mp4) {
   if (!cont) {
     const campos = { media_type: "REELS", upload_type: "resumable", caption: String(cfg.texto || p.titulo || "").slice(0, 2200), share_to_feed: "true", thumb_offset: "0" };
     if (p.prueba_ig) campos.trial_params = JSON.stringify({ graduation_strategy: "MANUAL" });
-    const r = graph(`${IG}/media`, "POST", campos);
+    let r = graph(`${IG}/media`, "POST", campos);
+    if (campos.trial_params && r.json?.error?.code === 10) {
+      // La app no tiene permiso para "reels de prueba": se sube como reel normal (ya aprobado por Gerardo)
+      delete campos.trial_params; p.prueba_ig = false;
+      nota(`${p.id} (instagram): Meta no permite "reel de prueba" con esta app (código 10); se subió como reel normal.`);
+      r = graph(`${IG}/media`, "POST", campos);
+    }
     if (r.json?.error || !r.json?.id) throw new Error(`no se creó el contenedor de Instagram: ${errTxt(r)}`);
     cont = est.instagram = { id: r.json.id, uri: r.json.uri || `https://rupload.facebook.com/ig-api-upload/${V}/${r.json.id}`, subido: false };
     guardar();

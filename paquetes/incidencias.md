@@ -1,0 +1,5 @@
+- 2026-12-01 2026-11-28-c-001 (instagram): no se pudo publicar (no se creó el contenedor de Instagram: Application does not have permission for this action (código 10)). Intento 1 de 3.
+- 2026-12-01 2026-11-28-c-001 (facebook): activa a mano la etiqueta "Información de IA" (la API no lo permite). Enlace: https://www.facebook.com/reel/1839949820483422/
+- 2026-12-01 2026-11-28-c-001 (instagram): Meta no permite "reel de prueba" con esta app (código 10); se subió como reel normal.
+- 2026-12-01 2026-11-28-c-001 (instagram): no se pudo publicar (falló la subida del archivo: HTTP 400). Intento 2 de 3.
+- 2026-12-01 2026-11-28-c-001 (instagram): activa a mano la etiqueta "Información de IA" (la API no lo permite). Enlace: https://www.instagram.com/reel/Dgbef_NqGi5/
