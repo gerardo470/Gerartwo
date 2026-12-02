@@ -55,7 +55,9 @@ escenas.forEach((e, i) => {
     T(`tl.fromTo("#${id}", {x: ${r2(-dx / 2)}${op.zoom ? ", scale: 1" : ""}}, {x: ${r2(dx / 2)}${op.zoom ? `, scale: ${op.zoom}` : ""}, duration: ${dur}, ease: "none"}, ${ini});`);
     return `<div id="${id}" class="capa" style="${op.origen ? `transform-origin:${op.origen};` : ""}">${interior}</div>`;
   };
-  const interior = modulo.escena({ i, ini, dur, amb, g, azar, capa, T, r2, esc, enfasis, id: guion.id });
+  const libreDesde = i === 0 ? r2(finGancho + 0.05) : r2(ini + 0.18); // tras la tarjeta de inicio
+  const libreHasta = i === n - 1 ? r2(ultimaPalabra + 0.1) : r2(fin - 0.75); // antes de la tarjeta final / de la mezcla con la escena siguiente
+  const interior = modulo.escena({ i, ini, dur, libreDesde, libreHasta, amb, g, azar, capa, T, r2, esc, enfasis, id: guion.id });
   html.push(`<div id="e${i}" class="clip escena" data-start="${ini}" data-duration="${dur}" data-track-index="1" style="z-index:${2 + (i % 2)}"><div id="e${i}-in" class="escena-in">${interior}</div></div>`);
   if (i === 0) T(`tl.set("#e0-in", {opacity: 1}, 0);`);
   else T(`tl.fromTo("#e${i}-in", {opacity: 0}, {opacity: 1, duration: 0.5, ease: "sine.inOut"}, ${ini});`);

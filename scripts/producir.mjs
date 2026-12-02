@@ -109,14 +109,14 @@ if (hacer("generar")) {
     const recorrer = (x) => {
       if (Array.isArray(x)) return x.forEach(recorrer);
       if (x && typeof x === "object") {
-        if (x.severity === "error") errores.push(`${x.code || x.rule}: ${(x.message || "").slice(0, 140)}`);
+        if (x.severity === "error") errores.push(`${x.code || x.rule}${x.selector ? " " + x.selector : ""}${x.time != null ? " @" + x.time + "s" : ""}: ${(x.message || "").slice(0, 120)}`);
         if (x.severity === "warning") avisosCheck++;
         Object.values(x).forEach(recorrer);
       }
     };
     recorrer(d);
   } catch { errores.push("check no devolvió JSON: " + (r.stderr || "").slice(-200)); }
-  if (errores.length) fallo("la composición tiene errores", errores.slice(0, 5).join(" | "));
+  if (errores.length) fallo(`la composición tiene ${errores.length} error(es) de check`, errores.slice(0, 5).join(" | "));
 }
 
 // ---------- 4. Render + archivo final ----------
