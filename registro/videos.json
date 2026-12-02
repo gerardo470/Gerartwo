@@ -27,6 +27,20 @@
    "estado": "pendiente",
    "duracion_s": 69.4,
    "idea": null
+  },
+  "2026-12-02-c-002": {
+   "id": "2026-12-02-c-002",
+   "titulo": "La Gran Muralla no se ve a simple vista desde el espacio",
+   "tema": "La Gran Muralla china no se ve a simple vista desde el espacio",
+   "formato": "mito",
+   "estilo": "documental",
+   "voz": "es-ES-AlvaroNeural",
+   "experimento": null,
+   "prueba_ig": false,
+   "creado": "2026-12-02T09:28:25.450Z",
+   "estado": "pendiente",
+   "duracion_s": 44.3,
+   "idea": "c-002"
   }
  }
 }

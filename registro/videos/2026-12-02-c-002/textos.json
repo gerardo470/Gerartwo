@@ -1,0 +1,35 @@
+{
+ "tiktok": {
+  "red": "tiktok",
+  "etiqueta_ia": true,
+  "prueba_ig": false,
+  "portada": "portada-tiktok.jpg",
+  "hora_sugerida": "18:00",
+  "texto": "Te mintieron: la Muralla no se ve desde el espacio. Mira qué sí se ve.\n\n#curiosidades #mitos #espacio #granmuralla"
+ },
+ "instagram": {
+  "red": "instagram",
+  "etiqueta_ia": true,
+  "prueba_ig": false,
+  "portada": "portada-instagram.jpg",
+  "hora_sugerida": "18:30",
+  "texto": "Mito vs. realidad: a 400 km de altura, la Gran Muralla no se distingue a simple vista. Guarda este dato para cuando alguien lo repita.\n\n#curiosidades #ciencia #nasa #mitos #espacio\n\nImágenes: NASA (dominio público)."
+ },
+ "youtube": {
+  "red": "youtube",
+  "etiqueta_ia": true,
+  "prueba_ig": false,
+  "portada": "portada-youtube.jpg",
+  "hora_sugerida": "19:30",
+  "titulo": "¿Se ve la Gran Muralla china desde el espacio?",
+  "descripcion": "Desde la Estación Espacial a 400 km, ¿qué se ve de verdad?\nLa Muralla, las ciudades y la respuesta de la NASA.\n\n#shorts #curiosidades #espacio #mitos\n\nImágenes: NASA (dominio público).\nNarración con voz sintética (IA). Guion e investigación propios."
+ },
+ "facebook": {
+  "red": "facebook",
+  "etiqueta_ia": true,
+  "prueba_ig": false,
+  "portada": "portada-facebook.jpg",
+  "hora_sugerida": "19:00",
+  "texto": "Mucha gente cree que la Gran Muralla se ve desde el espacio, pero a simple vista no es así. ¿Qué otro mito te habían contado? Cuéntanos en los comentarios.\n\n#curiosidades #mitos #espacio\n\nImágenes: NASA (dominio público)."
+ }
+}

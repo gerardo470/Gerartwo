@@ -1,0 +1,23 @@
+{
+ "ok": true,
+ "id": "2026-12-02-c-002",
+ "titulo": "La Gran Muralla no se ve a simple vista desde el espacio",
+ "formato": "mito",
+ "estilo": "documental",
+ "duracion_s": 44.3,
+ "peso_mb": 12.2,
+ "voz": "es-ES-AlvaroNeural",
+ "motor_voz": "edge",
+ "aviso_voz": null,
+ "caracteres_voz": 565,
+ "imagenes": "6/6",
+ "avisos_check": 24,
+ "portadas": "plantilla",
+ "segundos": 235,
+ "archivos": {
+  "video": "trabajo/2026-12-02-c-002/final.mp4",
+  "hoja": "trabajo/2026-12-02-c-002/hoja.jpg",
+  "portadas": "trabajo/2026-12-02-c-002/portada-*.jpg",
+  "textos": "trabajo/2026-12-02-c-002/textos.json"
+ }
+}

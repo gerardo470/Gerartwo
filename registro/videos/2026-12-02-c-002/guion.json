@@ -1,0 +1,134 @@
+{
+  "id": "2026-12-02-c-002",
+  "idea_id": "c-002",
+  "titulo": "La Gran Muralla no se ve a simple vista desde el espacio",
+  "tema": "La Gran Muralla china no se ve a simple vista desde el espacio",
+  "angulo": "A 400 km de altura, qué sí se ve de la Tierra y qué no: la Muralla, las ciudades y las autopistas",
+  "formato": "mito",
+  "estilo": "documental",
+  "experimento": null,
+  "prueba_ig": false,
+  "gancho_pantalla": "Esto *no* se ve desde el espacio",
+  "escenas": [
+    {
+      "narracion": "Te han dicho que la Gran Muralla china se ve desde el espacio. Mira cómo se ve la Tierra desde la órbita.",
+      "texto_pantalla": "¿Se ve desde el espacio?",
+      "tipo_recuadro": "mito",
+      "busqueda_imagen": [
+        "Earth horizon from International Space Station",
+        "Earth from space astronaut photo"
+      ]
+    },
+    {
+      "narracion": "La Estación Espacial Internacional vuela a unos cuatrocientos kilómetros de altura.",
+      "texto_pantalla": "400 km de altura",
+      "tipo_recuadro": "numero",
+      "busqueda_imagen": [
+        "International Space Station Earth photograph",
+        "International Space Station orbit"
+      ]
+    },
+    {
+      "narracion": "La Muralla es larguísima, pero muy angosta. Y su color se parece al del terreno que la rodea.",
+      "texto_pantalla": "Larga, pero angosta",
+      "tipo_recuadro": "dato",
+      "busqueda_imagen": [
+        "northern China terrain from International Space Station daytime",
+        "Gobi desert astronaut photograph",
+        "China landscape from orbit"
+      ]
+    },
+    {
+      "narracion": "Lo que sí se distingue son las ciudades, sobre todo de noche, con sus luces encendidas.",
+      "texto_pantalla": "Ciudades de noche",
+      "tipo_recuadro": "dato",
+      "busqueda_imagen": [
+        "city lights at night from International Space Station",
+        "Earth at night astronaut photograph"
+      ]
+    },
+    {
+      "narracion": "Con una lente de zoom enorme, un astronauta sí logró fotografiarla en dos mil cuatro. Pero a simple vista, no.",
+      "texto_pantalla": "Solo con zoom",
+      "tipo_recuadro": "dato",
+      "busqueda_imagen": [
+        "astronaut camera window International Space Station",
+        "Earth observation astronaut photography"
+      ]
+    },
+    {
+      "narracion": "La realidad: desde la órbita, la Muralla casi nunca se ve sin ayuda. Esto funciona así.",
+      "texto_pantalla": "No se ve a simple vista",
+      "tipo_recuadro": "realidad",
+      "busqueda_imagen": [
+        "Earth from space astronaut photo",
+        "Earth from International Space Station"
+      ]
+    }
+  ],
+  "busquedas_imagen": [
+    "International Space Station Earth photograph",
+    "Earth from space astronaut photo"
+  ],
+  "cierre_pantalla": "Sígueme para más",
+  "datos": [
+    {
+      "afirmacion": "La Estación Espacial Internacional orbita a unos 400 km de altura.",
+      "fuente": "https://www.nasa.gov/",
+      "fuente2": "https://www.britannica.com/question/Can-you-see-the-Great-Wall-of-China-from-space"
+    },
+    {
+      "afirmacion": "La Gran Muralla generalmente no es visible a simple vista desde la órbita baja; su color es parecido al del terreno.",
+      "fuente": "https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf",
+      "fuente2": "https://www.britannica.com/question/Can-you-see-the-Great-Wall-of-China-from-space"
+    },
+    {
+      "afirmacion": "El astronauta Leroy Chiao tomó en 2004 desde la ISS la que se considera primera foto verificable de la Muralla, con lente de zoom.",
+      "fuente": "https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf",
+      "fuente2": "https://www.esa.int/ESA_Multimedia/Images/2018/06/Great_Wall_of_China"
+    }
+  ],
+  "redes": {
+    "tiktok": {
+      "texto": "Te mintieron: la Muralla no se ve desde el espacio. Mira qué sí se ve.",
+      "hashtags": [
+        "curiosidades",
+        "mitos",
+        "espacio",
+        "granmuralla"
+      ],
+      "portada": "Mito del *espacio*"
+    },
+    "instagram": {
+      "texto": "Mito vs. realidad: a 400 km de altura, la Gran Muralla no se distingue a simple vista. Guarda este dato para cuando alguien lo repita.",
+      "hashtags": [
+        "curiosidades",
+        "ciencia",
+        "nasa",
+        "mitos",
+        "espacio"
+      ],
+      "portada": "Mito *desmentido*"
+    },
+    "youtube": {
+      "titulo": "¿Se ve la Gran Muralla china desde el espacio?",
+      "descripcion": "Desde la Estación Espacial a 400 km, ¿qué se ve de verdad?\nLa Muralla, las ciudades y la respuesta de la NASA.",
+      "hashtags": [
+        "shorts",
+        "curiosidades",
+        "espacio",
+        "mitos"
+      ],
+      "portada": "¿Se *ve* de verdad?"
+    },
+    "facebook": {
+      "texto": "Mucha gente cree que la Gran Muralla se ve desde el espacio, pero a simple vista no es así. ¿Qué otro mito te habían contado? Cuéntanos en los comentarios.",
+      "hashtags": [
+        "curiosidades",
+        "mitos",
+        "espacio"
+      ],
+      "portada": "Otro *mito* roto"
+    }
+  }
+}

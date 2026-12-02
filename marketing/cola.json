@@ -45,7 +45,8 @@
    ],
    "experimento": null,
    "prueba_ig": false,
-   "estado": "pendiente"
+   "estado": "producido",
+   "video_id": "2026-12-02-c-002"
   },
   {
    "id": "c-003",
