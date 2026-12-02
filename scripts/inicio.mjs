@@ -44,17 +44,18 @@ plan.caducados = [];
 const docs = leerDocs("videos");
 const yaEmpaquetados = new Set(leerDocs("paquetes").map((d) => d._id));
 const ocupado = (red, fecha) => aprobados.paquetes.some((p) => p.redes?.[red]?.fecha === fecha);
+// Primer hueco libre de una red: hoy, o mañana si la hora de hoy ya pasó o falta menos de 2 h
+function huecoLibre(red) {
+  const hora = sistema.publicacion.horas[red];
+  let f = new Date(ahora);
+  if (new Date(isoDesdeSV(fechaSV(f), hora)).getTime() - ahora.getTime() < 2 * 3600e3) f = new Date(f.getTime() + 864e5);
+  let fecha = fechaSV(f);
+  for (let i = 0; i < 60 && ocupado(red, fecha); i++) { f = new Date(f.getTime() + 864e5); fecha = fechaSV(f); }
+  return { fecha, hora, programado_iso: isoDesdeSV(fecha, hora) };
+}
 function asignarHoras(item) {
   const redes = {};
-  for (const red of sistema.publicacion.redes) {
-    const hora = sistema.publicacion.horas[red];
-    let f = new Date(ahora);
-    // primer día libre a partir de hoy (si la hora de hoy ya pasó o está a menos de 2 h, desde mañana)
-    if (new Date(isoDesdeSV(fechaSV(f), hora)).getTime() - ahora.getTime() < 2 * 3600e3) f = new Date(f.getTime() + 864e5);
-    let fecha = fechaSV(f);
-    for (let i = 0; i < 60 && ocupado(red, fecha); i++) { f = new Date(f.getTime() + 864e5); fecha = fechaSV(f); }
-    redes[red] = { ...(item.redes?.[red] || {}), fecha, hora, programado_iso: isoDesdeSV(fecha, hora) };
-  }
+  for (const red of sistema.publicacion.redes) redes[red] = { ...(item.redes?.[red] || {}), ...huecoLibre(red) };
   return redes;
 }
 for (const d of docs) {
@@ -88,6 +89,29 @@ for (const d of docs) {
     plan.caducados.push(d._id); // la página ya lo muestra como caducado; aquí solo se registra
     reg.estado = "caducado";
   }
+}
+// Aprobados que se vencieron sin publicarse (más de 3 h tarde): se reasignan al siguiente hueco libre
+plan.reprogramados = [];
+const incidenciasNuevas = [];
+for (const p of aprobados.paquetes) {
+  const tipo = String(p.tipo || "curiosidad").toLowerCase();
+  if (!["curiosidad", "historia"].includes(tipo)) continue;
+  for (const red of ["instagram", "facebook"]) {
+    const cfg = p.redes?.[red];
+    if (!cfg?.programado_iso || p.publicado?.[red]) continue;
+    // vencido = marcado por publicar-meta, o ya pasaron más de 3 h de la hora programada
+    if (!p.vencido?.[red] && ahora.getTime() - new Date(cfg.programado_iso).getTime() <= 3 * 3600e3) continue;
+    const h = huecoLibre(red);
+    p.redes[red] = { ...cfg, ...h };
+    if (p.vencido) { delete p.vencido[red]; if (!Object.keys(p.vencido).length) delete p.vencido; }
+    if (p.intentos) delete p.intentos[red];
+    plan.reprogramados.push({ id: p.id, red, fecha: h.fecha, hora: h.hora, programado_iso: h.programado_iso });
+    incidenciasNuevas.push(`- ${hoy} ${p.id} (${red}): reprogramado para ${h.fecha} ${h.hora} (no se publicó a tiempo)`);
+  }
+}
+if (incidenciasNuevas.length) {
+  const f = ruta("paquetes/incidencias.md");
+  fs.appendFileSync(f, (fs.existsSync(f) && !fs.readFileSync(f, "utf8").endsWith("\n") ? "\n" : "") + incidenciasNuevas.join("\n") + "\n");
 }
 escribirJSON(ruta("registro/videos.json"), catalogo);
 if (seriesCambio) escribirJSON(ruta("marketing/series.json"), series);

@@ -22,8 +22,11 @@ def palabras_de(texto):
 
 
 async def edge_escena(texto, voz, velocidad, salida):
-    import edge_tts, ssl
-    import edge_tts.communicate as _c
+    try:
+        import edge_tts, ssl
+        import edge_tts.communicate as _c
+    except ImportError as e:
+        raise ImportError(f"{e} (python: {sys.executable})")
     # En la nube el tráfico pasa por un proxy con su propio certificado: usa el del sistema si existe
     ca = os.environ.get("SSL_CERT_FILE") or os.environ.get("REQUESTS_CA_BUNDLE")
     if ca and os.path.exists(ca):
@@ -45,8 +48,11 @@ async def edge_escena(texto, voz, velocidad, salida):
 
 def kokoro_escena(texto, voz, velocidad, salida):
     """Kokoro no da tiempos por palabra: sintetiza por frase y reparte cada frase por número de letras."""
-    from kokoro_onnx import Kokoro
-    import numpy as np, soundfile as sf
+    try:
+        from kokoro_onnx import Kokoro
+        import numpy as np, soundfile as sf
+    except ImportError as e:
+        raise ImportError(f"{e} (python: {sys.executable})")
     k = Kokoro(os.path.join(MODELOS, "kokoro-v1.0.int8.onnx"), os.path.join(MODELOS, "voices-v1.0.bin"))
     frases = [f.strip() for f in re.split(r"(?<=[.!?…])\s+", texto) if f.strip()]
     trozos, marcas, t = [], [], 0.0

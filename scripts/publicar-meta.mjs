@@ -3,6 +3,7 @@
 //      node scripts/publicar-meta.mjs --probar <archivo.mp4>   (prueba privada: no publica nada, no toca paquetes)
 //   --probar   lee cuenta/página/cupo, crea un contenedor de Instagram (sin media_publish) y un borrador de Facebook.
 //   Solo se publican paquetes de tipo curiosidad o historia (cuentas de "Esto funciona así"); los anuncios se saltan.
+//   --sonda    solo lectura: comprueba que el token llega y lee el usuario de Instagram y el nombre de la página.
 //   --listar   solo muestra qué toca publicar ahora (video/portada a descargar), sin escribir nada.
 //   --simular  recorre todo con respuestas falsas, sin red (y sin tocar la config real si faltan ids).
 // Variable GERARTWO_RAIZ: carpeta raíz alternativa (para pruebas en copia temporal).
@@ -106,6 +107,23 @@ const guardar = () => escribirJSON(archivoPaq, aprobados);
 const incidencias = [];
 const nota = (txt) => incidencias.push(`- ${hoy} ${txt}`);
 const graph = (ruta, metodo, campos = {}) => llamar({ metodo, url: `https://graph.facebook.com/${V}/${ruta}`, campos, cabeceras: CAB_GRAPH });
+
+// ---------- --sonda: solo lectura (no toca paquetes). Comprueba que el token de Meta llegó a la tarea ----------
+if (process.argv.includes("--sonda")) {
+  const sal = { ok: false, instagram: "falta meta.ig_user_id", facebook: "falta meta.page_id" };
+  let codigo = null, igOk = false, fbOk = false;
+  if (meta.ig_user_id) {
+    const r = graph(meta.ig_user_id, "GET", { fields: "username" });
+    if (r.json?.username) { sal.instagram = `@${r.json.username}`; igOk = true; } else { sal.instagram = errTxt(r); codigo ??= r.json?.error?.code ?? r.status; }
+  }
+  if (meta.page_id) {
+    const r = graph(meta.page_id, "GET", { fields: "name" });
+    if (r.json?.name) { sal.facebook = r.json.name; fbOk = true; } else { sal.facebook = errTxt(r); codigo ??= r.json?.error?.code ?? r.status; }
+  }
+  sal.ok = igOk && fbOk;
+  if (codigo !== null) sal.codigo_meta = codigo;
+  salir(sal, sal.ok ? 0 : 1);
+}
 
 // ---------- --probar: prueba privada (no publica nada, no toca paquetes ni registro) ----------
 if (process.argv.includes("--probar")) {
