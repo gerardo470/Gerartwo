@@ -2,73 +2,73 @@
  "version": 1,
  "ejecucion": {
   "tipo": "diaria",
-  "inicio": "2026-11-30T09:19:00.908Z",
-  "fin": "2026-12-01T09:19:07.547Z"
+  "inicio": "2026-12-02T01:05:14.203Z",
+  "fin": "2026-12-02T01:06:44.595Z"
  },
  "agentes": {
   "jefe": {
    "nombre": "Jefe",
    "rol": "coordina la ejecución",
    "estado": "error",
-   "tarea": "Falta la voz (edge_tts/kokoro) en el entorno",
-   "desde": "2026-12-01T09:19:07.282Z"
+   "tarea": "La producción del vídeo falló: textos encimados/invisibles en la plantilla de historia",
+   "desde": "2026-12-02T01:06:44.250Z"
   },
   "director-crecimiento": {
    "nombre": "Director de Crecimiento",
    "rol": "estrategia, tendencias y métricas",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-12-01T09:19:07.547Z"
+   "desde": "2026-12-02T01:06:44.595Z"
   },
   "guionista": {
    "nombre": "Guionista",
    "rol": "guion, datos verificados y textos por red",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-12-01T09:19:07.547Z"
+   "desde": "2026-12-02T01:06:44.595Z"
   },
   "director-video": {
    "nombre": "Director de vídeo",
    "rol": "voz, imágenes, HyperFrames y render",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-12-01T09:19:07.547Z"
+   "desde": "2026-12-02T01:06:44.595Z"
   },
   "revisor": {
    "nombre": "Revisor",
    "rol": "originalidad, marca, datos y etiqueta IA",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-12-01T09:19:07.547Z"
+   "desde": "2026-12-02T01:06:44.595Z"
   },
   "publicista": {
    "nombre": "Publicista",
    "rol": "anuncios de Chains SV y ESTRATO (fase 2)",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-12-01T09:19:07.547Z"
+   "desde": "2026-12-02T01:06:44.595Z"
   },
   "publicador": {
    "nombre": "Publicador",
    "rol": "página de aprobación y paquetes de subida",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-12-01T09:19:07.547Z"
+   "desde": "2026-12-02T01:06:44.595Z"
   },
   "analista-metricas": {
    "nombre": "Analista de métricas",
    "rol": "lee capturas y exportaciones (fase 2)",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-12-01T09:19:07.547Z"
+   "desde": "2026-12-02T01:06:44.595Z"
   },
   "guionista-historias": {
    "nombre": "Guionista de historias",
    "rol": "series de ficción por capítulos",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-12-01T09:19:07.547Z"
+   "desde": "2026-12-02T01:06:44.595Z"
   }
  },
- "actualizado": "2026-12-01T09:19:07.547Z"
+ "actualizado": "2026-12-02T01:06:44.595Z"
 }

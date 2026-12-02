@@ -1,0 +1,2 @@
+- 2026-12-01 2026-11-28-c-001 (instagram): reprogramado para 2026-12-02 18:30 (no se publicó a tiempo)
+- 2026-12-01 2026-11-28-c-001 (facebook): reprogramado para 2026-12-02 19:00 (no se publicó a tiempo)
