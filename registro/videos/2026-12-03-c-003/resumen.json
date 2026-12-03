@@ -1,0 +1,23 @@
+{
+ "ok": true,
+ "id": "2026-12-03-c-003",
+ "titulo": "Cuántos kilómetros de vasos sanguíneos tienes de verdad",
+ "formato": "escala",
+ "estilo": "laboratorio",
+ "duracion_s": 53.8,
+ "peso_mb": 10.6,
+ "voz": "es-ES-AlvaroNeural",
+ "motor_voz": "edge",
+ "aviso_voz": null,
+ "caracteres_voz": 718,
+ "imagenes": "3/6",
+ "avisos_check": 25,
+ "portadas": "plantilla",
+ "segundos": 275,
+ "archivos": {
+  "video": "trabajo/2026-12-03-c-003/final.mp4",
+  "hoja": "trabajo/2026-12-03-c-003/hoja.jpg",
+  "portadas": "trabajo/2026-12-03-c-003/portada-*.jpg",
+  "textos": "trabajo/2026-12-03-c-003/textos.json"
+ }
+}

@@ -26,7 +26,10 @@
    "creado": "2026-12-02T02:32:37.480Z",
    "estado": "pendiente",
    "duracion_s": 69.4,
-   "idea": null
+   "idea": null,
+   "tipo_contenido": "historia",
+   "serie": "s-001",
+   "parte": 1
   },
   "2026-12-02-c-002": {
    "id": "2026-12-02-c-002",
@@ -40,7 +43,22 @@
    "creado": "2026-12-02T09:28:25.450Z",
    "estado": "pendiente",
    "duracion_s": 44.3,
-   "idea": "c-002"
+   "idea": "c-002",
+   "tipo_contenido": "curiosidad"
+  },
+  "2026-12-03-c-003": {
+   "id": "2026-12-03-c-003",
+   "titulo": "Cuántos kilómetros de vasos sanguíneos tienes de verdad",
+   "tema": "Los capilares: la red de vasos sanguíneos del cuerpo",
+   "formato": "escala",
+   "estilo": "laboratorio",
+   "voz": "es-ES-AlvaroNeural",
+   "experimento": null,
+   "prueba_ig": false,
+   "creado": "2026-12-03T09:29:46.046Z",
+   "estado": "pendiente",
+   "duracion_s": 53.8,
+   "idea": "c-003"
   }
  }
 }

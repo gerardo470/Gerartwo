@@ -1,0 +1,153 @@
+{
+  "id": "2026-12-03-c-003",
+  "idea_id": "c-003",
+  "titulo": "Cuántos kilómetros de vasos sanguíneos tienes de verdad",
+  "tema": "Los capilares: la red de vasos sanguíneos del cuerpo",
+  "angulo": "La cifra famosa de cien mil kilómetros es exagerada; las estimaciones recientes dan entre nueve mil y diecinueve mil, medidas en viajes desde San Salvador",
+  "formato": "escala",
+  "estilo": "laboratorio",
+  "experimento": null,
+  "prueba_ig": false,
+  "gancho_pantalla": "¿Vasos que *rodean* la Tierra?",
+  "escenas": [
+    {
+      "narracion": "Te dicen que tus vasos sanguíneos darían dos vueltas y media al mundo. Casi nadie lo comprueba.",
+      "texto_pantalla": "¿Dos vueltas al mundo?",
+      "tipo_recuadro": "dato",
+      "etiqueta": "FIG. 01",
+      "busqueda_imagen": [
+        "blood vessels",
+        "vascular tissue"
+      ]
+    },
+    {
+      "narracion": "La cifra famosa es de cien mil kilómetros. Viene de un cálculo antiguo, hecho con un cuerpo hipotético muy musculoso.",
+      "texto_pantalla": "100.000 km",
+      "tipo_recuadro": "mito",
+      "etiqueta": "MITO",
+      "busqueda_imagen": [
+        "print blood vessels",
+        "cardiovascular astronaut heart"
+      ]
+    },
+    {
+      "narracion": "Estimaciones más recientes calculan entre nueve mil y diecinueve mil kilómetros para un adulto promedio. Casi todo son capilares.",
+      "texto_pantalla": "9.000 a 19.000 km",
+      "tipo_recuadro": "realidad",
+      "etiqueta": "FIG. 02",
+      "busqueda_imagen": [
+        "MVP Cell-07",
+        "vascular tissue"
+      ]
+    },
+    {
+      "narracion": "Los capilares son tan finos que los glóbulos rojos pasan casi en fila, de uno en uno.",
+      "texto_pantalla": "Glóbulos en fila",
+      "tipo_recuadro": "dato",
+      "etiqueta": "FIG. 03",
+      "busqueda_imagen": [
+        "blood cell microscope",
+        "vascular tissue"
+      ]
+    },
+    {
+      "narracion": "Desde San Salvador hasta Madrid hay unos ocho mil setecientos kilómetros, casi nueve mil. Tus vasos cubrirían entre un viaje y dos viajes de ida.",
+      "texto_pantalla": "San Salvador a Madrid",
+      "tipo_recuadro": "numero",
+      "etiqueta": "FIG. 04",
+      "diagrama": {
+        "tipo": "escala",
+        "valores": [
+          [
+            "San Salvador a Madrid",
+            9
+          ],
+          [
+            "Tus vasos (estimado alto)",
+            19
+          ]
+        ]
+      }
+    },
+    {
+      "narracion": "Dar la vuelta a la Tierra son unos cuarenta mil kilómetros. Tus vasos no llegan, pero siguen siendo una red enorme dentro de ti. Esto funciona así.",
+      "texto_pantalla": "Tierra: 40.000 km",
+      "tipo_recuadro": "numero",
+      "etiqueta": "FIG. 05",
+      "busqueda_imagen": [
+        "Earth from space NASA",
+        "blue marble Earth"
+      ]
+    }
+  ],
+  "busquedas_imagen": [
+    "blood vessels",
+    "vascular tissue",
+    "blood cell microscope"
+  ],
+  "cierre_pantalla": "Sigue para ver el siguiente dato de tu cuerpo",
+  "datos": [
+    {
+      "afirmacion": "La cifra popular de unos 100.000 km de vasos sanguíneos se repite sin fuente primaria clara y se atribuye a un cálculo antiguo (Krogh) con supuestos de alta densidad de capilares.",
+      "fuente": "https://www.grunge.com/432636/this-is-how-long-human-blood-vessels-really-are",
+      "fuente2": "https://gigazine.net/gsc_news/en/20241113-internet-lie/"
+    },
+    {
+      "afirmacion": "Estimaciones recientes sitúan la longitud de los vasos (sobre todo capilares) de un adulto promedio entre 9.000 y 19.000 km; es un cálculo aproximado.",
+      "fuente": "https://scienceinsights.org/how-long-are-your-blood-vessels/",
+      "fuente2": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=109729"
+    },
+    {
+      "afirmacion": "Los capilares son muy estrechos: los glóbulos rojos pasan casi de uno en uno.",
+      "fuente": "https://en.wikipedia.org/wiki/Capillary",
+      "fuente2": "https://www.ncbi.nlm.nih.gov/books/NBK470547/"
+    },
+    {
+      "afirmacion": "La circunferencia de la Tierra es de unos 40.000 km y San Salvador–Madrid ronda los 9.000 km (aproximado).",
+      "fuente": "https://en.wikipedia.org/wiki/Earth",
+      "fuente2": "https://www.nasa.gov/"
+    }
+  ],
+  "redes": {
+    "tiktok": {
+      "texto": "Te dijeron que tus vasos dan 2 vueltas al mundo. Spoiler: es exagerado. Mira cuánto es de verdad.",
+      "hashtags": [
+        "curiosidades",
+        "cuerpohumano",
+        "ciencia",
+        "sabiasque"
+      ],
+      "portada": "¿Vuelta al *mundo*?"
+    },
+    "instagram": {
+      "texto": "La cifra de 100.000 km de vasos sanguíneos es un mito repetido. Estimaciones recientes: 9.000 a 19.000 km, como ir de San Salvador a Madrid. Guárdalo para recordarlo.",
+      "hashtags": [
+        "cienciaparatodos",
+        "cuerpohumano",
+        "curiosidades",
+        "biologia"
+      ],
+      "portada": "Tus vasos: la *cifra* real"
+    },
+    "youtube": {
+      "titulo": "¿Cuántos km de vasos sanguíneos tienes de verdad?",
+      "descripcion": "Se dice que miden 100.000 km, pero las estimaciones recientes son mucho menores.\nCompáralo con San Salvador a Madrid y la vuelta a la Tierra.",
+      "hashtags": [
+        "shorts",
+        "cuerpohumano",
+        "capilares",
+        "ciencia"
+      ],
+      "portada": "100.000 km: *mito*"
+    },
+    "facebook": {
+      "texto": "Durante años se repitió que los vasos sanguíneos darían dos vueltas y media a la Tierra. Estimaciones más recientes hablan de 9.000 a 19.000 km. ¿Tú también habías creído la cifra vieja?",
+      "hashtags": [
+        "curiosidades",
+        "cuerpohumano",
+        "ciencia"
+      ],
+      "portada": "¿Lo *creías*?"
+    }
+  }
+}

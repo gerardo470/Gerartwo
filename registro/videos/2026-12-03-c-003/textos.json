@@ -1,0 +1,35 @@
+{
+ "tiktok": {
+  "red": "tiktok",
+  "etiqueta_ia": true,
+  "prueba_ig": false,
+  "portada": "portada-tiktok.jpg",
+  "hora_sugerida": "18:00",
+  "texto": "Te dijeron que tus vasos dan 2 vueltas al mundo. Spoiler: es exagerado. Mira cuánto es de verdad.\n\n#curiosidades #cuerpohumano #ciencia #sabiasque"
+ },
+ "instagram": {
+  "red": "instagram",
+  "etiqueta_ia": true,
+  "prueba_ig": false,
+  "portada": "portada-instagram.jpg",
+  "hora_sugerida": "18:30",
+  "texto": "La cifra de 100.000 km de vasos sanguíneos es un mito repetido. Estimaciones recientes: 9.000 a 19.000 km, como ir de San Salvador a Madrid. Guárdalo para recordarlo.\n\n#cienciaparatodos #cuerpohumano #curiosidades #biologia\n\nImágenes: NASA (dominio público)."
+ },
+ "youtube": {
+  "red": "youtube",
+  "etiqueta_ia": true,
+  "prueba_ig": false,
+  "portada": "portada-youtube.jpg",
+  "hora_sugerida": "19:30",
+  "titulo": "¿Cuántos km de vasos sanguíneos tienes de verdad?",
+  "descripcion": "Se dice que miden 100.000 km, pero las estimaciones recientes son mucho menores.\nCompáralo con San Salvador a Madrid y la vuelta a la Tierra.\n\n#shorts #cuerpohumano #capilares #ciencia\n\nImágenes: NASA (dominio público).\nNarración con voz sintética (IA). Guion e investigación propios."
+ },
+ "facebook": {
+  "red": "facebook",
+  "etiqueta_ia": true,
+  "prueba_ig": false,
+  "portada": "portada-facebook.jpg",
+  "hora_sugerida": "19:00",
+  "texto": "Durante años se repitió que los vasos sanguíneos darían dos vueltas y media a la Tierra. Estimaciones más recientes hablan de 9.000 a 19.000 km. ¿Tú también habías creído la cifra vieja?\n\n#curiosidades #cuerpohumano #ciencia\n\nImágenes: NASA (dominio público)."
+ }
+}
