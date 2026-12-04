@@ -1,0 +1,23 @@
+{
+ "ok": true,
+ "id": "2026-12-04-c-004",
+ "titulo": "La primera fotografía tardó horas en tomarse",
+ "formato": "proceso",
+ "estilo": "noir",
+ "duracion_s": 45.5,
+ "peso_mb": 12.1,
+ "voz": "es-ES-AlvaroNeural",
+ "motor_voz": "edge",
+ "aviso_voz": null,
+ "caracteres_voz": 541,
+ "imagenes": "6/6",
+ "avisos_check": 23,
+ "portadas": "plantilla",
+ "segundos": 193,
+ "archivos": {
+  "video": "trabajo/2026-12-04-c-004/final.mp4",
+  "hoja": "trabajo/2026-12-04-c-004/hoja.jpg",
+  "portadas": "trabajo/2026-12-04-c-004/portada-*.jpg",
+  "textos": "trabajo/2026-12-04-c-004/textos.json"
+ }
+}

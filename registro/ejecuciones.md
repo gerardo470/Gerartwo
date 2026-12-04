@@ -4,6 +4,7 @@ Costo equivalente = medida de Claude Code del uso de tu plan (no es dinero cobra
 
 | Fecha | Tipo | Estado | Vídeos | Costo eq. USD | Tokens subagentes | Por agente | Nota |
 |---|---|---|---|---|---|---|---|
+| 2026-12-04 | diaria | ok | 1 | 1.91 | 289208 | revisor 65k, revisor@opus 42k, revisor@sonnet 23k, director-video 39k, director-video@sonnet 39k, guionista 42k, guionista@sonnet 42k, jefe 51k | 1 curiosidad (Niépce) con 1 arreglo de imágenes |
 | 2026-12-03 | diaria | ok | 1 | 1.7 | 261746 | director-video 18k, director-video@sonnet 18k, revisor 67k, revisor@sonnet 25k, revisor@opus 43k, guionista 46k, guionista@sonnet 46k, jefe 52k | Capilares: vídeo listo tras un arreglo de imágenes y narración |
 | 2026-12-02 | diaria | ok | 1 | 2.41 | 238634 | guionista 56k, guionista@sonnet 56k, revisor 63k, revisor@sonnet 21k, revisor@opus 42k, jefe 125k | Curiosidad c-002 (Gran Muralla) lista; un arreglo tras la revisión. |
 | 2026-12-01 | diaria | ok | 1 | 1.25 | 146870 | otro 37k, revisor 55k, revisor@sonnet 19k, revisor@opus 36k, jefe 46k | Historia s-001 parte 1 lista. Opus en sombra sugirió: gancho completo en el primer cuadro, frases enteras en pantalla y voz latina. |

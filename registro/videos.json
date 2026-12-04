@@ -24,7 +24,7 @@
    "experimento": null,
    "prueba_ig": false,
    "creado": "2026-12-02T02:32:37.480Z",
-   "estado": "pendiente",
+   "estado": "caducado",
    "duracion_s": 69.4,
    "idea": null,
    "tipo_contenido": "historia",
@@ -58,7 +58,22 @@
    "creado": "2026-12-03T09:29:46.046Z",
    "estado": "pendiente",
    "duracion_s": 53.8,
-   "idea": "c-003"
+   "idea": "c-003",
+   "tipo_contenido": "curiosidad"
+  },
+  "2026-12-04-c-004": {
+   "id": "2026-12-04-c-004",
+   "titulo": "La primera fotografía tardó horas en tomarse",
+   "tema": "La primera fotografía de la historia (Niépce, 'Vista desde la ventana en Le Gras')",
+   "formato": "proceso",
+   "estilo": "noir",
+   "voz": "es-ES-AlvaroNeural",
+   "experimento": null,
+   "prueba_ig": false,
+   "creado": "2026-12-04T09:28:00.323Z",
+   "estado": "pendiente",
+   "duracion_s": 45.5,
+   "idea": "c-004"
   }
  }
 }

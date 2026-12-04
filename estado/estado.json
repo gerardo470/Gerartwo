@@ -3,7 +3,7 @@
  "ejecucion": {
   "tipo": "diaria",
   "inicio": "2026-12-02T09:18:32.464Z",
-  "fin": "2026-12-03T09:29:46.097Z"
+  "fin": "2026-12-04T09:28:00.362Z"
  },
  "agentes": {
   "jefe": {
@@ -11,64 +11,64 @@
    "rol": "coordina la ejecución",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-12-03T09:29:46.097Z"
+   "desde": "2026-12-04T09:28:00.362Z"
   },
   "director-crecimiento": {
    "nombre": "Director de Crecimiento",
    "rol": "estrategia, tendencias y métricas",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-12-03T09:29:46.097Z"
+   "desde": "2026-12-04T09:28:00.362Z"
   },
   "guionista": {
    "nombre": "Guionista",
    "rol": "guion, datos verificados y textos por red",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-12-03T09:29:46.097Z"
+   "desde": "2026-12-04T09:28:00.362Z"
   },
   "director-video": {
    "nombre": "Director de vídeo",
    "rol": "voz, imágenes, HyperFrames y render",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-12-03T09:29:46.097Z"
+   "desde": "2026-12-04T09:28:00.362Z"
   },
   "revisor": {
    "nombre": "Revisor",
    "rol": "originalidad, marca, datos y etiqueta IA",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-12-03T09:29:46.097Z"
+   "desde": "2026-12-04T09:28:00.362Z"
   },
   "publicista": {
    "nombre": "Publicista",
    "rol": "anuncios de Chains SV y ESTRATO (fase 2)",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-12-03T09:29:46.097Z"
+   "desde": "2026-12-04T09:28:00.362Z"
   },
   "publicador": {
    "nombre": "Publicador",
    "rol": "página de aprobación y paquetes de subida",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-12-03T09:29:46.097Z"
+   "desde": "2026-12-04T09:28:00.362Z"
   },
   "analista-metricas": {
    "nombre": "Analista de métricas",
    "rol": "lee capturas y exportaciones (fase 2)",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-12-03T09:29:46.097Z"
+   "desde": "2026-12-04T09:28:00.362Z"
   },
   "guionista-historias": {
    "nombre": "Guionista de historias",
    "rol": "series de ficción por capítulos",
    "estado": "libre",
    "tarea": "",
-   "desde": "2026-12-03T09:29:46.097Z"
+   "desde": "2026-12-04T09:28:00.362Z"
   }
  },
- "actualizado": "2026-12-03T09:29:46.097Z"
+ "actualizado": "2026-12-04T09:28:00.362Z"
 }

@@ -1,0 +1,135 @@
+{
+  "id": "2026-12-04-c-004",
+  "idea_id": "c-004",
+  "titulo": "La primera fotografía tardó horas en tomarse",
+  "tema": "La primera fotografía de la historia (Niépce, 'Vista desde la ventana en Le Gras')",
+  "angulo": "Contar la exposición de horas y compararla con el celular de hoy en una línea de tiempo",
+  "formato": "proceso",
+  "estilo": "noir",
+  "experimento": null,
+  "prueba_ig": false,
+  "gancho_pantalla": "La primera *foto* tardó horas",
+  "escenas": [
+    {
+      "narracion": "La primera fotografía de la historia tardó horas en tomarse.",
+      "texto_pantalla": "Horas, no segundos",
+      "tipo_recuadro": "dato",
+      "busqueda_imagen": [
+        "Sunset sequence Sundial",
+        "Earth sunrise"
+      ]
+    },
+    {
+      "narracion": "Francia, hacia 1826 o 1827. Nicéphore Niépce apunta una cámara oscura hacia el patio desde su ventana.",
+      "texto_pantalla": "Francia, 1826 o 1827",
+      "tipo_recuadro": "paso",
+      "paso": 1,
+      "busqueda_imagen": [
+        "Astronaut Marsha Ivins prepares three Hasselblad cameras"
+      ]
+    },
+    {
+      "narracion": "Dentro pone una placa de peltre cubierta con betún. Donde llega la luz, el betún se endurece.",
+      "texto_pantalla": "Placa con betún",
+      "tipo_recuadro": "paso",
+      "paso": 2,
+      "busqueda_imagen": [
+        "film camera loading film",
+        "IMAX camera film"
+      ]
+    },
+    {
+      "narracion": "Hay que esperar. La estimación tradicional habla de unas ocho horas de exposición.",
+      "texto_pantalla": "8 horas",
+      "tipo_recuadro": "numero",
+      "busqueda_imagen": [
+        "sunrise window",
+        "orbital sunrise"
+      ]
+    },
+    {
+      "narracion": "La luz del sol aparece en ambos lados de los edificios porque el sol se movió durante la exposición. Algunos estudios creen que incluso fueron días.",
+      "texto_pantalla": "Quizá días",
+      "tipo_recuadro": "paso",
+      "paso": 3,
+      "busqueda_imagen": [
+        "Sunset sequence",
+        "sunset"
+      ]
+    },
+    {
+      "narracion": "Hoy tu celular captura una escena en una fracción de segundo. De horas a un instante. Esto funciona así.",
+      "texto_pantalla": "Hoy: un instante",
+      "tipo_recuadro": "dato",
+      "busqueda_imagen": [
+        "Smartphone Walkdown",
+        "smartphone"
+      ]
+    }
+  ],
+  "busquedas_imagen": [
+    "Hasselblad cameras astronaut",
+    "sunset sequence"
+  ],
+  "cierre_pantalla": "Sigue para más inventos que cambiaron todo",
+  "datos": [
+    {
+      "afirmacion": "Niépce hizo la fotografía más antigua conservada hacia 1826-1827 desde su ventana en Le Gras, Francia, con una cámara oscura.",
+      "fuente": "https://en.wikipedia.org/wiki/View_from_the_Window_at_Le_Gras",
+      "fuente2": "https://smarthistory.org/joseph-nicephore-niepce-view-from-the-window-at-le-gras"
+    },
+    {
+      "afirmacion": "La imagen se hizo sobre una placa de peltre con betún, que se endurece con la luz.",
+      "fuente": "https://en.wikipedia.org/wiki/View_from_the_Window_at_Le_Gras",
+      "fuente2": "https://historyofinformation.com/detail.php?id=3665"
+    },
+    {
+      "afirmacion": "La exposición tradicional se estima en unas ocho horas (el sol ilumina edificios de lados opuestos); algunas investigaciones sugieren varios días.",
+      "fuente": "https://en.wikipedia.org/wiki/View_from_the_Window_at_Le_Gras",
+      "fuente2": "https://historyofinformation.com/detail.php?id=3665"
+    }
+  ],
+  "redes": {
+    "tiktok": {
+      "texto": "La primera foto de la historia tardó HORAS en tomarse. Tu celular lo hace en un instante.",
+      "hashtags": [
+        "curiosidades",
+        "historia",
+        "fotografia",
+        "inventos"
+      ],
+      "portada": "Una foto, *horas*"
+    },
+    "instagram": {
+      "texto": "Así se hizo la primera fotografía: placa de peltre, betún y una exposición de unas ocho horas (o más). Guárdalo para recordar cómo empezó todo.",
+      "hashtags": [
+        "curiosidades",
+        "historia",
+        "fotografia",
+        "inventos",
+        "sabiasque"
+      ],
+      "portada": "Foto número *uno*"
+    },
+    "youtube": {
+      "titulo": "La primera foto de la historia: ¿cuántas horas tardó?",
+      "descripcion": "Nicéphore Niépce hizo la fotografía más antigua conservada con una exposición de horas.\nTe cuento cómo lo logró y lo comparo con tu celular.",
+      "hashtags": [
+        "shorts",
+        "historia",
+        "fotografia",
+        "curiosidades"
+      ],
+      "portada": "¿Cuánto *tardó*?"
+    },
+    "facebook": {
+      "texto": "La primera fotografía necesitó unas ocho horas de luz (algunos creen que días). Hoy sacamos cientos sin pensarlo. ¿Cuál es la foto más antigua que tienes en tu familia?",
+      "hashtags": [
+        "curiosidades",
+        "historia",
+        "fotografia"
+      ],
+      "portada": "La *primera* foto"
+    }
+  }
+}
